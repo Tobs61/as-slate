@@ -7,13 +7,8 @@ import {
   Shuffle,
   XCircle,
 } from 'lucide-react';
-import {
-  CoursePartBundle,
-  DifficultyLevel,
-  McqQuestion,
-} from '../types/syllabus';
+import { CoursePartBundle, McqQuestion } from '../types/syllabus';
 import { McqAttemptState } from '../lib/srs';
-import { DifficultyBadge, DifficultyFilter } from './DifficultyFilter';
 import { Modal } from './Modal';
 import { TopicFilterDropdown } from './TopicFilterDropdown';
 
@@ -41,9 +36,6 @@ export function McqQuizView({
   onResetQuiz,
 }: McqQuizViewProps) {
   const [selectedTopicIds, setSelectedTopicIds] = useState<string[]>([]);
-  const [selectedDifficulties, setSelectedDifficulties] = useState<
-    DifficultyLevel[]
-  >([]);
   const [missedOnly, setMissedOnly] = useState(false);
   const [shuffleSeed, setShuffleSeed] = useState(1);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -67,29 +59,13 @@ export function McqQuizView({
     return map;
   }, [coursePart]);
 
-  const selectedDifficultySet = useMemo(
-    () => new Set(selectedDifficulties),
-    [selectedDifficulties]
-  );
-
   const countsByDotPoint = useMemo(() => {
     const counts: Record<string, number> = {};
     for (const q of mcqs) {
-      const diff = q.difficulty ?? 'medium';
-      if (selectedDifficultySet.size > 0 && !selectedDifficultySet.has(diff)) {
-        continue;
-      }
       counts[q.dotPointId] = (counts[q.dotPointId] ?? 0) + 1;
     }
     return counts;
-  }, [mcqs, selectedDifficultySet]);
-
-  const totalTopicFilteredCount = useMemo(() => {
-    if (selectedDifficultySet.size === 0) return mcqs.length;
-    return mcqs.filter((q) =>
-      selectedDifficultySet.has(q.difficulty ?? 'medium')
-    ).length;
-  }, [mcqs, selectedDifficultySet]);
+  }, [mcqs]);
 
   const mcqById = useMemo(() => {
     const map = new Map<string, McqQuestion>();
@@ -104,7 +80,7 @@ export function McqQuizView({
     [selectedTopicIds]
   );
 
-  const topicAndSearchBase = useMemo(() => {
+  const scopedBase = useMemo(() => {
     return mcqs.filter((q) => {
       if (selectedTopicSet.size > 0 && !selectedTopicSet.has(q.dotPointId)) {
         return false;
@@ -117,25 +93,6 @@ export function McqQuizView({
       );
     });
   }, [mcqs, selectedTopicSet, query]);
-
-  const difficultyCounts = useMemo(() => {
-    const counts: Record<DifficultyLevel, number> = {
-      easy: 0,
-      medium: 0,
-      hard: 0,
-    };
-    for (const q of topicAndSearchBase) {
-      counts[q.difficulty ?? 'medium']++;
-    }
-    return counts;
-  }, [topicAndSearchBase]);
-
-  const scopedBase = useMemo(() => {
-    if (selectedDifficultySet.size === 0) return topicAndSearchBase;
-    return topicAndSearchBase.filter((q) =>
-      selectedDifficultySet.has(q.difficulty ?? 'medium')
-    );
-  }, [topicAndSearchBase, selectedDifficultySet]);
 
   const missedCount = useMemo(
     () =>
@@ -294,7 +251,7 @@ export function McqQuizView({
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-5">
         <div>
           <h1 className="font-display text-2xl font-semibold tracking-tight text-ink-strong">
-            MCQs
+            Quiz
           </h1>
           <p className="mt-1 text-sm text-ink-subtle">
             <span className="font-mono tabular-nums text-ink-strong">
@@ -315,21 +272,11 @@ export function McqQuizView({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <DifficultyFilter
-            selected={selectedDifficulties}
-            counts={difficultyCounts}
-            onChange={(nextDiffs) => {
-              setSelectedDifficulties(nextDiffs);
-              setCurrentIndex(0);
-              setSessionAnswers({});
-            }}
-          />
-
           <TopicFilterDropdown
             coursePart={coursePart}
             selectedIds={selectedTopicIds}
             countsByDotPoint={countsByDotPoint}
-            totalCount={totalTopicFilteredCount}
+            totalCount={mcqs.length}
             onChange={(nextIds) => {
               setSelectedTopicIds(nextIds);
               setCurrentIndex(0);
@@ -373,7 +320,7 @@ export function McqQuizView({
             <button
               type="button"
               onClick={() => setResetModalOpen(true)}
-              aria-label="Reset MCQ score"
+              aria-label="Reset quiz score"
               className="inline-flex items-center gap-1.5 rounded-md border border-line px-3 py-1.5 text-xs font-medium text-ink-muted hover:bg-hover hover:text-ink-strong whitespace-nowrap shrink-0"
             >
               <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} />
@@ -393,7 +340,6 @@ export function McqQuizView({
             onClick={() => {
               setMissedOnly(false);
               setSelectedTopicIds([]);
-              setSelectedDifficulties([]);
               setCurrentIndex(0);
             }}
             className="mt-4 rounded-md border border-line px-3.5 py-1.5 text-xs font-medium text-ink-primary hover:bg-hover"
@@ -412,19 +358,16 @@ export function McqQuizView({
 
           <div className="p-6 sm:p-8">
             <div className="flex items-center justify-between gap-3 text-xs text-ink-subtle">
-              <div className="flex min-w-0 items-center gap-2">
-                <span className="truncate">
-                  {currentDp && (
-                    <>
-                      <span className="font-mono tabular-nums text-ink-strong">
-                        {currentDp.code}
-                      </span>{' '}
-                      · {currentDp.title}
-                    </>
-                  )}
-                </span>
-                <DifficultyBadge difficulty={currentQ.difficulty ?? 'medium'} />
-              </div>
+              <span className="truncate">
+                {currentDp && (
+                  <>
+                    <span className="font-mono tabular-nums text-ink-strong">
+                      {currentDp.code}
+                    </span>{' '}
+                    · {currentDp.title}
+                  </>
+                )}
+              </span>
               <span className="font-mono tabular-nums shrink-0">
                 {safeIndex + 1} / {activeQuestions.length}
               </span>
@@ -557,7 +500,7 @@ export function McqQuizView({
         open={resetModalOpen}
         onClose={() => setResetModalOpen(false)}
         subtitle={coursePart.shortLabel}
-        title="Reset MCQ progress?"
+        title="Reset quiz progress?"
         maxWidthClass="max-w-sm"
       >
         <div className="space-y-4">
