@@ -32,7 +32,7 @@
   --bg-canvas: #0a0a0a;
   --bg-sidebar: #0f0f0f;
   --bg-surface: #121212;
-  --bg-subtle: #161616;
+  --bg-subtle: #141414;
   --bg-faint: #0f0f0f;
   --bg-hover: #1f1f1f;
   --bg-hover-strong: #242424;
@@ -103,6 +103,12 @@
   h3 {
     font-family: var(--font-display);
     text-wrap: balance;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px;
   }
 }
 

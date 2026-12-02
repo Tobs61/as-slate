@@ -1,21 +1,34 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Menu, Search, X } from 'lucide-react';
-import { COURSE_PARTS } from './data/syllabusIndex';
-import { CoursePartId } from './types/syllabus';
+import { ArrowLeft, ArrowRight, Menu, Search, X } from 'lucide-react';
+import { COURSE_PARTS, SUBJECTS } from './data/syllabusIndex';
+import { CoursePartId, SubjectId } from './types/syllabus';
+import {
+  McqAttemptState,
+  SrsCardState,
+  SrsRating,
+  buildMcqBankForPart,
+  buildRecallCardsForPart,
+  calculateNextSrsState,
+} from './lib/srs';
 import { Sidebar } from './components/Sidebar';
 import { DotPointArticle } from './components/DotPointArticle';
-import { CasesStatutesView } from './components/CasesStatutesView';
-import { ExamPracticeView } from './components/ExamPracticeView';
+import { ActiveRecallView } from './components/ActiveRecallView';
+import { McqQuizView } from './components/McqQuizView';
 
-type WorkspaceTab = 'notes' | 'authority' | 'practice';
+type WorkspaceTab = 'notes' | 'recall' | 'quiz';
 
 const THEME_STORAGE_KEY = 'hsc_hr_theme';
-const REVIEWED_STORAGE_KEY = 'hsc_hr_reviewed';
+const SRS_STORAGE_KEY = 'hsc_srs_state_v1';
+const MCQ_STORAGE_KEY = 'hsc_mcq_state_v1';
 
 export function App() {
-  const [activePartId, setActivePartId] = useState<CoursePartId>('crime');
+  const [activeSubjectId, setActiveSubjectId] =
+    useState<SubjectId>('business-studies');
+  const [activePartId, setActivePartId] = useState<CoursePartId>('operations');
   const [activeTab, setActiveTab] = useState<WorkspaceTab>('notes');
-  const [activeGroup, setActiveGroup] = useState<string>('all');
+  const [activeGroup, setActiveGroup] = useState<string>(
+    COURSE_PARTS.operations.groups[0].id
+  );
   const [activeDotPointId, setActiveDotPointId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -28,14 +41,23 @@ export function App() {
     }
   });
 
-  const [reviewedIds, setReviewedIds] = useState<Set<string>>(() => {
+  const [srsMap, setSrsMap] = useState<Record<string, SrsCardState>>(() => {
     try {
-      const raw = localStorage.getItem(REVIEWED_STORAGE_KEY);
-      if (!raw) return new Set();
-      const parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? new Set(parsed) : new Set();
+      const raw = localStorage.getItem(SRS_STORAGE_KEY);
+      return raw ? (JSON.parse(raw) as Record<string, SrsCardState>) : {};
     } catch {
-      return new Set();
+      return {};
+    }
+  });
+
+  const [mcqProgress, setMcqProgress] = useState<
+    Record<string, McqAttemptState>
+  >(() => {
+    try {
+      const raw = localStorage.getItem(MCQ_STORAGE_KEY);
+      return raw ? (JSON.parse(raw) as Record<string, McqAttemptState>) : {};
+    } catch {
+      return {};
     }
   });
 
@@ -43,6 +65,13 @@ export function App() {
   const mainScrollRef = useRef<HTMLElement>(null);
 
   const coursePart = COURSE_PARTS[activePartId];
+
+  const recallCards = useMemo(
+    () => buildRecallCardsForPart(coursePart),
+    [coursePart]
+  );
+
+  const mcqs = useMemo(() => buildMcqBankForPart(coursePart), [coursePart]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -54,20 +83,25 @@ export function App() {
     try {
       localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
     } catch {
-      // Ignore storage errors in restricted environments
+      // Ignore storage errors
     }
   }, [isDark]);
 
   useEffect(() => {
     try {
-      localStorage.setItem(
-        REVIEWED_STORAGE_KEY,
-        JSON.stringify(Array.from(reviewedIds))
-      );
+      localStorage.setItem(SRS_STORAGE_KEY, JSON.stringify(srsMap));
     } catch {
       // Ignore storage errors
     }
-  }, [reviewedIds]);
+  }, [srsMap]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(MCQ_STORAGE_KEY, JSON.stringify(mcqProgress));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [mcqProgress]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -80,15 +114,23 @@ export function App() {
         event.preventDefault();
         searchInputRef.current?.focus();
       }
+      if (
+        event.key === 'Escape' &&
+        document.activeElement === searchInputRef.current
+      ) {
+        setSearchQuery('');
+        searchInputRef.current?.blur();
+      }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  const filteredDotPoints = useMemo(() => {
-    const query = searchQuery.trim().toLowerCase();
+  const query = searchQuery.trim().toLowerCase();
+
+  const visibleDotPoints = useMemo(() => {
     return coursePart.dotPoints.filter((dp) => {
-      if (activeGroup !== 'all' && dp.groupId !== activeGroup) {
+      if (!query && dp.groupId !== activeGroup) {
         return false;
       }
       if (!query) return true;
@@ -96,91 +138,134 @@ export function App() {
         dp.code,
         dp.syllabusTitle,
         dp.summary,
-        dp.learnTo,
-        dp.tensionAnalysis ?? '',
-        ...dp.nesaKeywords,
         ...dp.keyConcepts.flatMap((k) => [k.heading, ...k.points]),
-        ...(dp.comparisonTable
-          ? [
-              dp.comparisonTable.title,
-              ...dp.comparisonTable.columns,
-              ...dp.comparisonTable.rows.flat(),
-            ]
-          : []),
         ...dp.legislationAndInstruments.flatMap((l) => [l.name, l.detail]),
         ...dp.cases.flatMap((c) => [c.citation, c.principle]),
-        ...dp.nonLegalResponses.flatMap((r) => [r.actor, r.impact]),
-        dp.nesaFraming.judgement,
       ]
         .join(' ')
         .toLowerCase();
       return haystack.includes(query);
     });
-  }, [coursePart, activeGroup, searchQuery]);
+  }, [coursePart, activeGroup, query]);
+
+  const activeGroupIndex = coursePart.groups.findIndex(
+    (g) => g.id === activeGroup
+  );
+  const currentGroupMeta = coursePart.groups[activeGroupIndex];
+  const prevGroup =
+    activeGroupIndex > 0 ? coursePart.groups[activeGroupIndex - 1] : null;
+  const nextGroup =
+    activeGroupIndex >= 0 && activeGroupIndex < coursePart.groups.length - 1
+      ? coursePart.groups[activeGroupIndex + 1]
+      : null;
+
+  const handleSelectSubject = (subjectId: SubjectId) => {
+    const meta = SUBJECTS.find((s) => s.id === subjectId);
+    if (!meta) return;
+    const part = COURSE_PARTS[meta.defaultPartId];
+    setActiveSubjectId(subjectId);
+    setActivePartId(meta.defaultPartId);
+    setActiveTab('notes');
+    setActiveGroup(part.groups[0].id);
+    setActiveDotPointId(null);
+    setSearchQuery('');
+    mainScrollRef.current?.scrollTo({ top: 0 });
+  };
 
   const handleSelectPart = (partId: CoursePartId) => {
+    const part = COURSE_PARTS[partId];
     setActivePartId(partId);
-    setActiveGroup('all');
+    setActiveGroup(part.groups[0].id);
+    setActiveDotPointId(null);
+    setSearchQuery('');
+    mainScrollRef.current?.scrollTo({ top: 0 });
+  };
+
+  const handleSelectGroup = (groupId: string) => {
+    setActiveTab('notes');
+    setActiveGroup(groupId);
     setActiveDotPointId(null);
     setSearchQuery('');
     mainScrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleSelectGroup = (group: string) => {
+  const handleSelectDotPoint = (groupId: string, dotPointId: string) => {
     setActiveTab('notes');
-    setActiveGroup(group);
-    setActiveDotPointId(null);
-    mainScrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const handleSelectDotPoint = (id: string) => {
-    const found = coursePart.dotPoints.find((dp) => dp.id === id);
-    if (!found) return;
-    setActiveTab('notes');
-    setActiveGroup('all');
+    setActiveGroup(groupId);
     setSearchQuery('');
-    setActiveDotPointId(id);
+    setActiveDotPointId(dotPointId);
 
     window.requestAnimationFrame(() => {
-      const el = document.getElementById(id);
+      const el = document.getElementById(dotPointId);
       if (el) {
         el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     });
   };
 
-  const handleToggleReviewed = (id: string) => {
-    setReviewedIds((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) {
-        next.delete(id);
-      } else {
-        next.add(id);
+  const handleRateCard = (cardId: string, rating: SrsRating) => {
+    setSrsMap((prev) => ({
+      ...prev,
+      [cardId]: calculateNextSrsState(prev[cardId], rating),
+    }));
+  };
+
+  const handleResetSrs = (cardIds: string[]) => {
+    setSrsMap((prev) => {
+      const next = { ...prev };
+      for (const id of cardIds) {
+        delete next[id];
       }
       return next;
     });
   };
 
-  const partReviewedCount = coursePart.dotPoints.filter((dp) =>
-    reviewedIds.has(dp.id)
-  ).length;
+  const handleRecordMcqAttempt = (
+    mcqId: string,
+    selectedIndex: number,
+    isCorrect: boolean
+  ) => {
+    setMcqProgress((prev) => {
+      const existing = prev[mcqId];
+      return {
+        ...prev,
+        [mcqId]: {
+          attempts: (existing?.attempts ?? 0) + 1,
+          correct: (existing?.correct ?? 0) + (isCorrect ? 1 : 0),
+          lastSelectedIndex: selectedIndex,
+          lastAnsweredCorrectly: isCorrect,
+        },
+      };
+    });
+  };
+
+  const handleResetQuiz = (mcqIds: string[]) => {
+    setMcqProgress((prev) => {
+      const next = { ...prev };
+      for (const id of mcqIds) {
+        delete next[id];
+      }
+      return next;
+    });
+  };
 
   const tabs: { id: WorkspaceTab; label: string }[] = [
-    { id: 'notes', label: 'Study Notes' },
-    { id: 'authority', label: 'Cases & Statutes' },
-    { id: 'practice', label: 'Exam Practice' },
+    { id: 'notes', label: 'Notes' },
+    { id: 'recall', label: 'Flashcards' },
+    { id: 'quiz', label: 'Quiz' },
   ];
 
   return (
     <div className="flex h-screen w-screen overflow-hidden bg-canvas text-ink-primary">
       <Sidebar
         coursePart={coursePart}
+        activeSubjectId={activeSubjectId}
         activePartId={activePartId}
         activeGroup={activeGroup}
         activeDotPointId={activeDotPointId}
-        reviewedIds={reviewedIds}
         isDark={isDark}
         mobileOpen={mobileOpen}
+        onSelectSubject={handleSelectSubject}
         onSelectPart={handleSelectPart}
         onSelectGroup={handleSelectGroup}
         onSelectDotPoint={handleSelectDotPoint}
@@ -189,21 +274,21 @@ export function App() {
       />
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-line bg-canvas px-4 py-3 sm:px-8">
+        <header className="flex h-14 shrink-0 items-center justify-between gap-4 border-b border-line bg-canvas px-4 sm:px-8">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              aria-label="Open syllabus navigation"
-              className="flex h-9 w-9 items-center justify-center rounded-md border border-line text-ink-secondary hover:bg-hover lg:hidden"
+              aria-label="Open navigation"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-line text-ink-secondary hover:bg-hover lg:hidden"
             >
               <Menu className="h-4 w-4" strokeWidth={1.75} />
             </button>
 
             <div
               role="tablist"
-              aria-label="Workspace sections"
-              className="flex items-center gap-1 rounded-lg bg-subtle p-1 overflow-x-auto"
+              aria-label="Study mode"
+              className="flex items-center gap-1 rounded-lg bg-subtle p-1"
             >
               {tabs.map((tab) => (
                 <button
@@ -211,8 +296,11 @@ export function App() {
                   type="button"
                   role="tab"
                   aria-selected={activeTab === tab.id}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                  onClick={() => {
+                    setActiveTab(tab.id);
+                    mainScrollRef.current?.scrollTo({ top: 0 });
+                  }}
+                  className={`rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                     activeTab === tab.id
                       ? 'bg-elevated text-ink-strong shadow-xs'
                       : 'text-ink-muted hover:text-ink-strong'
@@ -224,124 +312,131 @@ export function App() {
             </div>
           </div>
 
-          <div className="flex flex-1 items-center justify-end gap-3 sm:flex-initial">
-            <div className="relative w-full max-w-[260px]">
-              <Search
-                className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-faint"
-                strokeWidth={1.75}
-              />
-              <input
-                ref={searchInputRef}
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search notes or cases (/)"
-                aria-label="Search syllabus notes, cases, or statutes"
-                className="w-full rounded-md border border-line bg-subtle py-1.5 pl-8 pr-8 text-xs text-ink-primary placeholder:text-ink-faint focus:border-line-focus focus:bg-surface focus:outline-none"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery('')}
-                  aria-label="Clear search"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-ink-faint hover:text-ink-strong"
-                >
-                  <X className="h-3.5 w-3.5" strokeWidth={1.75} />
-                </button>
-              )}
-            </div>
+          <div className="relative hidden w-full max-w-[220px] sm:block">
+            <Search
+              className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-faint"
+              strokeWidth={1.75}
+            />
+            <input
+              ref={searchInputRef}
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search"
+              aria-label="Search notes, flashcards, or quiz"
+              className="w-full rounded-md border border-line bg-subtle py-1.5 pl-8 pr-8 text-xs text-ink-primary placeholder:text-ink-faint focus:border-line-focus focus:bg-surface focus:outline-none"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                aria-label="Clear search"
+                className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-ink-faint hover:text-ink-strong"
+              >
+                <X className="h-3.5 w-3.5" strokeWidth={1.75} />
+              </button>
+            )}
           </div>
         </header>
 
         <main ref={mainScrollRef} className="flex-1 overflow-y-auto">
-          <div className="mx-auto max-w-4xl px-5 py-8 sm:px-8 sm:py-10">
+          <div className="mx-auto max-w-3xl px-5 py-8 sm:px-8 sm:py-10">
             {activeTab === 'notes' && (
-              <div className="space-y-12">
-                {activeGroup === 'all' && !searchQuery.trim() && (
-                  <header className="border-b border-line pb-10">
-                    <div className="text-xs text-ink-subtle">
-                      NSW HSC Legal Studies · {coursePart.overview.weighting} ·{' '}
-                      <span className="font-mono tabular-nums">
-                        {partReviewedCount} / {coursePart.dotPoints.length}
-                      </span>{' '}
-                      reviewed
-                    </div>
-                    <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight text-ink-strong sm:text-4xl">
-                      {coursePart.overview.coursePart}
-                    </h1>
-                    <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-ink-secondary">
-                      {coursePart.overview.principalFocus}
-                    </p>
+              <div className="space-y-10">
+                <div className="border-b border-line pb-5">
+                  <div className="text-xs text-ink-subtle">
+                    {coursePart.subjectLabel} · {coursePart.shortLabel}
+                  </div>
+                  <h1 className="mt-1.5 font-display text-3xl font-semibold tracking-tight text-ink-strong">
+                    {query
+                      ? `Search: "${searchQuery.trim()}"`
+                      : `${currentGroupMeta?.index}. ${currentGroupMeta?.title}`}
+                  </h1>
+                </div>
 
-                    <div className="mt-7 border-t border-line-subtle pt-5">
-                      <h2 className="font-display text-sm font-semibold text-ink-strong">
-                        Themes & Challenges
-                      </h2>
-                      <ul className="mt-3 grid gap-2 text-sm text-ink-secondary sm:grid-cols-2">
-                        {coursePart.overview.themesAndChallenges.map(
-                          (theme) => (
-                            <li key={theme} className="flex gap-2.5">
-                              <span
-                                aria-hidden="true"
-                                className="mt-2 h-1 w-1 shrink-0 rounded-full bg-ink-faint"
-                              />
-                              <span>{theme}</span>
-                            </li>
-                          )
-                        )}
-                      </ul>
-                    </div>
-                  </header>
-                )}
-
-                {filteredDotPoints.length === 0 ? (
+                {visibleDotPoints.length === 0 ? (
                   <div className="rounded-lg border border-line bg-faint p-8 text-center">
                     <p className="text-sm font-medium text-ink-strong">
-                      No syllabus dot-points matched &ldquo;{searchQuery}&rdquo;
-                    </p>
-                    <p className="mt-1 text-xs text-ink-subtle">
-                      Try searching for a statute (LEPRA, CSPA, Bail Act), case
-                      (Dietrich, Bugmy, RP v R), or syllabus topic.
+                      No notes matched &ldquo;{searchQuery}&rdquo;
                     </p>
                     <button
                       type="button"
-                      onClick={() => {
-                        setSearchQuery('');
-                        setActiveGroup('all');
-                      }}
+                      onClick={() => setSearchQuery('')}
                       className="mt-4 rounded-md border border-line bg-surface px-3.5 py-1.5 text-xs font-medium text-ink-primary hover:bg-hover"
                     >
-                      Reset Filters
+                      Clear Search
                     </button>
                   </div>
                 ) : (
-                  <div className="space-y-12">
-                    {filteredDotPoints.map((dp) => (
-                      <DotPointArticle
-                        key={dp.id}
-                        dotPoint={dp}
-                        isReviewed={reviewedIds.has(dp.id)}
-                        onToggleReviewed={handleToggleReviewed}
-                      />
+                  <div className="space-y-10">
+                    {visibleDotPoints.map((dp) => (
+                      <DotPointArticle key={dp.id} dotPoint={dp} />
                     ))}
+                  </div>
+                )}
+
+                {!query && (
+                  <div className="flex items-center justify-between border-t border-line pt-6">
+                    {prevGroup ? (
+                      <button
+                        type="button"
+                        onClick={() => handleSelectGroup(prevGroup.id)}
+                        className="inline-flex items-center gap-2 rounded-md border border-line px-3.5 py-2 text-xs font-medium text-ink-secondary hover:bg-hover hover:text-ink-strong"
+                      >
+                        <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
+                        <span>
+                          {prevGroup.index}. {prevGroup.title}
+                        </span>
+                      </button>
+                    ) : (
+                      <span />
+                    )}
+
+                    {nextGroup ? (
+                      <button
+                        type="button"
+                        onClick={() => handleSelectGroup(nextGroup.id)}
+                        className="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-xs font-medium text-accent-fg hover:bg-accent-hover"
+                      >
+                        <span>
+                          {nextGroup.index}. {nextGroup.title}
+                        </span>
+                        <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setActiveTab('quiz')}
+                        className="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-xs font-medium text-accent-fg hover:bg-accent-hover"
+                      >
+                        <span>Take the Quiz</span>
+                        <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                      </button>
+                    )}
                   </div>
                 )}
               </div>
             )}
 
-            {activeTab === 'authority' && (
-              <CasesStatutesView
+            {activeTab === 'recall' && (
+              <ActiveRecallView
                 coursePart={coursePart}
+                cards={recallCards}
+                srsMap={srsMap}
                 searchQuery={searchQuery}
-                onNavigateDotPoint={handleSelectDotPoint}
+                onRateCard={handleRateCard}
+                onResetSrs={handleResetSrs}
               />
             )}
 
-            {activeTab === 'practice' && (
-              <ExamPracticeView
+            {activeTab === 'quiz' && (
+              <McqQuizView
                 coursePart={coursePart}
+                mcqs={mcqs}
+                mcqProgress={mcqProgress}
                 searchQuery={searchQuery}
-                onNavigateDotPoint={handleSelectDotPoint}
+                onRecordAttempt={handleRecordMcqAttempt}
+                onResetQuiz={handleResetQuiz}
               />
             )}
           </div>

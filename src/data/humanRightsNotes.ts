@@ -31,23 +31,23 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
     learnTo: 'Define human rights.',
     nesaKeywords: ['Define', 'Outline'],
     summary:
-      'Human rights are basic, fundamental freedoms and entitlements inherent to every human being by virtue of their humanity alone, regardless of nationality, sex, ethnicity, religion, or legal status.',
+      'Human rights are fundamental freedoms and entitlements inherent to every person simply by virtue of being human.',
     keyConcepts: [
       {
         heading: 'Core Legal Characteristics',
         points: [
-          'Inherent — they are a birthright belonging to all humans simply because they are human, not granted as a revocable privilege by the state.',
-          'Inalienable — they cannot be surrendered, sold, or arbitrarily taken away by governments or individuals (though certain rights may be lawfully limited in narrow, proportionate circumstances).',
-          'Universal — they apply equally to every person everywhere, irrespective of jurisdiction, status, or cultural background.',
-          'Indivisible and Interdependent — civil and political rights (first generation), economic, social and cultural rights (second generation), and collective/solidarity rights (third generation) are equally vital; depriving one undermines others.',
+          'Inherent: Birthright belonging to every human, not a revocable state grant.',
+          'Inalienable: Cannot be surrendered, sold, or arbitrarily stripped by governments.',
+          'Universal: Apply equally to every person everywhere regardless of status or nationality.',
+          'Indivisible & Interdependent: All rights hold equal importance; breaching one undermines others.',
         ],
       },
       {
         heading: 'Generations of Human Rights (Vasak Framework)',
         points: [
-          'First Generation (Civil & Political): Protect liberty and participation in public life (e.g. right to life, fair trial, freedom of speech, freedom from torture).',
-          'Second Generation (Economic, Social & Cultural): Ensure material dignity and social security (e.g. right to education, healthcare, fair wages, housing).',
-          'Third Generation (Collective / Solidarity): Belong to peoples or humanity as a whole (e.g. self-determination, environmental rights, peace rights).',
+          'First Generation (Civil & Political): Protect liberty and trials (life, speech, fair trial, no torture).',
+          'Second Generation (Economic, Social & Cultural): Ensure material dignity (education, healthcare, fair pay, housing).',
+          'Third Generation (Collective): Belong to peoples collectively (self-determination, environment, peace).',
         ],
       },
     ],
@@ -55,40 +55,40 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
       {
         name: 'Universal Declaration of Human Rights (1948)',
         jurisdiction: 'International',
-        detail: 'Article 1 proclaims all human beings are born free and equal in dignity and rights; Article 2 bars discrimination.',
+        detail: 'Article 1 affirms all humans are born free and equal in dignity; Article 2 bars discrimination.',
       },
       {
         name: 'Charter of the United Nations (1945)',
         jurisdiction: 'International',
-        detail: 'Preamble and Articles 1(3), 55, and 56 commit member states to promoting universal respect for human rights.',
+        detail: 'Articles 1(3), 55, and 56 commit member states to promoting universal human rights.',
       },
     ],
     cases: [
       {
         citation: 'Mabo v Queensland (No 2) (1992) 175 CLR 1',
-        principle: 'Brennan J affirmed that international human rights values (specifically racial non-discrimination) inform the development of Australian common law.',
+        principle: 'International human rights norms (non-discrimination) inform Australian common law.',
       },
     ],
     nonLegalResponses: [
       {
         actor: 'Amnesty International',
         type: 'NGO',
-        impact: 'Educates the public and monitors state compliance against the baseline of universal, indivisible human rights.',
+        impact: 'Monitors state compliance and campaigns against arbitrary rights abuses worldwide.',
       },
     ],
     nesaFraming: {
       directive: 'Define',
       judgement:
-        'A Band 6 definition explicitly integrates the four core qualities—inherent, inalienable, universal, and indivisible—and connects them to the UN Charter (1945) and UDHR (1948) rather than offering a vague moral statement.',
+        'Anchor definitions in inherent, inalienable, universal, and indivisible qualities linked to the UN Charter (1945) and UDHR (1948).',
     },
     examPractice: {
       directive: 'Define',
       question: 'Define human rights and distinguish between individual and collective rights with reference to examples. (4 marks)',
       marks: 4,
       scaffold: [
-        'Define human rights using the four core descriptors: inherent, inalienable, universal, and indivisible.',
-        'Explain individual rights (1st/2nd generation: e.g. right to fair trial under ICCPR Art 14; right to education under ICESCR Art 13).',
-        'Contrast with collective rights exercised by groups/peoples (3rd generation: e.g. self-determination under Art 1 of ICCPR/ICESCR).',
+        'State the four core qualities: inherent, inalienable, universal, indivisible.',
+        'Illustrate individual rights (fair trial under ICCPR Art 14; education under ICESCR Art 13).',
+        'Contrast collective rights belonging to peoples (self-determination under Common Art 1).',
       ],
     },
   },
@@ -101,16 +101,16 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
     learnTo: 'Outline how human rights have changed and developed over time; investigate the evolving recognition and importance of universal human rights.',
     nesaKeywords: ['Outline', 'Investigate'],
     summary:
-      'Slavery—defined as the legal ownership and forced labour of human beings as chattel—shifted from a globally entrenched economic institution to an absolute jus cogens prohibition under international and domestic law.',
+      'Legal ownership and forced labour shifted from accepted global trade to a non-derogable jus cogens prohibition.',
     keyConcepts: [
       {
         heading: 'Historical Shift & Abolition Milestones',
         points: [
-          'Transatlantic slave trade (16th–19th centuries) treated enslaved people as property without legal personality.',
-          'William Wilberforce and the British abolitionist movement led to the Slave Trade Act 1807 (UK) (banning trading) and Slavery Abolition Act 1833 (UK) (emancipating enslaved persons across the British Empire, including Australian colonies).',
-          'US Thirteenth Amendment (1865) abolished chattel slavery after the American Civil War.',
-          'League of Nations Slavery Convention (1926) became the first comprehensive international treaty prohibiting slavery and the slave trade.',
-          'Freedom from slavery is now a non-derogable jus cogens norm, yet contemporary forced labour, debt bondage, and trafficking persist.',
+          'Chattel Slavery (16th–19th C): Transatlantic slave trade denied enslaved people legal personhood.',
+          'British Statutory Abolition: Wilberforce’s campaign drove the Slave Trade Act 1807 (UK) and Slavery Abolition Act 1833 (UK).',
+          'US Thirteenth Amendment (1865): Permanently abolished chattel slavery across the United States.',
+          'Slavery Convention (1926): First League of Nations treaty outlawing slavery and the slave trade globally.',
+          'Jus Cogens Norm: Freedom from slavery is absolute, though modern forced labour and debt bondage persist.',
         ],
       },
     ],
@@ -118,17 +118,17 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
       {
         name: 'Slavery Abolition Act 1833 (UK)',
         jurisdiction: 'Comparative',
-        detail: 'Abolished slavery throughout the British Empire.',
+        detail: 'Emancipated enslaved people throughout the British Empire, including Australian colonies.',
       },
       {
         name: 'Slavery Convention (1926) & Supplementary Convention (1956)',
         jurisdiction: 'International',
-        detail: 'Defined slavery as status/condition over which powers of ownership are exercised and extended bans to debt bondage and serfdom.',
+        detail: 'Outlawed chattel slavery and extended prohibitions to debt bondage and serfdom.',
       },
       {
         name: 'UDHR (1948) Art 4 & ICCPR (1966) Art 8',
         jurisdiction: 'International',
-        detail: 'Prohibits slavery, servitude, and forced or compulsory labour in all forms.',
+        detail: 'Absolute prohibition on slavery, servitude, and forced or compulsory labour.',
       },
       {
         name: 'Criminal Code Act 1995 (Cth) Division 270',
@@ -139,34 +139,34 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
     cases: [
       {
         citation: 'Somerset v Stewart (1772) 98 ER 499',
-        principle: 'English King’s Bench held chattel slavery was unsupported by common law in England, catalysing abolitionist momentum.',
+        principle: 'English common law does not support chattel slavery, catalysing abolitionism.',
       },
       {
         citation: 'R v Tang (2008) 237 CLR 1',
-        principle: 'High Court upheld constitutional validity of Div 270 of the Criminal Code Act 1995 (Cth) and confirmed slavery includes de facto control over liberty, not merely legal ownership.',
+        principle: 'Upheld Div 270 Criminal Code; de facto control over liberty constitutes slavery.',
       },
     ],
     nonLegalResponses: [
       {
         actor: 'Anti-Slavery International & Walk Free Foundation',
         type: 'NGO',
-        impact: 'Publishes the Global Slavery Index (estimating ~50 million people in modern slavery worldwide) to pressure legislative reform.',
+        impact: 'Publishes the Global Slavery Index (~50M affected) to drive legislative reform.',
       },
     ],
     nesaFraming: {
       directive: 'Outline',
       judgement:
-        'Demonstrate how changing ethical standards transformed slavery from lawful commerce into a jus cogens crime, while noting the gap between formal abolition and persistent modern slavery.',
+        'Shifting ethics turned slavery into a jus cogens crime, yet modern forced labour shows incomplete enforcement.',
     },
     examPractice: {
       directive: 'Outline',
       question: 'Outline the development of the abolition of slavery as a recognised human right. (4 marks)',
       marks: 4,
       scaffold: [
-        'Identify historical acceptance of chattel slavery and the abolitionist movement (Wilberforce).',
-        'Cite UK statutory milestones: Slave Trade Act 1807 and Slavery Abolition Act 1833.',
-        'Trace international codification: Slavery Convention 1926, UDHR Art 4, ICCPR Art 8.',
-        'Connect to Australian domestic law (Criminal Code Act 1995 (Cth) Div 270; R v Tang (2008)).',
+        'Note lawful chattel slavery and Wilberforce’s abolition movement.',
+        'Cite UK milestones (1807 Slave Trade Act, 1833 Slavery Abolition Act).',
+        'Cite international treaties (1926 Slavery Convention, UDHR Art 4, ICCPR Art 8).',
+        'Link to Australian law (Criminal Code Div 270; R v Tang (2008)).',
       ],
     },
   },
@@ -179,15 +179,15 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
     learnTo: 'Outline how human rights have changed and developed over time; investigate the evolving recognition and importance of universal human rights.',
     nesaKeywords: ['Outline', 'Investigate'],
     summary:
-      'Labour rights emerged out of Industrial Revolution exploitation, transforming collective bargaining and safe working conditions from criminal conspiracies into protected international and Australian statutory rights.',
+      'Industrial Revolution exploitation drove collective bargaining and safe work from criminalised strikes into statutory labour rights.',
     keyConcepts: [
       {
         heading: 'From Criminalisation to International Protection',
         points: [
-          'Industrial Revolution (18th–19th centuries) featured child labour, 14–16 hour shifts, unsafe factories, and suppressed wages.',
-          'Early trade unions were outlawed under Combination Acts; the Tolpuddle Martyrs (1834) were transported to Australia for forming a union.',
-          'Trade Union Act 1871 (UK) legalised unions; in Australia, the 1890s shearers’ and maritime strikes led to the Conciliation and Arbitration Act 1904 (Cth) and the Harvester Judgment (1907).',
-          'International Labour Organization (ILO), founded in 1919 under the Treaty of Versailles and now a UN agency, sets global labour conventions.',
+          'Industrial Exploitation: 18th–19th century factories imposed child labour, 16-hour shifts, and low pay.',
+          'Early Suppression: Combination Acts banned unions; Tolpuddle Martyrs (1834) were transported to Australia.',
+          'Legal Recognition: Trade Union Act 1871 (UK) legalised unions; Australia’s 1890s strikes led to the 1904 Arbitration Act.',
+          'ILO Formation (1919): Created under the Treaty of Versailles to set global labour conventions.',
         ],
       },
     ],
@@ -195,45 +195,45 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
       {
         name: 'UDHR (1948) Articles 23 & 24',
         jurisdiction: 'International',
-        detail: 'Recognises right to work, just remuneration, rest/leisure, and freedom to form and join trade unions.',
+        detail: 'Protects right to work, fair pay, rest, and forming or joining trade unions.',
       },
       {
         name: 'ICESCR (1966) Articles 6–8',
         jurisdiction: 'International',
-        detail: 'Protects right to safe conditions, fair wages, union membership, and the right to strike.',
+        detail: 'Codifies safe conditions, fair wages, union membership, and the right to strike.',
       },
       {
         name: 'Fair Work Act 2009 (Cth)',
         jurisdiction: 'Commonwealth',
-        detail: 'Establishes National Employment Standards (NES), unfair dismissal protections, and right to collective bargaining.',
+        detail: 'Sets National Employment Standards, unfair dismissal rules, and collective bargaining.',
       },
     ],
     cases: [
       {
         citation: 'Ex parte H.V. McKay (Harvester Case) (1907) 2 CAR 1',
-        principle: 'Established the concept of a "fair and reasonable" minimum living wage in Australia.',
+        principle: 'Established the legal benchmark of a "fair and reasonable" Australian living wage.',
       },
     ],
     nonLegalResponses: [
       {
-        actor: 'Australian Council of Trade Unions (ACTU) & International Trade Union Confederation',
+        actor: 'ACTU & International Trade Union Confederation',
         type: 'NGO',
-        impact: 'Campaigns for minimum wage increases, penalty rates, and protection of gig-economy workers.',
+        impact: 'Campaigns for minimum wage rises, safety enforcement, and gig-worker protections.',
       },
     ],
     nesaFraming: {
       directive: 'Investigate',
       judgement:
-        'Show how industrial collective action drove statutory reform (Harvester Case, Fair Work Act 2009) and remains challenged today by gig-economy precarious work and global supply-chain exploitation.',
+        'Union advocacy won statutory protections (Harvester Case, Fair Work Act 2009), though gig work and global supply chains challenge enforcement.',
     },
     examPractice: {
       directive: 'Outline',
       question: 'Outline how trade unionism contributed to the recognition of labour rights. (3 marks)',
       marks: 3,
       scaffold: [
-        'Explain Industrial Revolution exploitation and early bans on collective organisation.',
-        'Trace legal recognition (Trade Union Act 1871 (UK), ILO 1919, Harvester Case 1907).',
-        'Cite modern codification (UDHR Arts 23–24, ICESCR Arts 6–8, Fair Work Act 2009 (Cth)).',
+        'Explain Industrial Revolution exploitation and early union bans.',
+        'Trace legal milestones (Trade Union Act 1871, Harvester Case 1907, ILO 1919).',
+        'Cite modern codification (UDHR Arts 23–24, ICESCR Arts 6–8, Fair Work Act 2009).',
       ],
     },
   },
@@ -246,15 +246,15 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
     learnTo: 'Outline how human rights have changed and developed over time; investigate the evolving recognition and importance of universal human rights.',
     nesaKeywords: ['Outline', 'Investigate'],
     summary:
-      'Universal suffrage is the right of all adult citizens to vote in free, democratic elections regardless of gender, property ownership, race, or social status.',
+      'Universal suffrage guarantees all adult citizens the right to vote regardless of gender, property, race, or background.',
     keyConcepts: [
       {
         heading: 'Progressive Expansion of the Franchise',
         points: [
-          'Historically restricted to wealthy, land-owning men; expanded incrementally via Chartism (UK) and colonial reforms.',
-          'Women’s suffrage: New Zealand (1893) was first nation; South Australia (1894) granted women both voting and parliamentary candidacy; Commonwealth Franchise Act 1902 (Cth) granted most non-Indigenous Australian women federal voting rights.',
-          'Indigenous Australians: excluded in practice until the Commonwealth Electoral Act 1962 (Cth) granted federal voting rights (with compulsory enrolment introduced in 1984).',
-          'Voting age lowered from 21 to 18 in Australia in 1973.',
+          'Property Restrictions: Early voting was limited to wealthy land-owning men until Chartist reforms.',
+          'Women’s Suffrage: NZ led in 1893; SA in 1894; federal vote via Commonwealth Franchise Act 1902 (Cth).',
+          'Indigenous Australians: Excluded federally until Commonwealth Electoral Act 1962 (Cth); compulsory from 1984.',
+          'Youth Franchise: Australian federal voting age lowered from 21 to 18 in 1973.',
         ],
       },
     ],
@@ -262,50 +262,50 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
       {
         name: 'UDHR (1948) Art 21 & ICCPR (1966) Art 25',
         jurisdiction: 'International',
-        detail: 'Guarantees the right to take part in government through periodic, genuine elections by universal and equal suffrage.',
+        detail: 'Guarantees genuine periodic elections by universal and equal adult suffrage.',
       },
       {
-        name: 'Commonwealth Franchise Act 1902 (Cth) & Commonwealth Electoral Act 1918 (Cth)',
+        name: 'Commonwealth Franchise Act 1902 & Electoral Act 1918 (Cth)',
         jurisdiction: 'Commonwealth',
-        detail: 'Codifies adult federal suffrage; 1962 amendment extended voluntary federal enrolment to all Aboriginal and Torres Strait Islander peoples.',
+        detail: 'Extended federal voting to women (1902) and First Nations peoples (1962 amendment).',
       },
       {
         name: 'Australian Constitution ss 7 & 24',
         jurisdiction: 'Commonwealth',
-        detail: 'Requires members of Parliament to be "directly chosen by the people", creating an implied constitutional protection of voting rights.',
+        detail: 'Mandates Parliament be "directly chosen by the people", protecting adult suffrage.',
       },
     ],
     cases: [
       {
         citation: 'Roach v Electoral Commissioner (2007) 233 CLR 162',
-        principle: 'High Court struck down a 2006 blanket ban on all prisoners voting, holding ss 7 and 24 protect universal adult suffrage unless disenfranchisement serves a substantial, proportionate reason.',
+        principle: 'Struck down blanket prisoner voting ban under ss 7 & 24 implied voting protection.',
       },
       {
         citation: 'Rowe v Electoral Commissioner (2010) 243 CLR 1',
-        principle: 'High Court invalidated legislation that prematurely closed the electoral roll, affirming constitutional protection for participation in elections.',
+        principle: 'Invalidated premature electoral roll closure restricting democratic participation.',
       },
     ],
     nonLegalResponses: [
       {
-        actor: 'Suffragette movements (WSPU) & First Nations voting campaigns',
+        actor: 'Suffragettes (WSPU) & First Nations Voting Advocates',
         type: 'NGO',
-        impact: 'Sustained grassroots advocacy and petitions forced parliamentary extension of the franchise.',
+        impact: 'Grassroots petitions and protests forced parliamentary franchise expansion.',
       },
     ],
     nesaFraming: {
       directive: 'Investigate',
       judgement:
-        'Highlight that even in established democracies, universal suffrage requires ongoing High Court vigilance (Roach, Rowe) to prevent legislative erosion.',
+        'Even in democracies, universal suffrage relies on High Court vigilance (Roach, Rowe) to block legislative disenfranchisement.',
     },
     examPractice: {
       directive: 'Outline',
       question: 'Outline the evolution of universal suffrage in Australia and internationally. (4 marks)',
       marks: 4,
       scaffold: [
-        'Define universal suffrage and its early restriction to propertied males.',
-        'Detail women’s suffrage (SA 1894, Commonwealth Franchise Act 1902) and First Nations suffrage (1962).',
-        'Cite international recognition (UDHR Art 21, ICCPR Art 25).',
-        'Include High Court protection under ss 7 & 24 (Roach v Electoral Commissioner (2007)).',
+        'Define universal suffrage and early property-owning male restrictions.',
+        'Trace women’s suffrage (SA 1894, Cth 1902) and Indigenous suffrage (1962).',
+        'Cite international treaties (UDHR Art 21, ICCPR Art 25).',
+        'Note High Court protection under ss 7 & 24 (Roach (2007)).',
       ],
     },
   },
@@ -318,63 +318,63 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
     learnTo: 'Outline how human rights have changed and developed over time; investigate the evolving recognition and importance of universal human rights.',
     nesaKeywords: ['Outline', 'Investigate'],
     summary:
-      'Universal education is the right of all human beings—especially children—to free, compulsory primary schooling and accessible secondary and higher education without discrimination.',
+      'Universal education entitles all children to free, compulsory primary schooling and equal access to secondary and higher education.',
     keyConcepts: [
       {
         heading: 'Evolution from Elite Privilege to Global Entitlement',
         points: [
-          'Before the mid-19th century, formal education was largely restricted to wealthy males or church institutions.',
-          'Industrialisation and democratic expansion created demand for a literate citizenry and skilled workforce.',
-          'NSW Public Instruction Act 1880 (NSW) established free, secular, and compulsory public schooling for children aged 6–14.',
-          'Today, NSW Education Act 1990 (NSW) mandates schooling until age 17 (or approved training/employment).',
-          'Globally, UNESCO reports over 240 million children and youth remain out of school due to poverty, conflict, and gender barriers.',
+          'Pre-19th Century Access: Formal schooling was largely confined to church elites and wealthy males.',
+          'Industrial Demand: Expanding democracy and industry required a literate, skilled public.',
+          'Public Instruction Act 1880 (NSW): Made NSW primary schooling free, secular, and compulsory (ages 6–14).',
+          'Modern NSW Requirement: Education Act 1990 (NSW) mandates schooling or approved training to age 17.',
+          'Global Equity Gap: UNESCO reports >240M youth remain out of school due to conflict and poverty.',
         ],
       },
     ],
     legislationAndInstruments: [
       {
-        name: 'Public Instruction Act 1880 (NSW) & Education Act 1990 (NSW)',
+        name: 'Public Instruction Act 1880 & Education Act 1990 (NSW)',
         jurisdiction: 'NSW',
-        detail: 'Introduced free, secular, compulsory schooling in NSW; modern Act requires education to age 17.',
+        detail: 'Established free, secular, compulsory NSW schooling; modern Act mandates learning to 17.',
       },
       {
         name: 'UDHR (1948) Art 26 & ICESCR (1966) Arts 13–14',
         jurisdiction: 'International',
-        detail: 'Mandates free, compulsory primary education and progressive availability of secondary and tertiary education.',
+        detail: 'Mandates free compulsory primary schooling and accessible secondary/tertiary education.',
       },
       {
         name: 'Convention on the Rights of the Child (CROC, 1989) Art 28',
         jurisdiction: 'International',
-        detail: 'Requires state parties to ensure equal educational access and reduce drop-out rates.',
+        detail: 'Requires state parties to guarantee equal educational access and curb drop-outs.',
       },
     ],
     cases: [
       {
         citation: 'Brown v Board of Education of Topeka 347 US 483 (1954)',
-        principle: 'Landmark comparative ruling establishing that racially segregated public education violates equal protection.',
+        principle: 'Comparative ruling holding racially segregated public schooling violates equal rights.',
       },
     ],
     nonLegalResponses: [
       {
         actor: 'Malala Fund & UNICEF',
         type: 'NGO',
-        impact: 'Advocates for girls’ secondary education globally and monitors progress toward UN Sustainable Development Goal 4.',
+        impact: 'Advances girls’ secondary education globally and tracks UN SDG 4 progress.',
       },
     ],
     nesaFraming: {
       directive: 'Investigate',
       judgement:
-        'Education is a multiplier right (ICESCR Art 13) enabling economic mobility and civic participation, yet remains unequally realised in conflict zones and disadvantaged communities.',
+        'Education is a multiplier right (ICESCR Art 13) essential for civic equality, yet conflict and poverty still limit global access.',
     },
     examPractice: {
       directive: 'Outline',
       question: 'Explain why universal education is recognised as a fundamental human right and identify key legal protections. (4 marks)',
       marks: 4,
       scaffold: [
-        'Explain historical shift from church/elite privilege to state-funded compulsory schooling.',
-        'Cite NSW statutory milestones (Public Instruction Act 1880 (NSW); Education Act 1990 (NSW)).',
-        'Cite international instruments (UDHR Art 26, ICESCR Art 13, CROC Art 28).',
-        'Note global implementation gaps (poverty, gender exclusion, conflict).',
+        'Explain shift from church/elite privilege to state-funded compulsory schooling.',
+        'Cite NSW milestones (Public Instruction Act 1880; Education Act 1990).',
+        'Cite international protections (UDHR Art 26, ICESCR Art 13, CROC Art 28).',
+        'Note ongoing global barriers (poverty, conflict, gender exclusion).',
       ],
     },
   },
@@ -387,15 +387,15 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
     learnTo: 'Outline how human rights have changed and developed over time; investigate the evolving recognition and importance of universal human rights.',
     nesaKeywords: ['Outline', 'Investigate'],
     summary:
-      'Self-determination is a collective right allowing peoples to freely determine their political status and pursue their economic, social, and cultural development without external domination.',
+      'Self-determination is the collective right of peoples to freely choose their political status and pursue economic and cultural development.',
     keyConcepts: [
       {
         heading: 'Decolonisation & Indigenous Self-Determination',
         points: [
-          'Unlike individual rights, self-determination is a collective (third-generation) right belonging to "peoples".',
-          'Emerged after WWI (Woodrow Wilson’s Fourteen Points) and became a cornerstone of post-1945 decolonisation across Asia, Africa, and the Pacific.',
-          'Two dimensions: external self-determination (freedom from colonial rule/foreign occupation) and internal self-determination (autonomy, cultural governance, and participation within an existing state).',
-          'For Aboriginal and Torres Strait Islander peoples, UNDRIP (2007) affirms self-determination, reflected in native title, Closing the Gap partnerships, and state treaty processes (e.g. Victoria, Queensland) despite the 2023 federal Voice referendum defeat.',
+          'Collective Right: Belongs to "peoples" as a third-generation right rather than isolated individuals.',
+          'Post-1945 Decolonisation: UN Charter drove independence movements across Asia, Africa, and the Pacific.',
+          'External vs Internal Forms: External ends colonial rule; internal grants Indigenous autonomy within an existing state.',
+          'Australian Context: Reflected in native title and state treaty talks despite UNDRIP non-binding status and the 2023 Voice defeat.',
         ],
       },
     ],
@@ -403,55 +403,55 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
       {
         name: 'UN Charter (1945) Art 1(2)',
         jurisdiction: 'International',
-        detail: 'Establishes respect for equal rights and self-determination of peoples as a core UN purpose.',
+        detail: 'Establishes equal rights and self-determination of peoples as a core UN purpose.',
       },
       {
         name: 'ICCPR (1966) Art 1 & ICESCR (1966) Art 1',
         jurisdiction: 'International',
-        detail: 'Common Article 1 binds states to promote and respect the right of all peoples to self-determination.',
+        detail: 'Common Article 1 obliges states to promote and respect self-determination.',
       },
       {
         name: 'UN Declaration on the Rights of Indigenous Peoples (UNDRIP, 2007)',
         jurisdiction: 'International',
-        detail: 'Article 3 affirms Indigenous peoples’ right to self-determination; endorsed by Australia in 2009 (non-binding soft law).',
+        detail: 'Article 3 affirms Indigenous self-determination; endorsed by Australia in 2009 (soft law).',
       },
       {
         name: 'Native Title Act 1993 (Cth)',
         jurisdiction: 'Commonwealth',
-        detail: 'Statutory framework recognising traditional Indigenous connection to land and waters following Mabo (No 2).',
+        detail: 'Recognises traditional Indigenous land and water rights following Mabo (No 2).',
       },
     ],
     cases: [
       {
         citation: 'Mabo v Queensland (No 2) (1992) 175 CLR 1',
-        principle: 'Overturned terra nullius and recognised native title under Australian common law.',
+        principle: 'Rejected terra nullius and recognised native title under Australian common law.',
       },
       {
         citation: 'Love v Commonwealth; Thoms v Commonwealth (2020) 270 CLR 152',
-        principle: 'High Court held Aboriginal Australians with tripartite connection to country cannot be classified as "aliens" under s 51(xix) of the Constitution.',
+        principle: 'Aboriginal Australians with tripartite cultural connection cannot be constitutional "aliens".',
       },
     ],
     nonLegalResponses: [
       {
-        actor: 'National Indigenous Australians Agency partnerships & Uluru Dialogue',
+        actor: 'Uluru Dialogue & First Nations Advocacy',
         type: 'NGO',
-        impact: 'Advocated for the Uluru Statement from the Heart (Voice, Treaty, Truth) to advance Indigenous self-determination.',
+        impact: 'Championed Voice, Treaty, and Truth under the Uluru Statement from the Heart.',
       },
     ],
     nesaFraming: {
       directive: 'Assess',
       judgement:
-        'Self-determination directly tests state sovereignty: while external decolonisation largely succeeded, internal self-determination for Indigenous peoples and stateless nations (e.g. West Papua, Tibet) remains constrained by non-binding soft law like UNDRIP.',
+        'External decolonisation largely succeeded, while internal Indigenous self-determination remains limited by non-binding soft law like UNDRIP.',
     },
     examPractice: {
       directive: 'Investigate',
       question: 'Explain how the right to self-determination differs from individual rights and evaluate its recognition in Australia. (6 marks)',
       marks: 6,
       scaffold: [
-        'Define self-determination as a collective (3rd generation) right under UN Charter Art 1(2) and Common Art 1 of ICCPR/ICESCR.',
-        'Distinguish external (decolonisation) vs internal self-determination (autonomy/cultural governance).',
-        'Assess domestic recognition: Mabo (No 2), Native Title Act 1993 (Cth), UNDRIP endorsement (2009), Love v Commonwealth (2020).',
-        'Identify limitations: UNDRIP is non-binding soft law and 2023 Voice referendum failed, leaving constitutional reform incomplete.',
+        'Define collective nature under UN Charter Art 1(2) and Common Art 1 of ICCPR/ICESCR.',
+        'Distinguish external (independence) vs internal self-determination (autonomy).',
+        'Evaluate Australian recognition (Mabo, Native Title Act 1993, UNDRIP 2009, Love (2020)).',
+        'Note limits (UNDRIP non-binding; 2023 Voice referendum defeat).',
       ],
     },
   },
@@ -464,15 +464,15 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
     learnTo: 'Outline how human rights have changed and developed over time; investigate the evolving recognition and importance of universal human rights.',
     nesaKeywords: ['Outline', 'Investigate'],
     summary:
-      'Environmental rights recognise that a clean, healthy, and sustainable environment is essential to human life, health, and intergenerational equity, linking ecological protection to existing human rights.',
+      'Environmental rights link a clean, sustainable ecosystem directly to human life, health, and intergenerational equity.',
     keyConcepts: [
       {
         heading: 'Emergence & Enforceability Challenges',
         points: [
-          'Not included in the 1948 UDHR or 1966 Covenants; emerged as a third-generation collective right in response to transboundary pollution and climate change.',
-          'Intergenerational equity: the duty of present generations to preserve environmental quality for future generations.',
-          'UN General Assembly Resolution 76/300 (2022) formally recognised the human right to a clean, healthy, and sustainable environment (non-binding, though norm-setting).',
-          'Regional treaties (African Charter Art 24; Aarhus Convention 1998) provide clearer procedural and substantive rights than global law.',
+          'Third-Generation Evolution: Omitted from 1948 UDHR; grew from transboundary pollution and climate crises.',
+          'Intergenerational Equity: Duty of present generations to preserve environmental health for future people.',
+          'UNGA Resolution 76/300 (2022): Formally recognised a clean, healthy, sustainable environment as a human right.',
+          'Regional vs Global Law: Regional treaties (African Charter Art 24) outpace voluntary global climate pledges.',
         ],
       },
     ],
@@ -480,55 +480,55 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
       {
         name: 'Stockholm Declaration (1972) & Rio Declaration (1992)',
         jurisdiction: 'International',
-        detail: 'First soft-law instruments linking environmental quality to human dignity and sustainable development.',
+        detail: 'Early soft-law texts tying environmental protection to human dignity and sustainability.',
       },
       {
         name: 'Paris Agreement (2015) under UNFCCC',
         jurisdiction: 'International',
-        detail: 'Legally binding treaty on climate mitigation (limiting warming below 2°C / 1.5°C), though targets rely on Nationally Determined Contributions without strict sanctions.',
+        detail: 'Binding climate treaty (<2°C / 1.5°C goal), though national targets lack punitive sanctions.',
       },
       {
         name: 'UNGA Resolution 76/300 (2022)',
         jurisdiction: 'International',
-        detail: 'Recognised the right to a clean, healthy and sustainable environment as a human right.',
+        detail: 'Recognised the human right to a clean, healthy, and sustainable environment (soft law).',
       },
       {
         name: 'Climate Change Act 2022 (Cth)',
         jurisdiction: 'Commonwealth',
-        detail: 'Legislates Australia’s 43% emissions reduction target by 2030 and net zero by 2050.',
+        detail: 'Enshrines Australia’s 43% emissions cut by 2030 and net zero target by 2050.',
       },
     ],
     cases: [
       {
         citation: 'Daniel Billy et al v Australia (Torres Strait Islanders Case) (UNHRC, 2022)',
-        principle: 'UN Human Rights Committee found Australia violated ICCPR Arts 17 & 27 (culture and family life) by failing to adequately protect Torres Strait Islanders from climate impacts.',
+        principle: 'Inadequate climate adaptation violated Torres Strait Islanders’ ICCPR Arts 17 & 27 rights.',
       },
       {
         citation: 'Gloucester Resources Ltd v Minister for Planning [2019] NSWLEC 7',
-        principle: 'NSW Land and Environment Court refused Rocky Hill coal mine partly due to Scope 3 climate impacts and intergenerational equity.',
+        principle: 'Refused Rocky Hill coal mine citing Scope 3 climate harms and intergenerational equity.',
       },
     ],
     nonLegalResponses: [
       {
         actor: 'Environmental Defenders Office (EDO) & Greenpeace',
         type: 'NGO',
-        impact: 'Uses strategic climate litigation and public advocacy to hold governments and corporations accountable.',
+        impact: 'Pursues strategic climate litigation to force government and corporate accountability.',
       },
     ],
     nesaFraming: {
       directive: 'Investigate',
       judgement:
-        'While environmental rights lack a standalone binding global covenant, strategic litigation linking climate inaction to ICCPR rights (Daniel Billy v Australia) demonstrates rapid legal evolution.',
+        'Without a standalone global covenant, strategic litigation tying climate harm to ICCPR rights (Daniel Billy) drives accountability.',
     },
     examPractice: {
       directive: 'Outline',
       question: 'Outline the development of environmental rights and explain one barrier to their enforcement. (4 marks)',
       marks: 4,
       scaffold: [
-        'Define environmental rights as third-generation collective rights tied to intergenerational equity.',
-        'Trace evolution: Stockholm 1972, Rio 1992, Paris Agreement 2015, UNGA Res 76/300 (2022).',
-        'Cite case example linking climate harm to human rights (Daniel Billy v Australia, 2022).',
-        'Explain enforcement barrier: state sovereignty and reliance on voluntary national targets without punitive global sanctions.',
+        'Define environmental rights and intergenerational equity.',
+        'Trace milestones: Stockholm 1972, Rio 1992, Paris 2015, UNGA Res 76/300 (2022).',
+        'Cite Daniel Billy v Australia (2022) or Gloucester Resources [2019].',
+        'Explain sovereignty/voluntary target barriers to enforcement.',
       ],
     },
   },
@@ -541,15 +541,15 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
     learnTo: 'Outline how human rights have changed and developed over time; investigate the evolving recognition and importance of universal human rights.',
     nesaKeywords: ['Outline', 'Investigate'],
     summary:
-      'Peace rights affirm the entitlement of all peoples and individuals to live free from war, armed aggression, and nuclear destruction, underpinned by the post-WWII prohibition on the use of force.',
+      'Peace rights affirm every person’s entitlement to live free from war and aggression under post-1945 bans on armed force.',
     keyConcepts: [
       {
         heading: 'Development Since 1945',
         points: [
-          '1919 Paris Peace Conference created the League of Nations to prevent war, but lacked enforcement power.',
-          'UN Charter (1945) Article 2(4) prohibits the threat or use of force against the territorial integrity of any state, with exceptions only for self-defence (Art 51) or UN Security Council authorisation (Chapter VII).',
-          'Declaration on the Right of Peoples to Peace (1984) and UNGA Declaration on the Right to Peace (2016) affirm peace as a fundamental human entitlement (non-binding soft law).',
-          'ICC Jurisdiction over the Crime of Aggression (activated 2018 under Kampala Amendments) seeks individual criminal accountability for illegal war.',
+          'League of Nations (1919): First multilateral body formed to prevent war, though fatally weak.',
+          'UN Charter Art 2(4): Bans threat or use of force except for self-defence (Art 51) or UNSC mandate.',
+          'UN Peace Declarations (1984 & 2016): Affirm peace as an entitlement, though non-binding soft law.',
+          'Crime of Aggression (2018): Kampala Amendments allow ICC prosecution of illegal wars (limited reach).',
         ],
       },
     ],
@@ -557,49 +557,49 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
       {
         name: 'UN Charter (1945) Arts 1(1), 2(3), 2(4), 51',
         jurisdiction: 'International',
-        detail: 'Mandates peaceful dispute settlement and prohibits aggressive use of force.',
+        detail: 'Mandates peaceful dispute resolution and prohibits aggressive armed force.',
       },
       {
-        name: 'UN Declaration on the Right of Peoples to Peace (1984) & 2016 Declaration',
+        name: 'UN Declarations on the Right to Peace (1984 & 2016)',
         jurisdiction: 'International',
-        detail: 'Proclaims a sacred right of peoples to peace, though non-binding.',
+        detail: 'Proclaims a universal right of peoples to peace as non-binding soft law.',
       },
       {
         name: 'Treaty on the Prohibition of Nuclear Weapons (TPNW, 2017)',
         jurisdiction: 'International',
-        detail: 'Entered into force 2021 banning nuclear weapons; nuclear-armed states and Australia have not ratified.',
+        detail: 'Bans nuclear weapons (in force 2021); nuclear powers and Australia have not ratified.',
       },
     ],
     cases: [
       {
         citation: 'Nicaragua v United States of America [1986] ICJ Rep 14',
-        principle: 'ICJ affirmed that the prohibition on the use of force is customary international law binding on all states.',
+        principle: 'Confirmed prohibition on use of force is binding customary international law.',
       },
       {
         citation: 'Ukraine v Russian Federation (ICJ Provisional Measures, 2022)',
-        principle: 'ICJ ordered Russia to immediately suspend military operations in Ukraine, illustrating both judicial clarity and enforcement limits when a P5 state ignores orders.',
+        principle: 'ICJ ordered Russia to halt military action, showing enforcement limits against P5 powers.',
       },
     ],
     nonLegalResponses: [
       {
         actor: 'International Campaign to Abolish Nuclear Weapons (ICAN)',
         type: 'NGO',
-        impact: 'Australian-founded coalition awarded the 2017 Nobel Peace Prize for driving the adoption of the TPNW.',
+        impact: 'Australian-founded coalition awarded the 2017 Nobel Peace Prize for achieving the TPNW.',
       },
     ],
     nesaFraming: {
       directive: 'Assess',
       judgement:
-        'Despite strict UN Charter rules against aggression, peace rights are severely undermined by UN Security Council P5 veto power and non-compliance by major powers.',
+        'Strict UN Charter rules against aggression are repeatedly undermined by P5 veto paralysis and major-power defiance.',
     },
     examPractice: {
       directive: 'Outline',
       question: 'Outline the legal foundations of peace rights and assess one challenge to their enforcement. (4 marks)',
       marks: 4,
       scaffold: [
-        'Cite UN Charter Art 1(1) & Art 2(4) banning use of force, plus 1984/2016 UN Peace Declarations.',
-        'Reference customary law affirmation (Nicaragua v USA) or Rome Statute crime of aggression.',
-        'Assess challenge: P5 veto deadlock in the UNSC and state defiance of ICJ orders (e.g. Ukraine v Russia 2022).',
+        'Cite UN Charter Arts 1(1) & 2(4), plus 1984/2016 UN Peace Declarations.',
+        'Reference Nicaragua v USA [1986] and Rome Statute Crime of Aggression.',
+        'Assess P5 Security Council veto deadlock and defiance (Ukraine v Russia 2022).',
       ],
     },
   },
@@ -612,15 +612,15 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
     learnTo: 'Examine major human rights documents and explain their contribution to the development of human rights.',
     nesaKeywords: ['Examine', 'Explain'],
     summary:
-      'Adopted by the UN General Assembly in 1948, the UDHR is the foundational global statement of 30 fundamental human rights, inspiring over 200 international treaties and national constitutions.',
+      'Adopted in 1948, the UDHR sets out 30 foundational human rights and inspired over 200 treaties and constitutions.',
     keyConcepts: [
       {
         heading: 'Contribution & Legal Status',
         points: [
-          'Drafted by the UN Commission on Human Rights chaired by Eleanor Roosevelt in response to WWII atrocities.',
-          'Adopted 10 December 1948 (48 in favour, 0 against, 8 abstentions) as a UN General Assembly declaration.',
-          'Sets out 30 Articles spanning civil/political rights (Arts 3–21) and economic/social/cultural rights (Arts 22–27).',
-          'Soft Law Paradox: Formally non-binding upon adoption, giving it broad initial consensus; over time, core provisions (e.g. prohibition of torture, slavery) have crystallised into binding customary international law.',
+          'Post-WWII Creation: Drafted under Eleanor Roosevelt and adopted on 10 December 1948 (48–0, 8 abstentions).',
+          'Comprehensive 30 Articles: Spans civil/political rights (Arts 3–21) and socio-economic rights (Arts 22–27).',
+          'Soft Law Paradox: Non-binding status secured broad 1948 adoption before inspiring binding treaties.',
+          'Customary Crystallisation: Core bans (torture, slavery) have matured into binding customary international law.',
         ],
       },
     ],
@@ -628,35 +628,35 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
       {
         name: 'Universal Declaration of Human Rights (1948)',
         jurisdiction: 'International',
-        detail: '30 Articles establishing universal baseline standards (Art 3 life/liberty, Art 5 no torture, Art 14 asylum, Art 26 education).',
+        detail: '30 Articles establishing universal baseline standards (Art 3 life, Art 5 no torture, Art 14 asylum).',
       },
     ],
     cases: [
       {
         citation: 'Filártiga v Peña-Irala 630 F 2d 876 (2d Cir 1980)',
-        principle: 'Recognised UDHR’s prohibition against torture as part of binding customary international law.',
+        principle: 'Recognised UDHR’s prohibition of torture as binding customary international law.',
       },
     ],
     nonLegalResponses: [
       {
         actor: 'Human Rights Watch & UN Information Centres',
         type: 'NGO',
-        impact: 'Uses the UDHR as the universal moral and advocacy benchmark to expose state abuses worldwide.',
+        impact: 'Uses the 30 UDHR articles as a global moral benchmark to expose state abuses.',
       },
     ],
     nesaFraming: {
       directive: 'Examine',
       judgement:
-        'The UDHR’s non-binding "soft law" status was its greatest strength for achieving consensus in 1948 and catalysing the International Bill of Rights, though its lack of direct enforceability necessitated the binding 1966 Covenants.',
+        'The UDHR’s non-binding status enabled global consensus in 1948 and anchored the International Bill of Rights, though binding covenants were needed for enforcement.',
     },
     examPractice: {
       directive: 'Examine',
       question: 'Examine the contribution of the Universal Declaration of Human Rights (1948) to the development of human rights. (5 marks)',
       marks: 5,
       scaffold: [
-        'Explain post-WWII context and adoption on 10 Dec 1948 (30 Articles).',
-        'Note its status as soft law (non-binding declaration) and why that enabled global consensus.',
-        'Explain its legal legacy: foundation of the International Bill of Rights (ICCPR & ICESCR), influence on domestic bills of rights, and crystallisation of key norms into customary international law.',
+        'Explain post-WWII context and 1948 adoption of 30 Articles.',
+        'Explain soft-law status and why it enabled broad initial agreement.',
+        'Detail legacy: International Bill of Rights (ICCPR/ICESCR), domestic constitutions, and customary norms.',
       ],
     },
   },
@@ -669,15 +669,15 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
     learnTo: 'Examine major human rights documents and explain their contribution to the development of human rights.',
     nesaKeywords: ['Examine', 'Explain'],
     summary:
-      'Adopted in 1966 (in force 1976), the ICCPR is a legally binding treaty obligating ratifying states to respect and protect first-generation civil and political freedoms.',
+      'In force since 1976, the ICCPR legally binds ratifying states to immediately uphold first-generation civil and political freedoms.',
     keyConcepts: [
       {
         heading: 'Key Rights, Obligations & Oversight',
         points: [
-          'Covers right to life (Art 6), freedom from torture (Art 7), freedom from slavery (Art 8), fair trial and equality before the law (Art 14), privacy (Art 17), freedom of expression (Art 19), voting (Art 25), and minority cultural rights (Art 27).',
-          'Binding "hard law" on ratifying states (170+ parties, including Australia, which ratified in 1980).',
-          'Monitored by the UN Human Rights Committee (UNHRCtee), which reviews periodic state reports and—under the First Optional Protocol (ratified by Australia in 1991)—hears individual complaints.',
-          'Second Optional Protocol (1989) aims at abolition of the death penalty (ratified by Australia in 1990).',
+          'First-Generation Protections: Life (Art 6), no torture (Art 7), fair trial (Art 14), expression (Art 19), voting (Art 25).',
+          'Binding Hard Law: Immediately obligates 170+ state parties (ratified by Australia in 1980).',
+          'UNHRCtee & First Optional Protocol: Audits state reports and hears individual complaints (Australia ratified 1991).',
+          'Second Optional Protocol (1989): Commits ratifying parties (Australia 1990) to abolishing the death penalty.',
         ],
       },
     ],
@@ -685,41 +685,41 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
       {
         name: 'International Covenant on Civil and Political Rights (1966)',
         jurisdiction: 'International',
-        detail: 'Immediate obligation on states to respect civil and political rights; non-derogable core rights under Art 4.',
+        detail: 'Immediate binding duty on states to protect civil/political rights; non-derogable core (Art 4).',
       },
       {
         name: 'First & Second Optional Protocols to the ICCPR',
         jurisdiction: 'International',
-        detail: 'First creates individual complaints mechanism; Second abolishes the death penalty.',
+        detail: 'First allows individual UN complaints; Second abolishes capital punishment.',
       },
     ],
     cases: [
       {
         citation: 'Toonen v Australia (UNHRC Communication No. 488/1992, 1994)',
-        principle: 'UN Human Rights Committee found Tasmanian anti-gay laws breached ICCPR Arts 17 & 26, prompting the Human Rights (Sexual Conduct) Act 1994 (Cth).',
+        principle: 'Tasmanian anti-gay laws breached ICCPR Arts 17 & 26, triggering 1994 federal reform.',
       },
     ],
     nonLegalResponses: [
       {
         actor: 'Human Rights Law Centre (HRLC)',
         type: 'NGO',
-        impact: 'Assists Australians in lodging individual communications to the UN Human Rights Committee under the First Optional Protocol.',
+        impact: 'Assists Australians in bringing individual complaints before the UN Human Rights Committee.',
       },
     ],
     nesaFraming: {
       directive: 'Explain',
       judgement:
-        'The ICCPR converted UDHR civil and political rights into binding treaty law with an individual complaints mechanism, though Committee "views" remain non-enforceable if a state invokes sovereignty.',
+        'The ICCPR turned civil/political ideals into binding treaty law and individual petitions, though Committee "views" remain non-coercive.',
     },
     examPractice: {
       directive: 'Explain',
       question: 'Explain how the ICCPR promotes and enforces human rights, using an Australian example. (5 marks)',
       marks: 5,
       scaffold: [
-        'Identify ICCPR (1966, in force 1976) as binding treaty law protecting 1st-generation rights (Arts 6, 7, 14, 17, 19, 25).',
-        'Explain monitoring via the UN Human Rights Committee and First Optional Protocol individual complaints.',
-        'Apply Toonen v Australia (1994) leading to the Human Rights (Sexual Conduct) Act 1994 (Cth).',
-        'Evaluate limitation: Committee views are persuasive rather than legally coercive.',
+        'Identify ICCPR (1966/1976) protecting 1st-generation rights (Arts 6, 7, 14, 17, 25).',
+        'Explain UNHRCtee monitoring and First Optional Protocol individual petitions.',
+        'Apply Toonen v Australia (1994) leading to Human Rights (Sexual Conduct) Act 1994 (Cth).',
+        'Note non-enforceable limitation of Committee views.',
       ],
     },
   },
@@ -732,15 +732,15 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
     learnTo: 'Examine major human rights documents and explain their contribution to the development of human rights.',
     nesaKeywords: ['Examine', 'Explain'],
     summary:
-      'Adopted alongside the ICCPR in 1966 (in force 1976), the ICESCR binds ratifying states to progressively realise second-generation economic, social, and cultural rights to ensure human dignity.',
+      'In force since 1976, the ICESCR binds states to progressively realise second-generation socio-economic rights using maximum available resources.',
     keyConcepts: [
       {
         heading: 'Progressive Realisation & Significance',
         points: [
-          'Protects right to self-determination (Art 1), fair work and unions (Arts 6–8), social security (Art 9), adequate standard of living including food/housing (Art 11), health (Art 12), and education (Arts 13–14).',
-          'Standard of Compliance (Art 2): Requires states to take steps "to the maximum of its available resources" toward "progressive realisation" (acknowledging differing economic capacities).',
-          'Monitored by the Committee on Economic, Social and Cultural Rights (CESCR); Optional Protocol (2008, in force 2013) allows individual complaints—though Australia has NOT ratified the Optional Protocol.',
-          'Together, the UDHR + ICCPR + ICESCR form the International Bill of Rights.',
+          'Second-Generation Rights: Fair work (Arts 6–8), social security (Art 9), housing/food (Art 11), health (Art 12), education (Art 13).',
+          'Progressive Realisation (Art 2): Requires steps "to the maximum of available resources" rather than instant results.',
+          'Optional Protocol (2008): Enables individual CESCR complaints, though Australia has NOT ratified it.',
+          'International Bill of Rights: Formed collectively by the UDHR (1948), ICCPR (1966), and ICESCR (1966).',
         ],
       },
     ],
@@ -748,41 +748,41 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
       {
         name: 'International Covenant on Economic, Social and Cultural Rights (1966)',
         jurisdiction: 'International',
-        detail: 'Ratified by Australia in 1975; creates obligations for progressive realisation of socio-economic rights.',
+        detail: 'Ratified by Australia in 1975; mandates progressive realisation of socio-economic rights.',
       },
       {
         name: 'Optional Protocol to the ICESCR (2008)',
         jurisdiction: 'International',
-        detail: 'Establishes individual complaints mechanism; Australia has not signed or ratified.',
+        detail: 'Creates individual CESCR complaints; Australia has neither signed nor ratified.',
       },
     ],
     cases: [
       {
         citation: 'Government of the Republic of South Africa v Grootboom [2000] ZACC 19',
-        principle: 'Comparative constitutional ruling interpreting socio-economic housing rights as requiring reasonable, progressive state programs for the vulnerable.',
+        principle: 'Socio-economic housing rights require reasonable, progressive state programs for the vulnerable.',
       },
     ],
     nonLegalResponses: [
       {
-        actor: 'ACOSS (Australian Council of Social Service) & Oxfam',
+        actor: 'ACOSS & Oxfam Australia',
         type: 'NGO',
-        impact: 'Submits shadow reports to the UN CESCR highlighting poverty, housing affordability, and welfare adequacy in Australia.',
+        impact: 'Files UN CESCR shadow reports exposing housing, poverty, and welfare gaps in Australia.',
       },
     ],
     nesaFraming: {
       directive: 'Examine',
       judgement:
-        'ICESCR completed the International Bill of Rights by elevating socio-economic dignity into treaty law, yet its "progressive realisation" wording and Australia’s non-ratification of its Optional Protocol weaken direct domestic accountability.',
+        'ICESCR completed the International Bill of Rights, yet "progressive realisation" wording and unratified complaints weaken Australian accountability.',
     },
     examPractice: {
       directive: 'Examine',
       question: 'Compare the contribution of the ICCPR and ICESCR as parts of the International Bill of Rights. (6 marks)',
       marks: 6,
       scaffold: [
-        'Define the International Bill of Rights (UDHR 1948 + ICCPR 1966 + ICESCR 1966).',
-        'Compare rights protected: ICCPR (1st-gen civil/political) vs ICESCR (2nd-gen economic/social/cultural).',
-        'Contrast compliance duties: immediate respect (ICCPR) vs progressive realisation to maximum available resources (ICESCR Art 2).',
-        'Contrast enforcement in Australia: Australia ratified ICCPR First Optional Protocol (Toonen), but has not ratified ICESCR Optional Protocol.',
+        'Define the International Bill of Rights (UDHR + ICCPR + ICESCR).',
+        'Contrast protected rights (1st-generation civil/political vs 2nd-generation socio-economic).',
+        'Contrast compliance duty (immediate respect vs Art 2 progressive realisation).',
+        'Contrast Australian complaint access (ICCPR First Optional Protocol ratified vs ICESCR unratified).',
       ],
     },
   },
@@ -795,15 +795,15 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
     learnTo: 'Assess the role of state sovereignty in promoting and enforcing human rights.',
     nesaKeywords: ['Assess', 'Evaluate'],
     summary:
-      'State sovereignty is the foundational principle of international law that each nation-state has supreme legal authority over its territory and population, free from external interference—acting as both the primary vehicle for and greatest barrier to human rights enforcement.',
+      'State sovereignty gives each nation supreme authority over its territory—acting as both the engine for domestic enforcement and the biggest shield against intervention.',
     keyConcepts: [
       {
         heading: 'Dual Role: Shield vs Sword',
         points: [
-          'Criteria for statehood (Montevideo Convention 1933): permanent population, defined territory, effective government, capacity to enter international relations.',
-          'Positive Role (Promoter): Only sovereign states can ratify treaties, pass domestic legislation, fund courts, and deploy police to protect rights on the ground.',
-          'Negative Role (Barrier): States invoke sovereignty and non-interference (UN Charter Art 2(7)) to refuse treaty ratification, attach reservations, or reject UN/ICJ/ICC intervention.',
-          'Evolving Doctrine — Responsibility to Protect (R2P, 2005): Reframed sovereignty as a conditional responsibility; if a state fails to protect its population from genocide, war crimes, ethnic cleansing, or crimes against humanity, the international community has a duty to intervene (last resort via UNSC).',
+          'Montevideo Criteria (1933): Permanent population, defined territory, effective government, capacity for relations.',
+          'Positive Role (Promoter): Only sovereign states ratify treaties, enact statutes, and fund domestic courts.',
+          'Negative Role (Barrier): States invoke UN Charter Art 2(7) non-interference to ignore treaties, ICJ orders, or UN inquiries.',
+          'Responsibility to Protect (R2P, 2005): Reframed sovereignty as conditional; UNSC may intervene against mass atrocities.',
         ],
       },
     ],
@@ -811,42 +811,41 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
       {
         name: 'UN Charter (1945) Article 2(1) & Article 2(7)',
         jurisdiction: 'International',
-        detail: 'Affirms sovereign equality and prohibits UN intervention in matters essentially within domestic jurisdiction, except Chapter VII enforcement.',
+        detail: 'Affirms sovereign equality and bars UN interference in domestic matters outside Chapter VII.',
       },
       {
         name: '2005 World Summit Outcome (R2P Paragraphs 138–139)',
         jurisdiction: 'International',
-        detail: 'Articulates the three pillars of Responsibility to Protect.',
+        detail: 'Defines the three pillars of the Responsibility to Protect against mass atrocities.',
       },
     ],
     cases: [
       {
         citation: 'Libya Intervention (UNSC Resolution 1973, 2011) vs Syria Deadlock',
-        principle: 'Demonstrates R2P’s selective effectiveness: authorised in Libya to prevent civilian slaughter, but blocked in Syria and Myanmar by P5 veto power.',
+        principle: 'R2P succeeded in protecting Libyan civilians, yet P5 vetoes paralysed action in Syria and Myanmar.',
       },
     ],
     nonLegalResponses: [
       {
         actor: 'International Crisis Group & Human Rights Watch',
         type: 'NGO',
-        impact: 'Documents mass atrocities to build diplomatic pressure against governments hiding behind state sovereignty.',
+        impact: 'Documents atrocities to counter governments hiding abuses behind state sovereignty.',
       },
     ],
     nesaFraming: {
       directive: 'Assess',
       judgement:
-        'State sovereignty is a double-edged sword: indispensable because domestic law is the most effective enforcement mechanism, yet the foremost obstacle when authoritarian or reluctant states refuse accountability.',
+        'State sovereignty is a double-edged sword: essential for enforceable domestic statutes, yet the primary obstacle when states reject accountability.',
     },
     examPractice: {
       directive: 'Assess',
       question: 'Assess the role of state sovereignty in promoting and enforcing human rights. (8 marks)',
       marks: 8,
       scaffold: [
-        'Define state sovereignty (UN Charter Art 2(1), Montevideo Convention 1933).',
-        'Assess positive role: states ratify treaties and enact enforceable domestic statutes (e.g. Australia’s Racial Discrimination Act 1975).',
-        'Assess negative role: treaty non-ratification, reservations, and ignoring UNHRC/ICJ rulings (e.g. Russia, North Korea, Australia’s offshore detention critique).',
-        'Analyse R2P (2005) as an attempt to balance sovereignty with humanitarian intervention, evaluating mixed outcomes (Libya 2011 vs Syria/Myanmar).',
-        'Deliver explicit balanced judgement.',
+        'Define sovereignty (UN Charter Art 2(1), Montevideo Convention 1933).',
+        'Assess positive role (ratification, domestic statutes like Australia’s RDA 1975).',
+        'Assess negative role (non-ratification, reservations, defiance of UN/ICJ orders).',
+        'Evaluate R2P (2005) balancing sovereignty with intervention (Libya 2011 vs Syria veto deadlock).',
       ],
     },
   },
@@ -859,25 +858,25 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
     learnTo: 'Evaluate the effectiveness of international responses in promoting and enforcing human rights.',
     nesaKeywords: ['Evaluate', 'Examine'],
     summary:
-      'The UN and regional IGOs set universal and regional human rights norms, conduct peer reviews, and coordinate peacekeeping, though their enforcement relies heavily on state cooperation and Security Council consensus.',
+      'The UN and regional IGOs set universal norms and audit compliance, though enforcement remains uneven due to Security Council vetoes.',
     keyConcepts: [
       {
         heading: 'The United Nations (UN) Organs',
         points: [
-          'UN General Assembly (UNGA): Passes human rights declarations/resolutions (e.g. UDHR 1948, UNDRIP 2007, Res 76/300) and oversees the UNHRC; resolutions are generally non-binding.',
-          'UN Security Council (UNSC): Only UN body able to issue legally binding resolutions, sanctions, peacekeeping mandates, and ICC referrals under Chapter VII—frequently paralysed by the P5 veto (US, UK, France, Russia, China).',
-          'UN Human Rights Council (UNHRC): 47-member intergovernmental body running the Universal Periodic Review (UPR) of all 193 UN states every 4.5 years and appointing Special Rapporteurs; criticised for politicisation when rights-abusing states gain seats.',
-          'Office of the High Commissioner for Human Rights (OHCHR): Administrative agency coordinating UN human rights treaties and field monitoring.',
+          'UN General Assembly (UNGA): Passes norm-setting declarations (UDHR, UNDRIP), though resolutions lack binding force.',
+          'UN Security Council (UNSC): Issues binding Chapter VII sanctions and ICC referrals, often blocked by P5 vetoes.',
+          'UN Human Rights Council (UNHRC): Runs Universal Periodic Review (UPR) every 4.5 years; undermined by politicisation.',
+          'OHCHR Secretariat: Coordinates treaty bodies and dispatches global human rights field monitors.',
         ],
       },
       {
         heading: 'Intergovernmental Organisations (IGOs)',
         points: [
-          'Council of Europe (46 states): Operates the European Convention on Human Rights (1950) and the binding European Court of Human Rights—widely considered the most effective regional regime.',
-          'European Union (EU): Requires strict human rights compliance (Copenhagen Criteria) for membership and enforces the Charter of Fundamental Rights.',
-          'African Union (AU): Enforces the African Charter on Human and Peoples’ Rights via the African Court.',
-          'Commonwealth of Nations: Can suspend member states for serious democracy/rights breaches (e.g. Zimbabwe 2002, Fiji 2009).',
-          'ASEAN: Established AICHR (2009), though weak due to its strict "non-interference" consensus doctrine (e.g. Rohingya crisis in Myanmar).',
+          'Council of Europe (ECtHR): Enforces the binding European Convention (1950)—strongest regional model.',
+          'European Union (EU): Ties membership (Copenhagen Criteria) and funding to Charter of Fundamental Rights compliance.',
+          'African Union (AU): Operates the African Charter and African Court to adjudicate regional violations.',
+          'Commonwealth of Nations: Suspends members for severe democracy/rights breaches (e.g. Zimbabwe, Fiji).',
+          'ASEAN (AICHR): Weak enforcement due to strict "non-interference" consensus rules (e.g. Myanmar).',
         ],
       },
     ],
@@ -885,40 +884,40 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
       {
         name: 'UN Charter (1945) Chapter VII',
         jurisdiction: 'International',
-        detail: 'Empowers UNSC to impose sanctions or authorise force for threats to international peace and security.',
+        detail: 'Authorises binding UNSC sanctions, peacekeeping, or military force for security threats.',
       },
       {
         name: 'European Convention on Human Rights (1950)',
         jurisdiction: 'Comparative',
-        detail: 'Binding regional human rights treaty enforceable by individuals before the ECtHR.',
+        detail: 'Binding regional treaty allowing individual petitions directly to the ECtHR.',
       },
     ],
     cases: [
       {
         citation: 'UNHRC Universal Periodic Review of Australia (2021)',
-        principle: 'Peer review recommending Australia raise the age of criminal responsibility from 10 to 14 and end mandatory offshore immigration detention.',
+        principle: 'Recommended Australia raise criminal responsibility age to 14 and end offshore detention.',
       },
     ],
     nonLegalResponses: [
       {
-        actor: 'UN Special Rapporteurs & IGO Election Monitors',
+        actor: 'UN Special Rapporteurs & Election Monitors',
         type: 'IGO / Body',
-        impact: 'Independent thematic reporting creates diplomatic pressure and shapes international norm-setting.',
+        impact: 'Independent thematic reporting creates diplomatic pressure and shapes international norms.',
       },
     ],
     nesaFraming: {
       directive: 'Evaluate',
       judgement:
-        'The UN and IGOs are highly effective at standard-setting, monitoring (UPR), and regional enforcement in Europe, but moderately ineffective at coercing powerful or non-compliant states due to P5 veto deadlocks and non-interference norms.',
+        'UN and regional bodies excel at standard-setting (ECtHR, UPR), yet enforce poorly against major powers due to P5 vetoes and non-interference rules.',
     },
     examPractice: {
       directive: 'Evaluate',
       question: 'Evaluate the effectiveness of the United Nations and intergovernmental organisations in promoting and enforcing human rights. (8 marks)',
       marks: 8,
       scaffold: [
-        'Evaluate UN organs: UNGA (norm-setting), UNHRC & UPR (universal monitoring vs politicisation), UNSC (Chapter VII binding powers vs P5 veto paralysis).',
-        'Evaluate regional IGOs: compare strong enforcement (Council of Europe / ECtHR) with weaker non-interference models (ASEAN / AICHR) and Commonwealth suspensions.',
-        'Reach a clear evaluative conclusion weighing strong promotion against inconsistent enforcement.',
+        'Evaluate UN organs: UNGA (soft law), UNHRC/UPR (peer review vs politicisation), UNSC (Chapter VII vs P5 veto).',
+        'Compare regional IGOs: Council of Europe/ECtHR (strong) vs ASEAN/AICHR (non-interference) & Commonwealth suspensions.',
+        'Deliver explicit balanced evaluation separating promotion from enforcement.',
       ],
     },
   },
@@ -931,22 +930,22 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
     learnTo: 'Evaluate the effectiveness of international responses in promoting and enforcing human rights.',
     nesaKeywords: ['Evaluate', 'Assess'],
     summary:
-      'International courts prosecute atrocity crimes and adjudicate state disputes, treaty bodies audit compliance, while NGOs and the media investigate abuses and mobilise global public pressure.',
+      'International courts prosecute atrocity crimes and state disputes while treaty bodies, NGOs, and media expose abuses and build compliance pressure.',
     keyConcepts: [
       {
         heading: 'Courts, Tribunals & Independent Statutory Authorities',
         points: [
-          'International Court of Justice (ICJ): Judicial arm of the UN; hears disputes between states only (not individuals). Rulings are binding on consenting parties, but unenforceable without UNSC backing.',
-          'International Criminal Court (ICC): Permanent court established by the Rome Statute (1998, operational 2002) prosecuting individuals for genocide, crimes against humanity, war crimes, and aggression. Operates on complementarity (acts only when domestic courts are unwilling or unable). Major powers (US, China, Russia, India) are non-parties.',
-          'Ad Hoc Tribunals: ICTY (former Yugoslavia) and ICTR (Rwanda) pioneered international criminal accountability for genocide and sexual violence as a war crime.',
-          'Independent Statutory Authorities (Treaty Bodies): UNHRCtee (ICCPR), CESCR, Committee on the Rights of the Child (CROC), Committee Against Torture (CAT) — assess state reports and individual complaints, issuing non-binding "views".',
+          'International Court of Justice (ICJ): Hears state-vs-state disputes only; relies on state consent and UNSC enforcement.',
+          'International Criminal Court (ICC): Rome Statute (1998) prosecutes individuals via complementarity; US, China, Russia, India absent.',
+          'Ad Hoc Tribunals (ICTY & ICTR): Pioneered genocide and sexual-violence convictions in Yugoslavia and Rwanda.',
+          'UN Treaty Bodies (UNHRCtee, CESCR, CROC): Audit state reports and complaints, issuing non-binding "views".',
         ],
       },
       {
         heading: 'Non-Government Organisations (NGOs) & The Media',
         points: [
-          'NGOs (Amnesty International, Human Rights Watch, ICRC): Independent, non-profit bodies conducting fact-finding, publishing shadow reports, lobbying governments, and providing humanitarian aid (ICRC oversees Geneva Conventions). Lack coercive enforcement power.',
-          'The Media: Investigates and broadcasts abuses ("naming and shaming"), shapes public opinion, and pressures politicians to act. Effectiveness is limited by state censorship, disinformation, journalist killings, and "compassion fatigue".',
+          'NGOs (Amnesty, HRW, ICRC): Conduct investigations, file shadow reports, and oversee Geneva Conventions without coercive power.',
+          'The Media: Names and shames violators via investigative journalism, though limited by censorship and compassion fatigue.',
         ],
       },
     ],
@@ -954,55 +953,53 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
       {
         name: 'Rome Statute of the International Criminal Court (1998)',
         jurisdiction: 'International',
-        detail: 'Establishes ICC jurisdiction over genocide, crimes against humanity, war crimes, and aggression.',
+        detail: 'Grants ICC jurisdiction over genocide, crimes against humanity, war crimes, and aggression.',
       },
       {
         name: 'Statute of the International Court of Justice (1945)',
         jurisdiction: 'International',
-        detail: 'Limits contentious jurisdiction to states that consent.',
+        detail: 'Restricts contentious ICJ rulings to states that consent to jurisdiction.',
       },
     ],
     cases: [
       {
         citation: 'Prosecutor v Thomas Lubanga Dyilo (ICC, 2012)',
-        principle: 'First ICC conviction—found Congolese militia leader guilty of war crimes for conscripting child soldiers.',
+        principle: 'First ICC conviction—found militia leader guilty of war crimes using child soldiers.',
       },
       {
         citation: 'South Africa v Israel (ICJ Provisional Measures, 2024)',
-        principle: 'Demonstrates ICJ authority to issue provisional orders under the Genocide Convention, alongside challenges of practical compliance.',
+        principle: 'Illustrated ICJ Genocide Convention orders alongside practical state compliance limits.',
       },
       {
         citation: 'Prosecutor v Jean-Paul Akayesu (ICTR, 1998)',
-        principle: 'First international judgment defining rape and sexual violence as constitutive acts of genocide.',
+        principle: 'Landmark ICTR judgment defining systemic rape and sexual violence as genocide.',
       },
     ],
     nonLegalResponses: [
       {
-        actor: 'International Committee of the Red Cross (ICRC) & Amnesty International',
+        actor: 'ICRC & Amnesty International',
         type: 'NGO',
-        impact: 'ICRC inspects POW camps under the Geneva Conventions; Amnesty campaigns globally for prisoners of conscience.',
+        impact: 'ICRC inspects POW camps under Geneva Conventions; Amnesty campaigns for political prisoners.',
       },
       {
-        actor: 'Investigative Journalism (Reuters, BBC, Al Jazeera, Bellingcat)',
+        actor: 'Investigative Journalism (Reuters, BBC, Bellingcat)',
         type: 'Media',
-        impact: 'Open-source intelligence and on-the-ground reporting document war crimes for future ICC prosecutions.',
+        impact: 'Uses open-source intelligence to document atrocity crimes for ICC prosecutors.',
       },
     ],
     nesaFraming: {
       directive: 'Evaluate',
       judgement:
-        'While the ICC and ICJ represent landmark progress against impunity, limited jurisdiction (non-party states) and lack of a global police force mean they rely heavily on state cooperation, complemented by NGO and media exposure.',
+        'Courts ended total impunity (Lubanga, Akayesu), yet non-party powers and zero global policing mean enforcement relies heavily on NGO/media pressure.',
     },
     examPractice: {
       directive: 'Evaluate',
       question: 'Evaluate the effectiveness of international courts, tribunals, NGOs, and the media in enforcing human rights. (10 marks)',
       marks: 10,
       scaffold: [
-        'Evaluate ICJ (state-only jurisdiction, advisory opinions, compliance limits).',
-        'Evaluate ICC (Rome Statute, complementarity, Lubanga conviction vs non-ratification by US/Russia/China & high cost/few convictions).',
+        'Evaluate ICJ (state consent, advisory role) and ICC (complementarity, Lubanga vs non-party superpowers & cost).',
         'Evaluate UN Treaty Bodies (Toonen, non-binding views).',
-        'Evaluate NGOs (ICRC, HRW, Amnesty — fact-finding, shadow reports, no coercive power) & Media (naming and shaming vs censorship/safety risks).',
-        'Conclude with nuanced synthesis.',
+        'Evaluate NGOs (ICRC, HRW) and Media (naming/shaming vs censorship/safety risks).',
       ],
     },
   },
@@ -1015,16 +1012,16 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
     learnTo: 'Outline how human rights are incorporated into Australian domestic law.',
     nesaKeywords: ['Outline', 'Explain'],
     summary:
-      'Australia operates a dualist legal system: signing and ratifying an international human rights treaty does not automatically make it enforceable in Australian courts until Parliament enacts corresponding domestic legislation.',
+      'Australia is a dualist system: ratified human rights treaties only become enforceable domestic law once Parliament passes legislation.',
     keyConcepts: [
       {
         heading: 'Three-Stage Treaty Incorporation Process',
         points: [
-          '1. Signing: The Commonwealth Executive signs the treaty, signalling intent not to defeat its object and purpose (not yet legally binding domestically).',
-          '2. Ratification: Executive formally binds Australia at international law after review by the Joint Standing Committee on Treaties (JSCOT).',
-          '3. Domestic Enactment (Incorporation): Federal Parliament passes statute law under the external affairs power (Constitution s 51(xxix)) giving the treaty domestic legal force.',
-          'Contrast with Monist Systems (e.g. France, Netherlands), where ratified treaties automatically take domestic legal effect.',
-          'Consequence: Unincorporated treaties (e.g. CROC 1989, ICESCR 1966 in part) can guide administrative expectations or statutory ambiguity, but cannot override clear Australian statutes.',
+          'Signing (Stage 1): Executive signs treaty signalling intent, without creating enforceable domestic rights.',
+          'Ratification (Stage 2): Executive binds Australia internationally after Joint Standing Committee on Treaties (JSCOT) review.',
+          'Domestic Enactment (Stage 3): Parliament passes statute under s 51(xxix) external affairs power for domestic force.',
+          'Dualist vs Monist Systems: Monist nations (France, Netherlands) give ratified treaties automatic domestic effect.',
+          'Unincorporated Treaties: Treaties like CROC guide statutory ambiguity, but cannot override clear domestic statutes.',
         ],
       },
     ],
@@ -1032,44 +1029,44 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
       {
         name: 'Australian Constitution s 61 & s 51(xxix)',
         jurisdiction: 'Commonwealth',
-        detail: 'Executive enters treaties (s 61); Parliament incorporates them into domestic law via the external affairs power (s 51(xxix)).',
+        detail: 'Executive ratifies treaties (s 61); Parliament incorporates them under external affairs (s 51(xxix)).',
       },
       {
         name: 'Racial Discrimination Act 1975 (Cth)',
         jurisdiction: 'Commonwealth',
-        detail: 'Domestic incorporation of the International Convention on the Elimination of All Forms of Racial Discrimination (ICERD).',
+        detail: 'Domestically incorporates the International Convention on Racial Discrimination (ICERD).',
       },
     ],
     cases: [
       {
         citation: 'Minister for Immigration and Ethnic Affairs v Teoh (1995) 183 CLR 273',
-        principle: 'High Court held ratification of an unincorporated treaty (CROC) creates a "legitimate expectation" that administrative decision-makers will act consistently with it (later narrowed by Lam (2003)).',
+        principle: 'Ratifying an unincorporated treaty (CROC) creates a "legitimate expectation" in decisions.',
       },
       {
         citation: 'Commonwealth v Tasmania (Tasmanian Dam Case) (1983) 158 CLR 1',
-        principle: 'Confirmed Parliament can use s 51(xxix) external affairs power to enact domestic laws implementing bona fide international treaties, even on traditionally state matters.',
+        principle: 'Confirmed Parliament can use s 51(xxix) external affairs to implement bona fide treaties.',
       },
     ],
     nonLegalResponses: [
       {
-        actor: 'Australian Law Reform Commission (ALRC) & Law Council of Australia',
+        actor: 'ALRC & Law Council of Australia',
         type: 'NGO',
-        impact: 'Audits federal legislation against ratified treaties and recommends domestic incorporation where gaps exist.',
+        impact: 'Audits federal laws against ratified treaties and recommends domestic incorporation.',
       },
     ],
     nesaFraming: {
       directive: 'Outline',
       judgement:
-        'Understanding Australia’s dualist system explains why Australia can ratify major treaties like ICESCR or CROC while leaving significant gaps in enforceable domestic remedies.',
+        'Dualism explains why Australia can ratify treaties like ICESCR and CROC while leaving major gaps in enforceable domestic remedies.',
     },
     examPractice: {
       directive: 'Outline',
       question: 'Outline how international human rights are incorporated into Australian domestic law. (4 marks)',
       marks: 4,
       scaffold: [
-        'Define Australia as a dualist system (contrasting briefly with monism).',
-        'Outline the 3 steps: signing (Executive), ratification (JSCOT review), and enactment by Parliament under s 51(xxix).',
-        'Give an example of full incorporation (Racial Discrimination Act 1975 implementing ICERD) vs partial/unincorporated treaties (CROC, Teoh (1995)).',
+        'Define Australia as a dualist system (contrasted with monism).',
+        'Outline signing (Executive), ratification (JSCOT), and statutory enactment (s 51(xxix)).',
+        'Contrast incorporated law (RDA 1975) with unincorporated treaties (CROC, Teoh).',
       ],
     },
   },
@@ -1082,77 +1079,76 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
     learnTo: 'Evaluate the effectiveness of Australian responses in promoting and enforcing human rights.',
     nesaKeywords: ['Evaluate', 'Examine'],
     summary:
-      'In the absence of a federal Bill of Rights, human rights in Australia are protected through a "patchwork" of limited constitutional guarantees, structural safeguards (division and separation of powers), federal/state statutes, and common law presumptions.',
+      'Without a federal Bill of Rights, Australia protects rights via narrow constitutional guarantees, structural powers, statutes, and common law.',
     keyConcepts: [
       {
         heading: 'The Australian Constitution',
         points: [
-          'Express Rights (only 5): right to vote (s 41 — narrowly read), protection against acquisition of property on unjust terms (s 51(xxxi)), trial by jury for federal indictable offences (s 80), freedom of religion (s 116), and prohibition of interstate discrimination (s 117).',
-          'Implied Rights: High Court has inferred implied freedom of political communication (Lange v ABC) and right to vote (Roach, Rowe) from representative democracy in ss 7 & 24.',
-          'Separation of Powers (Chapters I, II, III): Separates Legislature, Executive, and Judiciary so an independent High Court can invalidate unconstitutional laws and executive overreach (Boilermakers’ Case).',
-          'Division of Powers (ss 51, 52, 109): Allocates powers between Commonwealth and States; s 51(xxix) external affairs power allows the Commonwealth to override inconsistent state laws violating treaties (e.g. Toonen).',
+          'Five Express Rights: Vote (s 41), just property acquisition (s 51(xxxi)), jury trial (s 80), religion (s 116), interstate equality (s 117).',
+          'Implied Rights: Inferred political communication (Lange) and universal voting (Roach, Rowe) from ss 7 & 24.',
+          'Separation of Powers: Chapters I–III keep an independent High Court checking legislative and executive overreach.',
+          'Division of Powers (s 51(xxix)): Lets Commonwealth implement treaties overriding inconsistent state laws (s 109).',
         ],
       },
       {
         heading: 'Statute Law & Common Law',
         points: [
-          'Statute Law: Primary engine of rights protection in Australia (anti-discrimination Acts, Fair Work Act 2009, Privacy Act 1988). Strengths: democratic legitimacy, detailed remedies. Weakness: Parliament can amend, suspend (e.g. NT Intervention), or repeal statutes at any time.',
-          'Common Law: Presumes Parliament does not intend to abrogate fundamental rights unless stated unambiguously (Principle of Legality). Strengths: fills statutory gaps (e.g. Mabo, Dietrich). Weakness: can be overridden at any time by clear statute law.',
+          'Statute Law: Main protection engine (RDA 1975, Fair Work Act 2009), though Parliament can amend or repeal rights anytime.',
+          'Common Law: Principle of Legality protects core rights (Mabo, Dietrich) unless overridden by clear statute.',
         ],
       },
     ],
     legislationAndInstruments: [
       {
-        name: 'Australian Constitution (1901) ss 7, 24, 51(xxix), 51(xxxi), 80, 116, 117',
+        name: 'Australian Constitution (1901) ss 7, 24, 51(xxix), 80, 116, 117',
         jurisdiction: 'Commonwealth',
-        detail: 'Provides entrenched structural protections and five narrow express rights.',
+        detail: 'Provides entrenched separation of powers and five narrow express rights.',
       },
       {
-        name: 'Racial Discrimination Act 1975 (Cth), Sex Discrimination Act 1984 (Cth), Disability Discrimination Act 1992 (Cth), Age Discrimination Act 2004 (Cth)',
+        name: 'Federal Anti-Discrimination Acts (RDA 1975, SDA 1984, DDA 1992, ADA 2004)',
         jurisdiction: 'Commonwealth',
-        detail: 'Core federal anti-discrimination statutory suite.',
+        detail: 'Core federal statutory protections against race, sex, disability, and age discrimination.',
       },
       {
         name: 'Anti-Discrimination Act 1977 (NSW)',
         jurisdiction: 'NSW',
-        detail: 'Prohibits unlawful discrimination in NSW employment, housing, education, and services.',
+        detail: 'Outlaws discrimination across NSW employment, education, accommodation, and services.',
       },
     ],
     cases: [
       {
         citation: 'Lange v Australian Broadcasting Corporation (1997) 189 CLR 520',
-        principle: 'Confirmed implied constitutional freedom of political communication necessary for ss 7 & 24.',
+        principle: 'Confirmed implied constitutional freedom of political communication under ss 7 & 24.',
       },
       {
         citation: 'Dietrich v The Queen (1992) 177 CLR 292',
-        principle: 'Recognised a limited common law right to legal representation (stay of proceedings for indigent accused facing serious charges), though no absolute right to publicly funded counsel.',
+        principle: 'Common law fair-trial stay applies if indigent accused lacks counsel in serious trials.',
       },
       {
         citation: 'Maloney v The Queen (2013) 252 CLR 168',
-        principle: 'Demonstrated statutory vulnerability: upheld Queensland alcohol restrictions on Palm Island as a "special measure" under the RDA.',
+        principle: 'Upheld Palm Island alcohol restrictions as a valid "special measure" under the RDA.',
       },
     ],
     nonLegalResponses: [
       {
         actor: 'Gilbert + Tobin Centre of Public Law',
         type: 'NGO',
-        impact: 'Publishes constitutional research and submissions advocating stronger statutory and constitutional protections.',
+        impact: 'Publishes constitutional research advocating stronger statutory and entrenched protections.',
       },
     ],
     nesaFraming: {
       directive: 'Evaluate',
       judgement:
-        'Australia’s combination of separation of powers, High Court review, and federal statutes delivers strong protection for most citizens, yet remains structurally fragile for vulnerable minorities (asylum seekers, First Nations peoples, prisoners) because statutes and common law can be overridden by parliamentary majorities.',
+        'Australia’s "patchwork" framework works well for most citizens, yet leaves vulnerable minorities exposed to parliamentary override.',
     },
     examPractice: {
       directive: 'Evaluate',
       question: 'Evaluate the effectiveness of the Australian Constitution, statute law, and common law in protecting human rights. (10 marks)',
       marks: 10,
       scaffold: [
-        'Analyse the Constitution: 5 narrow express rights, implied rights (Lange, Roach), separation of powers, and division of powers (s 51(xxix) external affairs).',
-        'Evaluate statute law: extensive anti-discrimination framework (RDA 1975, SDA 1984) vs parliamentary sovereignty allowing repeal/suspension.',
-        'Evaluate common law: Principle of Legality, Mabo (No 2), Dietrich v R vs vulnerability to clear statutory override.',
-        'Deliver explicit overall judgement on the patchwork system.',
+        'Evaluate Constitution: 5 narrow express rights, implied rights (Lange, Roach), separation & division of powers.',
+        'Evaluate statutes (RDA 1975, SDA 1984) vs vulnerability to parliamentary repeal/suspension.',
+        'Evaluate common law (Principle of Legality, Mabo, Dietrich) vs statutory override.',
       ],
     },
   },
@@ -1165,22 +1161,22 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
     learnTo: 'Evaluate the effectiveness of Australian responses in promoting and enforcing human rights.',
     nesaKeywords: ['Evaluate', 'Assess'],
     summary:
-      'Domestic enforcement relies on federal and state courts/tribunals for binding remedies, the Australian Human Rights Commission (AHRC) for investigation and conciliation, and NGOs plus investigative media for public accountability.',
+      'Australian courts deliver binding orders, the AHRC investigates and conciliates complaints, and NGOs plus investigative media spur reform.',
     keyConcepts: [
       {
         heading: 'Courts, Tribunals & the AHRC',
         points: [
-          'Courts & Tribunals: High Court exercises judicial review over constitutional validity; Federal Court and Federal Circuit & Family Court hear statutory discrimination claims; NSW Civil and Administrative Tribunal (NCAT) resolves Anti-Discrimination Act 1977 (NSW) complaints.',
-          'Australian Human Rights Commission (AHRC): Independent statutory body established under the Australian Human Rights Commission Act 1986 (Cth).',
-          'AHRC Functions: Receives and conciliates discrimination complaints, conducts national inquiries (e.g. Bringing Them Home 1997; The Forgotten Children 2014; Respect@Work 2020), educates the public, and intervenes in court cases as amicus curiae.',
-          'AHRC Limitation: Cannot issue legally binding orders or enforce compensation—unresolved discrimination complaints must be taken to the Federal Court, and reports to Parliament can be ignored by government.',
+          'Courts & Tribunals: High Court reviews constitutional validity; Federal Court and NCAT enforce statutory claims.',
+          'AHRC Establishment: Independent statutory commission created under Australian Human Rights Commission Act 1986 (Cth).',
+          'AHRC Functions: Conciliates complaints and runs landmark inquiries (Bringing Them Home 1997; Respect@Work 2020).',
+          'AHRC Limitation: Cannot issue binding orders; unresolved claims must go to court and reports can be ignored.',
         ],
       },
       {
         heading: 'Domestic NGOs & The Media',
         points: [
-          'NGOs (Human Rights Law Centre, Amnesty Australia, Liberty Victoria, Asylum Seeker Resource Centre): Litigate test cases, submit parliamentary/UN shadow reports, and support victims.',
-          'Media (ABC Four Corners, The Guardian Australia, SMH): Exposes systemic abuses (e.g. Don Dale Youth Detention 2016 prompting a Royal Commission; aged care failures; Robodebt), driving rapid law reform despite media ownership concentration.',
+          'Domestic NGOs (HRLC, ASRC, Liberty Victoria): Run High Court test cases, support victims, and file UN shadow reports.',
+          'Investigative Media (ABC Four Corners, Guardian): Exposes systemic abuses (Don Dale 2016, Robodebt) forcing inquiries.',
         ],
       },
     ],
@@ -1188,49 +1184,49 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
       {
         name: 'Australian Human Rights Commission Act 1986 (Cth)',
         jurisdiction: 'Commonwealth',
-        detail: 'Establishes the AHRC and defines its powers to investigate, conciliate, and report to Parliament.',
+        detail: 'Establishes the AHRC to investigate, conciliate complaints, and report to Parliament.',
       },
       {
-        name: 'Sex Discrimination and Fair Work (Respect at Work) Amendment Act 2021 (Cth)',
+        name: 'Respect at Work Amendment Act 2021 (Cth)',
         jurisdiction: 'Commonwealth',
-        detail: 'Enacted following the AHRC’s Respect@Work (2020) inquiry, creating a positive duty to prevent workplace sexual harassment.',
+        detail: 'Enacted after AHRC Respect@Work inquiry, creating a positive duty against harassment.',
       },
     ],
     cases: [
       {
-        citation: 'Plaintiff M70/2011 v Minister for Immigration and Citizenship (Malaysian Solution Case) (2011) 244 CLR 144',
-        principle: 'High Court invalidated the federal offshore transfer arrangement with Malaysia because Malaysia lacked binding domestic refugee protections under s 198A of the Migration Act 1958 (Cth).',
+        citation: 'Plaintiff M70/2011 v Minister for Immigration (Malaysian Solution) (2011) 244 CLR 144',
+        principle: 'High Court blocked offshore Malaysia transfer lacking binding refugee safeguards under s 198A.',
       },
       {
         citation: 'Eatock v Bolt (2011) 197 FCR 261',
-        principle: 'Federal Court enforced s 18C of the Racial Discrimination Act 1975 (Cth) after an unsuccessful AHRC conciliation.',
+        principle: 'Federal Court enforced s 18C Racial Discrimination Act after failed AHRC conciliation.',
       },
     ],
     nonLegalResponses: [
       {
         actor: 'ABC Four Corners ("Australia’s Shame", 2016)',
         type: 'Media',
-        impact: 'Broadcast of abuse inside Don Dale Youth Detention Centre triggered the Royal Commission into the Protection and Detention of Children in the NT within 24 hours.',
+        impact: 'Exposed Don Dale youth detention abuse, triggering a Royal Commission within 24 hours.',
       },
       {
         actor: 'Human Rights Law Centre (HRLC)',
         type: 'NGO',
-        impact: 'Runs strategic High Court and Federal Court test litigation on asylum, Indigenous rights, and protest freedoms.',
+        impact: 'Litigates High Court test cases protecting asylum seeker, First Nations, and protest rights.',
       },
     ],
     nesaFraming: {
       directive: 'Evaluate',
       judgement:
-        'Courts deliver binding remedies within narrow statutory/constitutional bounds, while the AHRC, NGOs, and investigative media play a vital agenda-setting and law-reform role (e.g. Respect@Work, Don Dale) despite lacking direct coercive power.',
+        'Courts provide binding remedies within high cost barriers, while the AHRC, NGOs, and media drive major law reforms despite lacking coercive power.',
     },
     examPractice: {
       directive: 'Evaluate',
       question: 'Evaluate the role of the Australian Human Rights Commission, courts, NGOs, and the media in promoting and enforcing human rights in Australia. (8 marks)',
       marks: 8,
       scaffold: [
-        'Evaluate AHRC: strengths (conciliation, Respect@Work, The Forgotten Children) vs weaknesses (non-binding recommendations, no coercive power).',
-        'Evaluate Courts & Tribunals: High Court constitutional review (Plaintiff M70/2011), Federal Court (Eatock v Bolt), NCAT—high cost/accessibility barriers.',
-        'Evaluate NGOs (HRLC, ASRC) & Media (ABC Four Corners Don Dale 2016) as catalysts for law reform.',
+        'Evaluate AHRC: conciliation & inquiries (Respect@Work) vs non-binding findings.',
+        'Evaluate Courts (Plaintiff M70/2011, Eatock v Bolt, NCAT) vs cost/accessibility limits.',
+        'Evaluate NGOs (HRLC) and Media (ABC Four Corners Don Dale) driving reform.',
       ],
     },
   },
@@ -1243,26 +1239,24 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
     learnTo: 'Evaluate the effectiveness of Australian responses in promoting and enforcing human rights.',
     nesaKeywords: ['Evaluate', 'Assess'],
     summary:
-      'Australia is the only Western democracy without a national Charter or Bill of Rights. Debate centres on whether a federal statutory or constitutional Charter would improve protection for vulnerable groups or undermine parliamentary sovereignty.',
+      'Australia is the only Western democracy without a national Charter of Rights, dividing opinion between minority protection and parliamentary sovereignty.',
     keyConcepts: [
       {
         heading: 'Arguments For a Federal Charter of Rights',
         points: [
-          'Closes Gaps in Existing Law: Protects rights not covered by the Constitution (e.g. right to life, freedom from torture, fair trial, privacy, Indigenous cultural rights).',
-          'Protects Vulnerable Minorities: Shields asylum seekers, detainees, First Nations peoples, and people with disability when majoritarian politics fails them.',
-          'Improves Government Accountability & Culture: Forces Parliament to issue Statements of Compatibility with every new bill and trains public servants to weigh human rights.',
-          'Unifies Complex Patchwork & Aligns with International Obligations: Translates ICCPR/ICESCR commitments into clear domestic standards.',
-          'State/Territory Precedent: ACT (2004), Victoria (2006), and Queensland (2019) operate statutory "dialogue model" Charters without disabling government.',
+          'Closes Legal Gaps: Protects rights omitted from the Constitution (fair trial, privacy, freedom from torture).',
+          'Shields Vulnerable Groups: Protects minorities, detainees, and First Nations peoples from majoritarian politics.',
+          'Improves Scrutiny: Forces Statements of Compatibility on bills and embeds rights-aware administration.',
+          'State Precedent: ACT (2004), Victoria (2006), and Queensland (2019) prove "dialogue models" work smoothly.',
         ],
       },
       {
         heading: 'Arguments Against a Federal Charter of Rights',
         points: [
-          'Adequacy of Current System: Australia’s separation of powers, independent judiciary, free press, and anti-discrimination statutes already safeguard rights effectively.',
-          'Erosion of Parliamentary Sovereignty ("Democratic Deficit"): Shifts policy-making power from elected MPs to unelected judges (especially under a constitutional model).',
-          'Excessive Litigation & Cost: Could encourage US-style rights litigation, delaying public administration and increasing legal costs.',
-          'Rigidity / Inflexibility: Entrenched constitutional rights (e.g. US Second Amendment) are extremely difficult to adapt to new social challenges (whereas a statutory Charter can still be overridden by Parliament).',
-          'Risk of Defining Rights Too Narrowly: Listing specific rights may imply unenumerated rights are excluded.',
+          'Existing Safeguards Work: Independent courts, free press, and statutes already protect rights effectively.',
+          'Democratic Deficit: Shifts policy power from elected MPs to unelected judges under entrenched models.',
+          'Cost & Litigation Risk: Critics warn of US-style rights lawsuits delaying government administration.',
+          'Rigidity or Narrow Lists: Entrenched rights resist social change, while lists may exclude unstated rights.',
         ],
       },
     ],
@@ -1270,51 +1264,51 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
       {
         name: 'Human Rights Act 2004 (ACT)',
         jurisdiction: 'Comparative',
-        detail: 'First sub-national statutory Charter in Australia using a "dialogue model".',
+        detail: 'Australia’s first statutory "dialogue model" human rights Charter.',
       },
       {
         name: 'Charter of Human Rights and Responsibilities Act 2006 (Vic)',
         jurisdiction: 'Comparative',
-        detail: 'Requires compatibility statements and permits Supreme Court declarations of inconsistent interpretation (Parliament retains final say).',
+        detail: 'Allows compatibility declarations while preserving Parliament’s final legislative say.',
       },
       {
         name: 'Human Rights Act 2019 (Qld)',
         jurisdiction: 'Comparative',
-        detail: 'Protects 23 human rights, including cultural rights of Aboriginal and Torres Strait Islander peoples and right to education/health.',
+        detail: 'Protects 23 rights including First Nations cultural rights, education, and health.',
       },
       {
         name: 'Human Rights (Parliamentary Scrutiny) Act 2011 (Cth)',
         jurisdiction: 'Commonwealth',
-        detail: 'Federal compromise requiring Statements of Compatibility for bills, without creating judicial remedies.',
+        detail: 'Requires Statements of Compatibility on federal bills without creating court remedies.',
       },
     ],
     cases: [
       {
         citation: 'Momcilovic v The Queen (2011) 245 CLR 1',
-        principle: 'High Court upheld the constitutional validity of Victoria’s statutory Charter (affirming courts can interpret laws consistently with rights without exercising invalid legislative power).',
+        principle: 'High Court upheld Victoria’s statutory dialogue Charter as constitutionally valid.',
       },
     ],
     nonLegalResponses: [
       {
-        actor: 'Australian Human Rights Commission (Free + Equal Position Paper, 2023) & Law Council of Australia',
+        actor: 'AHRC (Free + Equal 2023) & Law Council',
         type: 'NGO',
-        impact: 'Actively campaigns for a federal statutory Human Rights Act modelled on Vic/Qld dialogue frameworks.',
+        impact: 'Campaigns for a federal statutory Human Rights Act modelled on Vic and Qld.',
       },
     ],
     nesaFraming: {
       directive: 'Evaluate',
       judgement:
-        'A statutory "dialogue model" Charter (rather than an entrenched US-style constitutional Bill of Rights) offers the strongest balance: preserving parliamentary sovereignty while forcing transparent executive accountability and protecting minorities.',
+        'A statutory "dialogue model" Charter offers the strongest balance—closing gaps for minorities while keeping parliamentary sovereignty intact.',
     },
     examPractice: {
       directive: 'Evaluate',
       question: 'Assess whether Australia should adopt a federal Charter of Rights to improve human rights protection. (10 marks)',
       marks: 10,
       scaffold: [
-        'Explain Australia’s unique status without a national Charter and distinguish statutory (dialogue) vs constitutional models.',
-        'Evaluate arguments FOR: filling gaps in Constitution/common law, protecting minorities, compatibility scrutiny, success in ACT/Vic/Qld (Momcilovic).',
-        'Evaluate arguments AGAINST: adequacy of current democracy, judicial activism/democratic deficit, litigation cost, parliamentary override limits.',
-        'Deliver a reasoned judgement recommending (or rejecting) a statutory dialogue Charter.',
+        'Contrast statutory dialogue models (ACT/Vic/Qld) with entrenched constitutional models.',
+        'Evaluate arguments FOR (gaps, minority protection, scrutiny, Momcilovic).',
+        'Evaluate arguments AGAINST (adequacy, democratic deficit, cost, rigidity).',
+        'Deliver a clear reasoned recommendation.',
       ],
     },
   },
@@ -1327,41 +1321,40 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
     learnTo: 'Investigate a contemporary human rights issue and evaluate the effectiveness of legal and non-legal responses to the issue.',
     nesaKeywords: ['Investigate', 'Evaluate'],
     summary:
-      'Human trafficking and modern slavery involve the recruitment, transportation, harbouring, or exploitation of persons through coercion, deception, or abuse of vulnerability for forced labour, sexual servitude, debt bondage, or forced marriage.',
+      'Human trafficking and modern slavery exploit people via coercion or deception for forced labour, sexual servitude, debt bondage, or forced marriage.',
     keyConcepts: [
       {
         heading: 'Nature & Scope of the Contemporary Issue',
         points: [
-          'Distinction: Human trafficking is the illegal movement/recruitment for exploitation (distinct from people smuggling, which is consensual illegal border crossing), while slavery/slavery-like practices involve exercising powers of ownership or control over a person.',
-          'Global Scale: ILO and Walk Free (2022–2023) estimate ~50 million people live in modern slavery worldwide (27.6M in forced labour; 22M in forced marriage).',
-          'Australian Context: Walk Free estimates ~41,000 people in modern slavery conditions in Australia; AFP received 340+ reports in 2022–23 across forced marriage, sexual exploitation, domestic servitude, and agricultural/hospitality labour exploitation.',
+          'Trafficking vs Smuggling: Trafficking involves coercive exploitation; smuggling is consensual illegal border entry.',
+          'Global Scale: Walk Free and ILO estimate ~50M people in modern slavery (27.6M forced labour; 22M forced marriage).',
+          'Australian Scope: ~41,000 estimated victims in Australia; 340+ annual AFP reports across forced marriage and labour.',
         ],
       },
       {
         heading: 'International Legal Responses',
         points: [
-          'Palermo Protocol (2000) (Protocol to Prevent, Suppress and Punish Trafficking in Persons, supplementing the UN Convention against Transnational Organized Crime): Defines trafficking globally, criminalises conduct, and mandates victim assistance.',
-          'ILO Forced Labour Convention (1930) & 2014 Protocol: Binds ratifying states to suppress forced labour and provide victim remedies.',
-          'International Courts & Monitoring: ICC Rome Statute Art 7(1)(c) prosecutes enslavement as a crime against humanity; US Trafficking in Persons (TIP) Report pressures states through diplomatic tier rankings.',
-          'Effectiveness: Strong international consensus and definition (Palermo), yet poor enforcement in source/transit states due to corruption, weak rule of law, and state sovereignty.',
+          'Palermo Protocol (2000): Supplementing UNTOC; defines global trafficking and mandates criminalisation and victim care.',
+          'ILO Conventions & Rome Statute: 1930 Forced Labour Convention (+2014 Protocol) and ICC Art 7(1)(c) enslavement.',
+          'International Effectiveness: Strong norm consensus, yet weak enforcement where corruption and sovereignty shield traffickers.',
         ],
       },
       {
         heading: 'Australian Domestic Legal Responses',
         points: [
-          'Criminal Code Act 1995 (Cth) Divisions 270 & 271 (amended by Crimes Legislation Amendment (Slavery, Slavery-like Conditions and People Trafficking) Act 2013 (Cth)): Criminalises slavery, servitude, forced labour, deceptive recruiting, debt bondage, and forced marriage (up to 25 years’ imprisonment).',
-          'Modern Slavery Act 2018 (Cth): Requires Australian entities with >$100M consolidated revenue to publish annual Modern Slavery Statements detailing supply-chain risks. Limitation: lacks financial penalties for non-compliance or an independent Anti-Slavery Commissioner until the 2024 federal Commissioner appointment.',
-          'Modern Slavery Act 2018 (NSW) (amended 2021): Established the NSW Anti-slavery Commissioner to monitor NSW government procurement and raise awareness.',
-          'Enforcement & Victim Support: Australian Federal Police (AFP) Human Trafficking Teams and the Support for Trafficked People Program (Red Cross). Limitation: Historically low prosecution/conviction rates due to witness trauma, language barriers, and fear of deportation (though visa protections exist under the Bridging F / Referred Stay Visa framework).',
+          'Criminal Code Divs 270–271: Criminalises slavery, forced labour, debt bondage, and forced marriage (up to 25 years).',
+          'Modern Slavery Act 2018 (Cth): Mandates annual supply-chain statements (>$100M revenue), lacking strict non-reporting fines.',
+          'NSW Act & Federal Commissioner: NSW Anti-slavery Commissioner (2018) joined by Australia’s 2024 federal Commissioner.',
+          'AFP & Victim Visas: Support for Trafficked People Program and Bridging Visas assist victims, yet convictions stay low.',
         ],
       },
       {
         heading: 'Non-Legal Responses (NGOs & Media)',
         points: [
-          'Anti-Slavery Australia (UTS): Provides free specialist legal representation, policy submissions, and forced-marriage support (My Blue Sky).',
-          'ACRATH (Australian Catholic Religious Against Trafficking in Humans) & Salvation Army Safe House: Provide front-line accommodation, counselling, and supply-chain advocacy.',
-          'Walk Free Foundation: Publishes the Global Slavery Index, quantifying modern slavery and ranking corporate/government responses.',
-          'The Media: ABC Four Corners, The Sydney Morning Herald, and SBS investigations into exploited migrant farm workers, 7-Eleven wage theft, and sham-visa brothels spurred parliamentary inquiries and the Modern Slavery Act 2018 (Cth).',
+          'Anti-Slavery Australia (UTS): Delivers free victim legal representation and runs the My Blue Sky forced-marriage service.',
+          'ACRATH & Salvation Army: Provide front-line safe housing, trauma support, and supply-chain advocacy.',
+          'Walk Free Foundation: Publishes Global Slavery Index ranking corporate and government modern-slavery responses.',
+          'Investigative Media: ABC Four Corners and SMH farm/brothel exposés spurred the Modern Slavery Act 2018 (Cth).',
         ],
       },
     ],
@@ -1369,60 +1362,59 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
       {
         name: 'UN Palermo Protocol (2000)',
         jurisdiction: 'International',
-        detail: 'First globally agreed legal definition of trafficking in persons; ratified by Australia in 2005.',
+        detail: 'First global legal definition of trafficking in persons; ratified by Australia in 2005.',
       },
       {
         name: 'Criminal Code Act 1995 (Cth) Divisions 270 & 271',
         jurisdiction: 'Commonwealth',
-        detail: 'Criminalises slavery, forced labour, sexual servitude, debt bondage, organ trafficking, and forced marriage.',
+        detail: 'Criminalises slavery, forced labour, sexual servitude, debt bondage, and forced marriage.',
       },
       {
-        name: 'Modern Slavery Act 2018 (Cth) & Modern Slavery Act 2018 (NSW)',
+        name: 'Modern Slavery Act 2018 (Cth & NSW)',
         jurisdiction: 'Commonwealth',
-        detail: 'Mandates corporate supply-chain reporting (>$100M revenue) and establishes the NSW Anti-slavery Commissioner.',
+        detail: 'Mandates corporate supply-chain reporting (>$100M) and creates Anti-Slavery Commissioners.',
       },
     ],
     cases: [
       {
         citation: 'R v Tang (2008) 237 CLR 1',
-        principle: 'First successful High Court slavery conviction (brothel owner Wei Tang); confirmed slavery under s 270.3 includes de facto power to control victims’ movement and labour via confiscated passports and debt.',
+        principle: 'First High Court slavery conviction; de facto control via debt and passports is slavery.',
       },
       {
         citation: 'R v Kovacs [2008] QCA 417',
-        principle: 'Confirmed victims subjected to isolated domestic servitude and sham marriage can constitute slavery even without physical locks.',
+        principle: 'Isolated domestic servitude and sham marriage constitute slavery even without physical locks.',
       },
       {
         citation: 'R v Pulini [2024] / R v Maran [2021] VSC',
-        principle: 'Recent Australian convictions demonstrating expanded prosecutorial use of forced labour and exit-trafficking offences in domestic settings.',
+        principle: 'Recent convictions applying forced-labour and exit-trafficking laws in domestic settings.',
       },
     ],
     nonLegalResponses: [
       {
         actor: 'Anti-Slavery Australia & ACRATH',
         type: 'NGO',
-        impact: 'Delivers victim-centred legal advocacy and drove inclusion of forced marriage and standalone Anti-Slavery Commissioner reforms.',
+        impact: 'Provides victim legal aid and drove forced-marriage and Commissioner reforms.',
       },
       {
-        actor: 'Walk Free Foundation & Investigative Media (ABC / SMH)',
+        actor: 'Walk Free Foundation & Media (ABC / SMH)',
         type: 'Media',
-        impact: 'Global Slavery Index data and migrant-worker exposés built political momentum for the Modern Slavery Act 2018 (Cth).',
+        impact: 'Global Slavery Index data and migrant-worker exposés built pressure for 2018 laws.',
       },
     ],
     nesaFraming: {
       directive: 'Evaluate',
       judgement:
-        'Legal responses in Australia are moderately effective at establishing comprehensive criminal offences (Divs 270–271, R v Tang) and supply-chain transparency (Modern Slavery Act 2018), but suffer from low conviction rates, victim reluctance, and absence of strict civil penalties for corporate non-reporting. Non-legal responses (Anti-Slavery Australia, Walk Free, investigative media) are highly effective at victim support and driving law reform, though they lack enforcement power.',
+        'Australian statutes criminalise slavery well (Divs 270–271, R v Tang) and mandate transparency, yet low conviction rates and weak reporting penalties limit impact alongside vital NGO victim care.',
     },
     examPractice: {
       directive: 'Evaluate',
       question: 'Evaluate the effectiveness of legal and non-legal responses to human trafficking and slavery. (15 marks)',
       marks: 15,
       scaffold: [
-        'Define human trafficking and modern slavery and establish contemporary scale (Walk Free / AFP data).',
-        'Evaluate international legal responses: Palermo Protocol (2000), ILO Forced Labour Convention, Rome Statute vs sovereignty and corruption in source countries.',
-        'Evaluate Australian domestic legal responses: Criminal Code Divs 270–271, R v Tang (2008), R v Kovacs, Modern Slavery Act 2018 (Cth & NSW) vs low conviction rates and lack of financial penalties under the 2018 Cth Act.',
-        'Evaluate non-legal responses: Anti-Slavery Australia, ACRATH, Salvation Army, Walk Free, investigative media—strong awareness and victim protection vs zero coercive authority.',
-        'Synthesise an integrated Band 6 judgement across enforceability, compliance, resource efficiency, and protection of victims.',
+        'Define trafficking vs modern slavery with Walk Free/AFP scale data.',
+        'Evaluate international law (Palermo Protocol 2000, ILO, Rome Statute vs sovereignty/corruption).',
+        'Evaluate Australian law (Criminal Code Divs 270–271, R v Tang, Modern Slavery Act 2018 vs low convictions/no fines).',
+        'Evaluate NGOs (Anti-Slavery Australia, ACRATH, Walk Free) & media driving reform without coercive power.',
       ],
     },
   },

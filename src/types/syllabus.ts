@@ -1,20 +1,34 @@
-export type CoursePartId = 'crime' | 'human-rights';
+export type SubjectId = 'legal-studies' | 'business-studies';
+
+export type CoursePartId = 'crime' | 'human-rights' | 'operations';
 
 export type NesaDirective =
   | 'Describe'
   | 'Recognise'
   | 'Define'
   | 'Outline'
+  | 'Identify'
   | 'Investigate'
   | 'Examine'
   | 'Explain'
   | 'Discuss'
+  | 'Analyse'
+  | 'Compare'
+  | 'Justify'
   | 'Assess'
   | 'Evaluate';
 
 export interface LegalInstrument {
   name: string;
-  jurisdiction: 'International' | 'Commonwealth' | 'NSW' | 'Comparative';
+  jurisdiction:
+    | 'International'
+    | 'Commonwealth'
+    | 'NSW'
+    | 'Comparative'
+    | 'Formula'
+    | 'Worked Example'
+    | 'Regulation'
+    | 'Framework';
   detail: string;
 }
 
@@ -25,7 +39,13 @@ export interface LandmarkCase {
 
 export interface NonLegalResponse {
   actor: string;
-  type: 'NGO' | 'Media' | 'IGO / Body' | 'Research / Reform';
+  type:
+    | 'NGO'
+    | 'Media'
+    | 'IGO / Body'
+    | 'Research / Reform'
+    | 'Stakeholder'
+    | 'Regulator';
   impact: string;
 }
 
@@ -40,6 +60,33 @@ export interface ExamPrompt {
   question: string;
   marks: number;
   scaffold: string[];
+}
+
+export interface McqQuestion {
+  id: string;
+  dotPointId: string;
+  question: string;
+  options: [string, string, string, string];
+  correctIndex: 0 | 1 | 2 | 3;
+  explanation: string;
+}
+
+export type RecallCardCategory =
+  | 'Concept'
+  | 'Statute / Formula'
+  | 'Case'
+  | 'Exam Focus';
+
+export interface RecallCard {
+  id: string;
+  dotPointId: string;
+  dotPointCode: string;
+  dotPointTitle: string;
+  groupId: string;
+  category: RecallCardCategory;
+  prompt: string;
+  answer: string;
+  context?: string;
 }
 
 export interface SyllabusDotPoint {
@@ -82,8 +129,16 @@ export interface SyllabusGroupMeta {
 
 export interface CoursePartBundle {
   id: CoursePartId;
+  subjectId: SubjectId;
+  subjectLabel: string;
   shortLabel: string;
+  authorityTabLabel: string;
+  instrumentsHeading: string;
+  casesHeading: string;
+  nonLegalHeading: string;
+  tensionHeading: string;
   overview: SyllabusOverview;
   groups: SyllabusGroupMeta[];
   dotPoints: SyllabusDotPoint[];
+  mcqs: McqQuestion[];
 }

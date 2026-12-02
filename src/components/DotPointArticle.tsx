@@ -1,70 +1,73 @@
-import { useState } from 'react';
-import { Check, ChevronDown, ChevronUp } from 'lucide-react';
+import { Fragment, ReactNode, useState } from 'react';
+import { ChevronDown, ChevronUp } from 'lucide-react';
 import { SyllabusDotPoint } from '../types/syllabus';
 
 interface DotPointArticleProps {
   dotPoint: SyllabusDotPoint;
-  isReviewed: boolean;
-  onToggleReviewed: (id: string) => void;
 }
 
-export function DotPointArticle({
-  dotPoint,
-  isReviewed,
-  onToggleReviewed,
-}: DotPointArticleProps) {
-  const [scaffoldOpen, setScaffoldOpen] = useState(false);
+function renderInlineItalics(text: string): ReactNode {
+  const parts = text.split(/(\*[^*]+\*)/g);
+  if (parts.length === 1) return text;
+  return parts.map((part, idx) => {
+    if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+      return (
+        <em key={idx} className="italic text-ink-primary">
+          {part.slice(1, -1)}
+        </em>
+      );
+    }
+    return <Fragment key={idx}>{part}</Fragment>;
+  });
+}
+
+function renderBulletPoint(text: string): ReactNode {
+  const colonIdx = text.indexOf(':');
+  if (colonIdx > 0 && colonIdx <= 52) {
+    const lead = text.slice(0, colonIdx + 1);
+    const rest = text.slice(colonIdx + 1);
+    const hasUnbalancedParens =
+      (lead.match(/\(/g)?.length ?? 0) !== (lead.match(/\)/g)?.length ?? 0);
+
+    if (!hasUnbalancedParens && rest.trim().length > 0) {
+      return (
+        <>
+          <span className="font-medium text-ink-strong">{lead}</span>{' '}
+          {renderInlineItalics(rest.trim())}
+        </>
+      );
+    }
+  }
+  return renderInlineItalics(text);
+}
+
+export function DotPointArticle({ dotPoint }: DotPointArticleProps) {
+  const [questionOpen, setQuestionOpen] = useState(false);
+
+  const hasExamples =
+    dotPoint.legislationAndInstruments.length > 0 || dotPoint.cases.length > 0;
 
   return (
     <article
       id={dotPoint.id}
-      className="scroll-mt-8 border-b border-line pb-12 last:border-b-0"
+      className="scroll-mt-6 border-b border-line pb-10 last:border-b-0"
     >
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex flex-wrap items-center gap-2 text-xs text-ink-subtle">
-          <span className="font-mono tabular-nums font-medium text-ink-strong">
-            {dotPoint.code}
-          </span>
-          <span aria-hidden="true">·</span>
-          <span>{dotPoint.groupTitle}</span>
-          <span aria-hidden="true">·</span>
-          <span>NESA: {dotPoint.nesaKeywords.join(' / ')}</span>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => onToggleReviewed(dotPoint.id)}
-            aria-pressed={isReviewed}
-            className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-              isReviewed
-                ? 'border-accent bg-accent text-accent-fg'
-                : 'border-line bg-surface text-ink-secondary hover:bg-hover hover:text-ink-strong'
-            }`}
-          >
-            <Check className="h-3.5 w-3.5" strokeWidth={2} />
-            <span>{isReviewed ? 'Reviewed' : 'Mark Reviewed'}</span>
-          </button>
-        </div>
+      <div className="font-mono text-xs tabular-nums text-ink-subtle">
+        {dotPoint.code}
       </div>
 
-      <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-ink-strong">
+      <h2 className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-ink-strong">
         {dotPoint.syllabusTitle}
       </h2>
 
-      <p className="mt-2 text-xs text-ink-subtle">
-        <span className="font-medium text-ink-muted">Students learn to:</span>{' '}
-        {dotPoint.learnTo}
-      </p>
-
-      <p className="mt-4 text-[15px] leading-relaxed text-ink-primary">
+      <p className="mt-3 max-w-[68ch] text-[15px] leading-relaxed text-ink-primary">
         {dotPoint.summary}
       </p>
 
-      <div className="mt-7 space-y-6">
+      <div className="mt-6 space-y-5">
         {dotPoint.keyConcepts.map((block) => (
-          <section key={block.heading} className="space-y-2.5">
-            <h3 className="font-display text-base font-semibold text-ink-strong">
+          <section key={block.heading} className="space-y-2">
+            <h3 className="font-display text-sm font-semibold text-ink-strong">
               {block.heading}
             </h3>
             <ul className="space-y-2 text-sm leading-relaxed text-ink-secondary">
@@ -72,9 +75,9 @@ export function DotPointArticle({
                 <li key={point} className="flex gap-3">
                   <span
                     aria-hidden="true"
-                    className="mt-2 h-1 w-1 shrink-0 rounded-full bg-ink-faint"
+                    className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-ink-faint"
                   />
-                  <span>{point}</span>
+                  <span>{renderBulletPoint(point)}</span>
                 </li>
               ))}
             </ul>
@@ -82,8 +85,8 @@ export function DotPointArticle({
         ))}
 
         {dotPoint.comparisonTable && (
-          <section className="space-y-3 pt-1">
-            <h3 className="font-display text-base font-semibold text-ink-strong">
+          <section className="space-y-2 pt-1">
+            <h3 className="font-display text-sm font-semibold text-ink-strong">
               {dotPoint.comparisonTable.title}
             </h3>
             <div className="overflow-x-auto rounded-lg border border-line bg-surface">
@@ -93,7 +96,7 @@ export function DotPointArticle({
                     {dotPoint.comparisonTable.columns.map((col) => (
                       <th
                         key={col}
-                        className="px-4 py-2.5 text-xs font-semibold text-ink-strong whitespace-nowrap"
+                        className="px-4 py-2 text-xs font-semibold text-ink-strong whitespace-nowrap"
                       >
                         {col}
                       </th>
@@ -106,13 +109,13 @@ export function DotPointArticle({
                       {row.map((cell, cIdx) => (
                         <td
                           key={cIdx}
-                          className={`px-4 py-3 align-top leading-relaxed ${
+                          className={`px-4 py-2.5 align-top leading-relaxed ${
                             cIdx === 0
                               ? 'font-medium text-ink-strong'
                               : 'text-ink-secondary'
                           }`}
                         >
-                          {cell}
+                          {renderInlineItalics(cell)}
                         </td>
                       ))}
                     </tr>
@@ -123,140 +126,87 @@ export function DotPointArticle({
           </section>
         )}
 
-        {dotPoint.tensionAnalysis && (
-          <section className="rounded-lg border border-line bg-surface p-4">
-            <div className="text-xs font-medium text-ink-subtle">
-              Tension · Community Interests vs Individual Rights & Freedoms
-            </div>
-            <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
-              {dotPoint.tensionAnalysis}
-            </p>
-          </section>
-        )}
-
-        {dotPoint.legislationAndInstruments.length > 0 && (
-          <section className="space-y-3 pt-1">
-            <h3 className="font-display text-base font-semibold text-ink-strong">
-              Legislation & International Instruments
+        {hasExamples && (
+          <section className="space-y-2 pt-1">
+            <h3 className="font-display text-sm font-semibold text-ink-strong">
+              Key Examples, Laws &amp; Formulas
             </h3>
-            <div className="divide-y divide-line-subtle rounded-lg border border-line bg-surface">
+            <dl className="divide-y divide-line-subtle border-y border-line-subtle">
               {dotPoint.legislationAndInstruments.map((inst) => (
                 <div
                   key={inst.name}
-                  className="grid gap-1 px-4 py-3 sm:grid-cols-[240px_1fr] sm:gap-4"
+                  className="grid gap-1 py-2.5 sm:grid-cols-[210px_1fr] sm:gap-4"
                 >
-                  <div>
-                    <div className="text-sm font-medium text-ink-strong">
-                      {inst.name}
-                    </div>
-                    <div className="text-xs text-ink-subtle">
-                      {inst.jurisdiction}
-                    </div>
-                  </div>
-                  <p className="text-sm leading-relaxed text-ink-secondary">
+                  <dt className="text-sm font-medium text-ink-strong">
+                    {inst.name}
+                  </dt>
+                  <dd
+                    className={`text-sm leading-relaxed text-ink-secondary ${
+                      inst.jurisdiction === 'Formula'
+                        ? 'font-mono text-[13px] tabular-nums text-ink-primary'
+                        : ''
+                    }`}
+                  >
                     {inst.detail}
-                  </p>
+                  </dd>
                 </div>
               ))}
-            </div>
-          </section>
-        )}
 
-        {dotPoint.cases.length > 0 && (
-          <section className="space-y-3 pt-1">
-            <h3 className="font-display text-base font-semibold text-ink-strong">
-              Landmark Cases
-            </h3>
-            <div className="divide-y divide-line-subtle rounded-lg border border-line bg-surface">
               {dotPoint.cases.map((c) => (
-                <div key={c.citation} className="px-4 py-3">
-                  <div className="text-sm font-medium italic text-ink-strong">
-                    {c.citation}
-                  </div>
-                  <p className="mt-1 text-sm leading-relaxed text-ink-secondary">
-                    {c.principle}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {dotPoint.nonLegalResponses.length > 0 && (
-          <section className="space-y-3 pt-1">
-            <h3 className="font-display text-base font-semibold text-ink-strong">
-              Media & Non-Legal Responses
-            </h3>
-            <div className="divide-y divide-line-subtle rounded-lg border border-line bg-surface">
-              {dotPoint.nonLegalResponses.map((resp) => (
                 <div
-                  key={resp.actor}
-                  className="grid gap-1 px-4 py-3 sm:grid-cols-[240px_1fr] sm:gap-4"
+                  key={c.citation}
+                  className="grid gap-1 py-2.5 sm:grid-cols-[210px_1fr] sm:gap-4"
                 >
-                  <div>
-                    <div className="text-sm font-medium text-ink-strong">
-                      {resp.actor}
-                    </div>
-                    <div className="text-xs text-ink-subtle">{resp.type}</div>
-                  </div>
-                  <p className="text-sm leading-relaxed text-ink-secondary">
-                    {resp.impact}
-                  </p>
+                  <dt className="text-sm font-medium italic text-ink-strong">
+                    {c.citation}
+                  </dt>
+                  <dd className="text-sm leading-relaxed text-ink-secondary">
+                    {c.principle}
+                  </dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </section>
         )}
 
-        <section className="rounded-lg border border-line bg-faint p-4">
-          <div className="text-xs font-medium text-ink-subtle">
-            NESA Exam Judgement · {dotPoint.nesaFraming.directive}
-          </div>
-          <p className="mt-1.5 text-sm leading-relaxed text-ink-primary">
-            {dotPoint.nesaFraming.judgement}
-          </p>
-        </section>
+        <div className="pt-1">
+          <button
+            type="button"
+            onClick={() => setQuestionOpen((prev) => !prev)}
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted hover:text-ink-strong"
+          >
+            {questionOpen ? (
+              <ChevronUp className="h-3.5 w-3.5" strokeWidth={1.75} />
+            ) : (
+              <ChevronDown className="h-3.5 w-3.5" strokeWidth={1.75} />
+            )}
+            <span>
+              {questionOpen ? 'Hide sample question' : 'Sample exam question'}
+            </span>
+          </button>
 
-        <section className="rounded-lg border border-line bg-surface p-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <div className="text-xs text-ink-subtle">
-                Practice Question · {dotPoint.examPractice.directive} ·{' '}
-                <span className="font-mono tabular-nums">
-                  {dotPoint.examPractice.marks} marks
-                </span>
-              </div>
-              <p className="mt-1 text-sm font-medium text-ink-strong">
+          {questionOpen && (
+            <div className="mt-3 rounded-lg border border-line bg-surface p-4 space-y-3">
+              <p className="text-sm font-medium text-ink-strong">
                 {dotPoint.examPractice.question}
               </p>
+              <ol className="space-y-1.5 text-sm text-ink-secondary">
+                {dotPoint.examPractice.scaffold.map((step, idx) => (
+                  <li key={step} className="flex gap-2.5">
+                    <span className="font-mono text-xs tabular-nums text-ink-subtle">
+                      {String(idx + 1).padStart(2, '0')}.
+                    </span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
+              <p className="border-t border-line-subtle pt-2.5 text-xs text-ink-muted">
+                <span className="font-medium text-ink-strong">Takeaway:</span>{' '}
+                {dotPoint.nesaFraming.judgement}
+              </p>
             </div>
-            <button
-              type="button"
-              onClick={() => setScaffoldOpen((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 rounded-md border border-line px-3 py-1.5 text-xs font-medium text-ink-secondary transition-colors hover:bg-hover hover:text-ink-strong whitespace-nowrap shrink-0"
-            >
-              <span>{scaffoldOpen ? 'Hide Scaffold' : 'Show Scaffold'}</span>
-              {scaffoldOpen ? (
-                <ChevronUp className="h-3.5 w-3.5" strokeWidth={1.75} />
-              ) : (
-                <ChevronDown className="h-3.5 w-3.5" strokeWidth={1.75} />
-              )}
-            </button>
-          </div>
-
-          {scaffoldOpen && (
-            <ol className="mt-4 space-y-1.5 border-t border-line-subtle pt-3 text-sm text-ink-secondary">
-              {dotPoint.examPractice.scaffold.map((step, idx) => (
-                <li key={step} className="flex gap-2.5">
-                  <span className="font-mono text-xs tabular-nums text-ink-subtle pt-0.5">
-                    0{idx + 1}.
-                  </span>
-                  <span>{step}</span>
-                </li>
-              ))}
-            </ol>
           )}
-        </section>
+        </div>
       </div>
     </article>
   );
