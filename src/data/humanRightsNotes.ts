@@ -46,7 +46,7 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
         heading: 'Generations of Human Rights (Vasak Framework)',
         points: [
           'First Generation (Civil & Political): Protect liberty and trials (life, speech, fair trial, no torture).',
-          'Second Generation (Economic, Social & Cultural): Ensure material dignity (education, healthcare, fair pay, housing).',
+          'Second Generation (Socio-Economic): Ensure material dignity (education, healthcare, fair pay, housing).',
           'Third Generation (Collective): Belong to peoples collectively (self-determination, environment, peace).',
         ],
       },
@@ -66,7 +66,7 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
     cases: [
       {
         citation: 'Mabo v Queensland (No 2) (1992) 175 CLR 1',
-        principle: 'International human rights norms (non-discrimination) inform Australian common law.',
+        principle: 'International human rights norms (non-discrimination) legitimately inform Australian common law (Brennan J).',
       },
     ],
     nonLegalResponses: [
@@ -395,7 +395,7 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
           'Collective Right: Belongs to "peoples" as a third-generation right rather than isolated individuals.',
           'Post-1945 Decolonisation: UN Charter drove independence movements across Asia, Africa, and the Pacific.',
           'External vs Internal Forms: External ends colonial rule; internal grants Indigenous autonomy within an existing state.',
-          'Australian Context: Reflected in native title and state treaty talks despite UNDRIP non-binding status and the 2023 Voice defeat.',
+          'Native Title & Voice Limits: Reflected in native title and state treaty talks despite UNDRIP soft law and the 2023 Voice defeat.',
         ],
       },
     ],
@@ -562,7 +562,7 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
       {
         name: 'UN Declarations on the Right to Peace (1984 & 2016)',
         jurisdiction: 'International',
-        detail: 'Proclaims a universal right of peoples to peace as non-binding soft law.',
+        detail: 'Proclaims that peoples have a sacred right to peace (non-binding soft law).',
       },
       {
         name: 'Treaty on the Prohibition of Nuclear Weapons (TPNW, 2017)',
@@ -676,7 +676,7 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
         points: [
           'First-Generation Protections: Life (Art 6), no torture (Art 7), fair trial (Art 14), expression (Art 19), voting (Art 25).',
           'International Bill of Rights: Forms the binding civil/political pillar alongside UDHR (1948) and ICESCR (1966) (ratified 1980).',
-          'UNHRCtee & First Optional Protocol: Audits state reports and hears individual complaints (Australia ratified 1991).',
+          'UN Human Rights Committee (HRC): Audits state reports and hears First Optional Protocol complaints (Australia ratified 1991).',
           'Second Optional Protocol (1989): Commits ratifying parties (Australia 1990) to abolishing the death penalty.',
         ],
       },
@@ -717,7 +717,7 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
       marks: 5,
       scaffold: [
         'Identify ICCPR (1966/1976) protecting 1st-generation rights (Arts 6, 7, 14, 17, 25).',
-        'Explain UNHRCtee monitoring and First Optional Protocol individual petitions.',
+        'Explain UN Human Rights Committee (HRC) monitoring and First Optional Protocol individual petitions.',
         'Apply Toonen v Australia (1994) leading to Human Rights (Sexual Conduct) Act 1994 (Cth).',
         'Note non-enforceable limitation of Committee views.',
       ],
@@ -803,7 +803,7 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
           'Montevideo Criteria (1933): Permanent population, defined territory, effective government, capacity for relations.',
           'Positive Role (Promoter): Only sovereign states ratify treaties, enact statutes, and fund domestic courts.',
           'Negative Role (Barrier): States invoke UN Charter Art 2(7) non-interference to ignore treaties, ICJ orders, or UN inquiries.',
-          'Responsibility to Protect (R2P, 2005): Reframed sovereignty as conditional; UNSC may intervene against mass atrocities.',
+          'Responsibility to Protect (R2P, 2005): Reframed sovereignty as conditional; Libya (UNSC Res 1973) succeeded while P5 vetoes paralysed Syria.',
         ],
       },
     ],
@@ -821,8 +821,8 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
     ],
     cases: [
       {
-        citation: 'Libya Intervention (UNSC Resolution 1973, 2011) vs Syria Deadlock',
-        principle: 'R2P succeeded in protecting Libyan civilians, yet P5 vetoes paralysed action in Syria and Myanmar.',
+        citation: 'The Gambia v Myanmar (ICJ Provisional Measures, 2020)',
+        principle: 'Ordered Myanmar to prevent Rohingya genocide under erga omnes treaty duties despite sovereignty objections.',
       },
     ],
     nonLegalResponses: [
@@ -865,7 +865,7 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
         points: [
           'UN General Assembly (UNGA): Passes norm-setting declarations (UDHR, UNDRIP), though resolutions lack binding force.',
           'UN Security Council (UNSC): Issues binding Chapter VII sanctions and ICC referrals, often blocked by P5 vetoes.',
-          'UN Human Rights Council (UNHRC): Runs Universal Periodic Review (UPR) every 4.5 years; undermined by politicisation.',
+          'UN Human Rights Council (UNHRC): Runs Universal Periodic Review (UPR) every 4.5 years (2021 review urged Australia to raise criminal age to 14).',
           'OHCHR Secretariat: Coordinates treaty bodies and dispatches global human rights field monitors.',
         ],
       },
@@ -894,8 +894,8 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
     ],
     cases: [
       {
-        citation: 'UNHRC Universal Periodic Review of Australia (2021)',
-        principle: 'Recommended Australia raise criminal responsibility age to 14 and end offshore detention.',
+        citation: 'Opuz v Turkey (ECtHR, 2009)',
+        principle: 'Regional European Court held state failure to protect domestic violence victims breached Arts 2, 3 & 14.',
       },
     ],
     nonLegalResponses: [
@@ -938,7 +938,7 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
           'International Court of Justice (ICJ): Hears state-vs-state disputes only; relies on state consent and UNSC enforcement.',
           'International Criminal Court (ICC): Rome Statute (1998) prosecutes individuals via complementarity; US, China, Russia, India absent.',
           'Ad Hoc Tribunals (ICTY & ICTR): Pioneered genocide and sexual-violence convictions in Yugoslavia and Rwanda.',
-          'UN Treaty Bodies (UNHRCtee, CESCR, CROC): Audit state reports and complaints, issuing non-binding "views".',
+          'UN Treaty Bodies (HRC, CESCR, CROC): Audit state reports and complaints, issuing non-binding "views".',
         ],
       },
       {
@@ -1084,8 +1084,8 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
       {
         heading: 'The Australian Constitution',
         points: [
-          'Five Express Rights: Vote (s 41), just property acquisition (s 51(xxxi)), jury trial (s 80), religion (s 116), interstate equality (s 117).',
-          'Implied Rights: Inferred political communication (Lange) and universal voting (Roach, Rowe) from ss 7 & 24.',
+          'Five Express Rights: Vote (s 41—narrowed in Sipka), property on just terms (s 51(xxxi)), jury trial (s 80), religion (s 116), interstate equality (s 117).',
+          'Implied Rights: Inferred political communication (Lange—not a personal right) and voting protection (Roach, Rowe) from ss 7 & 24.',
           'Separation of Powers: Chapters I–III keep an independent High Court checking legislative and executive overreach.',
           'Division of Powers (s 51(xxix)): Lets Commonwealth implement treaties overriding inconsistent state laws (s 109).',
         ],
@@ -1118,7 +1118,7 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
     cases: [
       {
         citation: 'Lange v Australian Broadcasting Corporation (1997) 189 CLR 520',
-        principle: 'Confirmed implied constitutional freedom of political communication under ss 7 & 24.',
+        principle: 'Confirmed implied freedom of political communication (not a personal right) under ss 7 & 24 using a two-limb test.',
       },
       {
         citation: 'Dietrich v The Queen (1992) 177 CLR 292',
@@ -1176,7 +1176,7 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
         heading: 'Domestic NGOs & The Media',
         points: [
           'Domestic NGOs (HRLC, ASRC, Liberty Victoria): Run High Court test cases, support victims, and file UN shadow reports.',
-          'Investigative Media (ABC Four Corners, Guardian): Exposes systemic abuses (Don Dale 2016, Robodebt) forcing inquiries.',
+          'Investigative Media (Four Corners): Exposes systemic abuses (Don Dale 2016, Robodebt) forcing public inquiries.',
         ],
       },
     ],
@@ -1187,9 +1187,9 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
         detail: 'Establishes the AHRC to investigate, conciliate complaints, and report to Parliament.',
       },
       {
-        name: 'Respect at Work Amendment Act 2021 (Cth)',
+        name: 'Sex Discrimination Act 1984 (Cth) — Positive Duty (2022)',
         jurisdiction: 'Commonwealth',
-        detail: 'Enacted after AHRC Respect@Work inquiry, creating a positive duty against harassment.',
+        detail: 'Enacted via the Anti-Discrimination and Human Rights Legislation Amendment (Respect at Work) Act 2022 (Cth), creating a positive duty on employers.',
       },
     ],
     cases: [
@@ -1236,27 +1236,27 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
     groupId: 'australia',
     groupTitle: '2. Promoting and Enforcing Human Rights — Australia',
     syllabusTitle: 'A Charter of Rights (arguments for and against)',
-    learnTo: 'Evaluate the effectiveness of Australian responses in promoting and enforcing human rights.',
-    nesaKeywords: ['Evaluate', 'Assess'],
+    learnTo: 'Discuss the arguments for and against a Charter of Rights for Australia.',
+    nesaKeywords: ['Discuss', 'Evaluate'],
     summary:
       'Australia is the only Western democracy without a national Charter of Rights, dividing opinion between minority protection and parliamentary sovereignty.',
     keyConcepts: [
       {
         heading: 'Arguments For a Federal Charter of Rights',
         points: [
-          'Closes Legal Gaps: Protects rights omitted from the Constitution (fair trial, privacy, freedom from torture).',
-          'Shields Vulnerable Groups: Protects minorities, detainees, and First Nations peoples from majoritarian politics.',
-          'Improves Scrutiny: Forces Statements of Compatibility on bills and embeds rights-aware administration.',
-          'State Precedent: ACT (2004), Victoria (2006), and Queensland (2019) prove "dialogue models" work smoothly.',
+          'Closing Constitutional Gaps: Protects omitted rights (fair trial, privacy, freedom from torture).',
+          'Minority Protection: Shields vulnerable minorities, detainees, and First Nations peoples from majoritarian politics.',
+          'Legislative Scrutiny: Forces Statements of Compatibility on bills and embeds rights-aware administration.',
+          'Dialogue Model Precedent: ACT (2004), Victoria (2006), and Queensland (2019) prove statutory models work smoothly.',
         ],
       },
       {
         heading: 'Arguments Against a Federal Charter of Rights',
         points: [
-          'Existing Safeguards Work: Independent courts, free press, and statutes already protect rights effectively.',
+          'Adequacy of Existing Safeguards: Independent courts, free press, and statutes already protect rights effectively.',
           'Democratic Deficit: Shifts policy power from elected MPs to unelected judges under entrenched models.',
-          'Cost & Litigation Risk: Critics warn of US-style rights lawsuits delaying government administration.',
-          'Rigidity or Narrow Lists: Entrenched rights resist social change, while lists may exclude unstated rights.',
+          'Excessive Litigation Risk: Critics warn of US-style rights lawsuits delaying government administration.',
+          'Constitutional Rigidity: Entrenched rights resist social change, while fixed lists risk excluding emerging rights.',
         ],
       },
     ],
@@ -1327,8 +1327,8 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
         heading: 'Nature & Scope of the Contemporary Issue',
         points: [
           'Trafficking vs Smuggling: Trafficking involves coercive exploitation; smuggling is consensual illegal border entry.',
-          'Global Scale: Walk Free and ILO estimate ~50M people in modern slavery (27.6M forced labour; 22M forced marriage).',
-          'Australian Scope: ~41,000 estimated victims in Australia; 340+ annual AFP reports across forced marriage and labour.',
+          'Global Modern Slavery Scale: Walk Free and ILO estimate ~50M people in modern slavery (27.6M forced labour; 22M forced marriage).',
+          'Australian Modern Slavery Scope: ~41,000 estimated victims in Australia; 340+ annual AFP reports across forced marriage and labour.',
         ],
       },
       {
@@ -1336,7 +1336,7 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
         points: [
           'Palermo Protocol (2000): Supplementing UNTOC; defines global trafficking and mandates criminalisation and victim care.',
           'ILO Conventions & Rome Statute: 1930 Forced Labour Convention (+2014 Protocol) and ICC Art 7(1)(c) enslavement.',
-          'International Effectiveness: Strong norm consensus, yet weak enforcement where corruption and sovereignty shield traffickers.',
+          'Sovereignty & Corruption Limits: Strong norm consensus, yet weak enforcement where corruption and sovereignty shield traffickers.',
         ],
       },
       {
@@ -1344,7 +1344,7 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
         points: [
           'Criminal Code Divs 270–271: Criminalises slavery, forced labour, debt bondage, and forced marriage (up to 25 years).',
           'Modern Slavery Act 2018 (Cth): Mandates annual supply-chain statements (>$100M revenue), lacking strict non-reporting fines.',
-          'NSW Act & Federal Commissioner: NSW Anti-slavery Commissioner (2018) joined by Australia’s 2024 federal Commissioner.',
+          'NSW & Federal Commissioners: Modern Slavery Act 2018 (NSW, commenced 2022) joined by Australia’s federal Commissioner (Nov 2024).',
           'AFP & Victim Visas: Support for Trafficked People Program and Bridging Visas assist victims, yet convictions stay low.',
         ],
       },
@@ -1372,7 +1372,7 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
       {
         name: 'Modern Slavery Act 2018 (Cth & NSW)',
         jurisdiction: 'Commonwealth',
-        detail: 'Mandates corporate supply-chain reporting (>$100M) and creates Anti-Slavery Commissioners.',
+        detail: 'Mandates corporate supply-chain reporting (>$100M) and establishes Anti-Slavery Commissioners (NSW 2022; Cth 2024).',
       },
     ],
     cases: [
@@ -1385,8 +1385,12 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
         principle: 'Isolated domestic servitude and sham marriage constitute slavery even without physical locks.',
       },
       {
-        citation: 'R v Pulini [2024] / R v Maran [2021] VSC',
-        principle: 'Recent convictions applying forced-labour and exit-trafficking laws in domestic settings.',
+        citation: 'R v Pulini [2019] QCA 258',
+        principle: 'Convicted Brisbane couple for forcing a woman into 8 years of domestic servitude after confiscating her passport.',
+      },
+      {
+        citation: 'DPP (Cth) v Kannan & Anor [2021] VSC 439',
+        principle: 'Supreme Court of Victoria jury conviction and prison terms for exercising ownership over a domestic slave.',
       },
     ],
     nonLegalResponses: [

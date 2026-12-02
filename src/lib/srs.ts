@@ -321,11 +321,17 @@ export function buildMcqBankForPart(part: CoursePartBundle): McqQuestion[] {
         const distractors = pickDistractors(termPool, split.lead, seed);
         if (!distractors) return;
 
-        // Avoid giving away the answer inside the question stem
+        // Avoid giving away the answer inside the question stem or dot-point title
         const maskedBody = split.body.replace(
           new RegExp(split.lead.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'),
           'this concept'
         );
+        const titleLeaks = dp.syllabusTitle
+          .toLowerCase()
+          .includes(split.lead.toLowerCase());
+        const scopeLabel = titleLeaks
+          ? `${dp.code} (${dp.groupTitle})`
+          : `"${dp.syllabusTitle}"`;
 
         const rawOptions = [split.lead, ...distractors];
         const shuffled = deterministicShuffle(rawOptions, seed + '::opt');
@@ -334,7 +340,7 @@ export function buildMcqBankForPart(part: CoursePartBundle): McqQuestion[] {
         generated.push({
           id: `${seed}::mcq`,
           dotPointId: dp.id,
-          question: `Which term in "${dp.syllabusTitle}" is described as: "${maskedBody}"`,
+          question: `Which term in ${scopeLabel} is described as: "${maskedBody}"`,
           options: shuffled as [string, string, string, string],
           correctIndex,
           explanation: `${dp.code} ${dp.syllabusTitle} — ${split.lead}: ${split.body}`,
