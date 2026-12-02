@@ -1,6 +1,7 @@
 import { Fragment, ReactNode, useState } from 'react';
-import { ChevronDown, ChevronUp } from 'lucide-react';
+import { FileText } from 'lucide-react';
 import { SyllabusDotPoint } from '../types/syllabus';
+import { Modal } from './Modal';
 
 interface DotPointArticleProps {
   dotPoint: SyllabusDotPoint;
@@ -42,7 +43,7 @@ function renderBulletPoint(text: string): ReactNode {
 }
 
 export function DotPointArticle({ dotPoint }: DotPointArticleProps) {
-  const [questionOpen, setQuestionOpen] = useState(false);
+  const [questionModalOpen, setQuestionModalOpen] = useState(false);
 
   const hasExamples =
     dotPoint.legislationAndInstruments.length > 0 || dotPoint.cases.length > 0;
@@ -172,42 +173,69 @@ export function DotPointArticle({ dotPoint }: DotPointArticleProps) {
         <div className="pt-1">
           <button
             type="button"
-            onClick={() => setQuestionOpen((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted hover:text-ink-strong"
+            onClick={() => setQuestionModalOpen(true)}
+            className="inline-flex items-center gap-2 rounded-md border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink-secondary transition-colors hover:border-line-strong hover:bg-hover hover:text-ink-strong"
           >
-            {questionOpen ? (
-              <ChevronUp className="h-3.5 w-3.5" strokeWidth={1.75} />
-            ) : (
-              <ChevronDown className="h-3.5 w-3.5" strokeWidth={1.75} />
-            )}
+            <FileText className="h-3.5 w-3.5" strokeWidth={1.75} />
             <span>
-              {questionOpen ? 'Hide sample question' : 'Sample exam question'}
+              Sample Exam Question ({dotPoint.examPractice.marks}m)
             </span>
           </button>
+        </div>
+      </div>
 
-          {questionOpen && (
-            <div className="mt-3 rounded-lg border border-line bg-surface p-4 space-y-3">
-              <p className="text-sm font-medium text-ink-strong">
-                {dotPoint.examPractice.question}
-              </p>
-              <ol className="space-y-1.5 text-sm text-ink-secondary">
-                {dotPoint.examPractice.scaffold.map((step, idx) => (
-                  <li key={step} className="flex gap-2.5">
-                    <span className="font-mono text-xs tabular-nums text-ink-subtle">
-                      {String(idx + 1).padStart(2, '0')}.
-                    </span>
-                    <span>{step}</span>
-                  </li>
-                ))}
-              </ol>
-              <p className="border-t border-line-subtle pt-2.5 text-xs text-ink-muted">
-                <span className="font-medium text-ink-strong">Takeaway:</span>{' '}
-                {dotPoint.nesaFraming.judgement}
+      <Modal
+        open={questionModalOpen}
+        onClose={() => setQuestionModalOpen(false)}
+        subtitle={`${dotPoint.code} · NESA ${dotPoint.examPractice.directive} · ${dotPoint.examPractice.marks} Marks`}
+        title={dotPoint.syllabusTitle}
+        maxWidthClass="max-w-xl"
+      >
+        <div className="space-y-5">
+          <div className="rounded-lg border border-line bg-subtle p-4">
+            <div className="font-mono text-[11px] uppercase tracking-wider text-ink-subtle">
+              Exam Question
+            </div>
+            <p className="mt-1.5 text-sm font-medium leading-relaxed text-ink-strong">
+              {dotPoint.examPractice.question}
+            </p>
+          </div>
+
+          <div className="space-y-2.5">
+            <div className="font-mono text-[11px] uppercase tracking-wider text-ink-subtle">
+              Band 6 Response Scaffold
+            </div>
+            <ol className="space-y-2 text-sm leading-relaxed text-ink-secondary">
+              {dotPoint.examPractice.scaffold.map((step, idx) => (
+                <li key={step} className="flex gap-3">
+                  <span className="mt-0.5 font-mono text-xs tabular-nums text-ink-subtle">
+                    {String(idx + 1).padStart(2, '0')}.
+                  </span>
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          {dotPoint.tensionAnalysis && (
+            <div className="rounded-lg border border-line-subtle bg-faint p-3.5">
+              <div className="font-mono text-[11px] uppercase tracking-wider text-ink-subtle">
+                Key Strategic / Legal Tension
+              </div>
+              <p className="mt-1 text-xs leading-relaxed text-ink-secondary">
+                {dotPoint.tensionAnalysis}
               </p>
             </div>
           )}
+
+          <div className="border-t border-line-subtle pt-3 text-xs leading-relaxed text-ink-muted">
+            <span className="font-semibold text-ink-strong">
+              NESA {dotPoint.nesaFraming.directive} Takeaway:
+            </span>{' '}
+            {dotPoint.nesaFraming.judgement}
+          </div>
         </div>
-      </div>
+      </Modal>
     </article>
   );
 }

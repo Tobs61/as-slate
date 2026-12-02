@@ -1,7 +1,16 @@
-import { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Shuffle } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  RotateCcw,
+  Shuffle,
+  XCircle,
+} from 'lucide-react';
 import { CoursePartBundle, McqQuestion } from '../types/syllabus';
 import { McqAttemptState } from '../lib/srs';
+import { Modal } from './Modal';
+import { TopicFilterDropdown } from './TopicFilterDropdown';
 
 interface McqQuizViewProps {
   coursePart: CoursePartBundle;
@@ -26,13 +35,21 @@ export function McqQuizView({
   onRecordAttempt,
   onResetQuiz,
 }: McqQuizViewProps) {
-  const [topicFilter, setTopicFilter] = useState<string>('all');
+  const [selectedTopicIds, setSelectedTopicIds] = useState<string[]>([]);
   const [missedOnly, setMissedOnly] = useState(false);
   const [shuffleSeed, setShuffleSeed] = useState(1);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [selectedOption, setSelectedOption] = useState<number | null>(null);
+  const [sessionAnswers, setSessionAnswers] = useState<Record<string, number>>(
+    {}
+  );
+  const [resetModalOpen, setResetModalOpen] = useState(false);
 
   const query = searchQuery.trim().toLowerCase();
+
+  // Keep a ref to latest mcqProgress so building a fresh session queue prioritizes
+  // unanswered/missed questions WITHOUT re-sorting mid-question after each click.
+  const progressRef = useRef(mcqProgress);
+  progressRef.current = mcqProgress;
 
   const dotPointMap = useMemo(() => {
     const map = new Map<string, { code: string; title: string }>();
@@ -42,9 +59,30 @@ export function McqQuizView({
     return map;
   }, [coursePart]);
 
+  const countsByDotPoint = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const q of mcqs) {
+      counts[q.dotPointId] = (counts[q.dotPointId] ?? 0) + 1;
+    }
+    return counts;
+  }, [mcqs]);
+
+  const mcqById = useMemo(() => {
+    const map = new Map<string, McqQuestion>();
+    for (const q of mcqs) {
+      map.set(q.id, q);
+    }
+    return map;
+  }, [mcqs]);
+
+  const selectedTopicSet = useMemo(
+    () => new Set(selectedTopicIds),
+    [selectedTopicIds]
+  );
+
   const scopedBase = useMemo(() => {
     return mcqs.filter((q) => {
-      if (topicFilter !== 'all' && q.dotPointId !== topicFilter) {
+      if (selectedTopicSet.size > 0 && !selectedTopicSet.has(q.dotPointId)) {
         return false;
       }
       if (!query) return true;
@@ -54,7 +92,7 @@ export function McqQuizView({
         q.options.some((o) => o.toLowerCase().includes(query))
       );
     });
-  }, [mcqs, topicFilter, query]);
+  }, [mcqs, selectedTopicSet, query]);
 
   const missedCount = useMemo(
     () =>
@@ -76,10 +114,11 @@ export function McqQuizView({
     [scopedBase, mcqProgress]
   );
 
-  const activeQuestions = useMemo(() => {
+  const sessionOrderIds = useMemo(() => {
+    const progress = progressRef.current;
     const list = missedOnly
       ? scopedBase.filter((q) => {
-          const p = mcqProgress[q.id];
+          const p = progress[q.id];
           return p && !p.lastAnsweredCorrectly;
         })
       : scopedBase;
@@ -94,18 +133,33 @@ export function McqQuizView({
       arr[j] = tmp;
     }
 
-    // Put unanswered/missed questions first unless user manually filtered missedOnly
     if (!missedOnly) {
       arr.sort((a, b) => {
-        const pa = mcqProgress[a.id];
-        const pb = mcqProgress[b.id];
+        const pa = progress[a.id];
+        const pb = progress[b.id];
         const rankA = !pa ? 0 : !pa.lastAnsweredCorrectly ? 1 : 2;
         const rankB = !pb ? 0 : !pb.lastAnsweredCorrectly ? 1 : 2;
         return rankA - rankB;
       });
     }
-    return arr;
-  }, [scopedBase, missedOnly, shuffleSeed, mcqProgress]);
+
+    return arr.map((q) => q.id);
+  }, [scopedBase, missedOnly, shuffleSeed]);
+
+  const activeQuestions = useMemo(
+    () =>
+      sessionOrderIds
+        .map((id) => mcqById.get(id))
+        .filter((q): q is McqQuestion => Boolean(q)),
+    [sessionOrderIds, mcqById]
+  );
+
+  useEffect(() => {
+    setSelectedTopicIds([]);
+    setMissedOnly(false);
+    setCurrentIndex(0);
+    setSessionAnswers({});
+  }, [coursePart.id]);
 
   const safeIndex =
     activeQuestions.length === 0
@@ -113,21 +167,26 @@ export function McqQuizView({
       : Math.min(currentIndex, activeQuestions.length - 1);
   const currentQ = activeQuestions[safeIndex];
   const currentDp = currentQ ? dotPointMap.get(currentQ.dotPointId) : undefined;
-
-  useEffect(() => {
-    setSelectedOption(null);
-  }, [currentQ?.id, shuffleSeed, topicFilter, missedOnly]);
+  const selectedOption =
+    currentQ && sessionAnswers[currentQ.id] !== undefined
+      ? sessionAnswers[currentQ.id]
+      : null;
 
   const handleSelectOption = (idx: number) => {
     if (!currentQ || selectedOption !== null) return;
-    setSelectedOption(idx);
+    setSessionAnswers((prev) => ({ ...prev, [currentQ.id]: idx }));
     onRecordAttempt(currentQ.id, idx, idx === currentQ.correctIndex);
   };
 
+  const handlePrev = () => {
+    if (activeQuestions.length === 0 || safeIndex <= 0) return;
+    setCurrentIndex(safeIndex - 1);
+  };
+
   const handleNext = () => {
-    if (activeQuestions.length === 0) return;
-    setSelectedOption(null);
-    setCurrentIndex((idx) => (idx + 1) % activeQuestions.length);
+    if (activeQuestions.length === 0 || safeIndex >= activeQuestions.length - 1)
+      return;
+    setCurrentIndex(safeIndex + 1);
   };
 
   useEffect(() => {
@@ -138,7 +197,19 @@ export function McqQuizView({
         target?.tagName === 'TEXTAREA' ||
         target?.tagName === 'SELECT' ||
         target?.isContentEditable;
-      if (isInput || !currentQ) return;
+      if (isInput || !currentQ || resetModalOpen) return;
+
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        handlePrev();
+        return;
+      }
+
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        handleNext();
+        return;
+      }
 
       if (selectedOption === null) {
         const map: Record<string, number> = {
@@ -156,7 +227,7 @@ export function McqQuizView({
           e.preventDefault();
           handleSelectOption(mapped);
         }
-      } else if (e.key === 'Enter' || e.key === 'ArrowRight') {
+      } else if (e.key === 'Enter') {
         e.preventDefault();
         handleNext();
       }
@@ -170,6 +241,10 @@ export function McqQuizView({
     currentQ !== undefined && selectedOption === currentQ.correctIndex;
   const accuracyPct =
     attemptedCount === 0 ? 0 : Math.round((correctCount / attemptedCount) * 100);
+  const progressPct =
+    activeQuestions.length === 0
+      ? 0
+      : Math.round(((safeIndex + 1) / activeQuestions.length) * 100);
 
   return (
     <div className="space-y-6">
@@ -197,22 +272,17 @@ export function McqQuizView({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <select
-            aria-label="Filter by topic"
-            value={topicFilter}
-            onChange={(e) => {
-              setTopicFilter(e.target.value);
+          <TopicFilterDropdown
+            coursePart={coursePart}
+            selectedIds={selectedTopicIds}
+            countsByDotPoint={countsByDotPoint}
+            totalCount={mcqs.length}
+            onChange={(nextIds) => {
+              setSelectedTopicIds(nextIds);
               setCurrentIndex(0);
+              setSessionAnswers({});
             }}
-            className="max-w-[230px] rounded-md border border-line bg-surface px-3 py-1.5 text-xs text-ink-primary focus:border-line-focus focus:outline-none"
-          >
-            <option value="all">All topics ({mcqs.length})</option>
-            {coursePart.dotPoints.map((dp) => (
-              <option key={dp.id} value={dp.id}>
-                {dp.code} {dp.syllabusTitle}
-              </option>
-            ))}
-          </select>
+          />
 
           {missedCount > 0 && (
             <button
@@ -220,6 +290,7 @@ export function McqQuizView({
               onClick={() => {
                 setMissedOnly((m) => !m);
                 setCurrentIndex(0);
+                setSessionAnswers({});
               }}
               aria-pressed={missedOnly}
               className={`rounded-md border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
@@ -237,12 +308,25 @@ export function McqQuizView({
             onClick={() => {
               setShuffleSeed((s) => s + 1);
               setCurrentIndex(0);
+              setSessionAnswers({});
             }}
             className="inline-flex items-center gap-1.5 rounded-md border border-line px-3 py-1.5 text-xs font-medium text-ink-secondary hover:bg-hover hover:text-ink-strong whitespace-nowrap shrink-0"
           >
             <Shuffle className="h-3.5 w-3.5" strokeWidth={1.75} />
             <span>Shuffle</span>
           </button>
+
+          {attemptedCount > 0 && (
+            <button
+              type="button"
+              onClick={() => setResetModalOpen(true)}
+              aria-label="Reset quiz score"
+              className="inline-flex items-center gap-1.5 rounded-md border border-line px-3 py-1.5 text-xs font-medium text-ink-muted hover:bg-hover hover:text-ink-strong whitespace-nowrap shrink-0"
+            >
+              <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} />
+              <span>Reset</span>
+            </button>
+          )}
         </div>
       </div>
 
@@ -255,7 +339,7 @@ export function McqQuizView({
             type="button"
             onClick={() => {
               setMissedOnly(false);
-              setTopicFilter('all');
+              setSelectedTopicIds([]);
               setCurrentIndex(0);
             }}
             className="mt-4 rounded-md border border-line px-3.5 py-1.5 text-xs font-medium text-ink-primary hover:bg-hover"
@@ -264,120 +348,191 @@ export function McqQuizView({
           </button>
         </div>
       ) : (
-        <div className="rounded-lg border border-line bg-surface p-6 sm:p-8">
-          <div className="flex items-center justify-between gap-3 text-xs text-ink-subtle">
-            <span className="truncate">
-              {currentDp && (
-                <>
-                  <span className="font-mono tabular-nums text-ink-strong">
-                    {currentDp.code}
-                  </span>{' '}
-                  · {currentDp.title}
-                </>
-              )}
-            </span>
-            <span className="font-mono tabular-nums shrink-0">
-              {safeIndex + 1} / {activeQuestions.length}
-            </span>
+        <div className="overflow-hidden rounded-lg border border-line bg-surface">
+          <div className="h-1 w-full bg-subtle">
+            <div
+              className="h-full bg-ink-strong transition-all duration-200"
+              style={{ width: `${progressPct}%` }}
+            />
           </div>
 
-          <div className="mt-5 space-y-5">
-            <h2 className="font-display text-lg font-semibold leading-snug text-ink-strong sm:text-xl">
-              {currentQ.question}
-            </h2>
-
-            <div className="space-y-2.5">
-              {currentQ.options.map((opt, idx) => {
-                const isThisSelected = selectedOption === idx;
-                const isThisCorrect = idx === currentQ.correctIndex;
-
-                let stateClasses =
-                  'border-line bg-surface text-ink-primary hover:bg-hover';
-                let badgeText = '';
-
-                if (isAnswered) {
-                  if (isThisCorrect) {
-                    stateClasses =
-                      'border-emerald-600/60 bg-emerald-50/70 text-ink-strong dark:border-emerald-400/50 dark:bg-emerald-950/30';
-                    badgeText = 'Correct';
-                  } else if (isThisSelected) {
-                    stateClasses =
-                      'border-rose-600/60 bg-rose-50/70 text-ink-strong dark:border-rose-400/50 dark:bg-rose-950/30';
-                    badgeText = 'Incorrect';
-                  } else {
-                    stateClasses =
-                      'border-line-subtle bg-faint text-ink-muted opacity-75';
-                  }
-                }
-
-                return (
-                  <button
-                    key={idx}
-                    type="button"
-                    disabled={isAnswered}
-                    onClick={() => handleSelectOption(idx)}
-                    className={`flex w-full items-start justify-between gap-4 rounded-lg border px-4 py-3 text-left text-sm transition-colors ${stateClasses}`}
-                  >
-                    <span className="flex items-start gap-3">
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border border-line-strong font-mono text-[11px] font-medium text-ink-strong">
-                        {OPTION_LETTERS[idx]}
-                      </span>
-                      <span className="leading-relaxed">{opt}</span>
-                    </span>
-                    {badgeText && (
-                      <span className="shrink-0 pt-0.5 font-mono text-xs font-medium text-ink-strong">
-                        {badgeText}
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
+          <div className="p-6 sm:p-8">
+            <div className="flex items-center justify-between gap-3 text-xs text-ink-subtle">
+              <span className="truncate">
+                {currentDp && (
+                  <>
+                    <span className="font-mono tabular-nums text-ink-strong">
+                      {currentDp.code}
+                    </span>{' '}
+                    · {currentDp.title}
+                  </>
+                )}
+              </span>
+              <span className="font-mono tabular-nums shrink-0">
+                {safeIndex + 1} / {activeQuestions.length}
+              </span>
             </div>
 
-            {isAnswered && (
-              <div className="space-y-4 border-t border-line-subtle pt-5">
-                <div className="rounded-lg bg-subtle px-4 py-3">
-                  <div className="text-xs font-medium text-ink-strong">
-                    {isCorrect
-                      ? 'Correct'
-                      : `Incorrect — Answer is ${OPTION_LETTERS[currentQ.correctIndex]}`}
+            <div className="mt-5 space-y-5">
+              <h2 className="font-display text-lg font-semibold leading-snug text-ink-strong sm:text-xl">
+                {currentQ.question}
+              </h2>
+
+              <div className="space-y-2.5">
+                {currentQ.options.map((opt, idx) => {
+                  const isThisSelected = selectedOption === idx;
+                  const isThisCorrect = idx === currentQ.correctIndex;
+
+                  let stateClasses =
+                    'border-line bg-surface text-ink-primary hover:bg-hover';
+                  let badgeText = '';
+
+                  if (isAnswered) {
+                    if (isThisCorrect) {
+                      stateClasses =
+                        'border-emerald-400/60 bg-emerald-950/40 text-ink-strong';
+                      badgeText = 'Correct answer';
+                    } else if (isThisSelected) {
+                      stateClasses =
+                        'border-rose-400/60 bg-rose-950/40 text-ink-strong';
+                      badgeText = 'Your pick';
+                    } else {
+                      stateClasses =
+                        'border-line-subtle bg-faint text-ink-muted opacity-65';
+                    }
+                  }
+
+                  return (
+                    <button
+                      key={idx}
+                      type="button"
+                      disabled={isAnswered}
+                      onClick={() => handleSelectOption(idx)}
+                      className={`flex w-full items-start justify-between gap-4 rounded-lg border px-4 py-3 text-left text-sm transition-colors ${stateClasses}`}
+                    >
+                      <span className="flex items-start gap-3">
+                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border border-line-strong font-mono text-[11px] font-medium text-ink-strong">
+                          {OPTION_LETTERS[idx]}
+                        </span>
+                        <span className="leading-relaxed">{opt}</span>
+                      </span>
+                      {badgeText && (
+                        <span
+                          className={`shrink-0 pt-0.5 font-mono text-xs font-medium ${
+                            isThisCorrect ? 'text-emerald-300' : 'text-rose-300'
+                          }`}
+                        >
+                          {badgeText}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {isAnswered && (
+                <div
+                  className={`rounded-lg border px-4 py-3.5 ${
+                    isCorrect
+                      ? 'border-emerald-400/40 bg-emerald-950/25'
+                      : 'border-rose-400/40 bg-rose-950/25'
+                  }`}
+                >
+                  <div className="flex items-center gap-2 text-sm font-semibold text-ink-strong">
+                    {isCorrect ? (
+                      <CheckCircle2
+                        className="h-4 w-4 shrink-0 text-emerald-400"
+                        strokeWidth={2}
+                      />
+                    ) : (
+                      <XCircle
+                        className="h-4 w-4 shrink-0 text-rose-400"
+                        strokeWidth={2}
+                      />
+                    )}
+                    <span>
+                      {isCorrect
+                        ? 'Right! Correct answer'
+                        : `Wrong — Correct answer is ${OPTION_LETTERS[currentQ.correctIndex]}`}
+                    </span>
                   </div>
-                  <p className="mt-1 text-sm leading-relaxed text-ink-secondary">
+                  <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
                     {currentQ.explanation}
                   </p>
                 </div>
+              )}
 
-                <div className="flex items-center justify-between gap-3">
-                  {attemptedCount > 0 ? (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        onResetQuiz(scopedBase.map((q) => q.id));
-                        setCurrentIndex(0);
-                        setMissedOnly(false);
-                      }}
-                      className="text-xs text-ink-muted hover:text-ink-strong"
-                    >
-                      Reset score
-                    </button>
-                  ) : (
-                    <span />
-                  )}
+              <div className="flex items-center justify-between gap-3 border-t border-line-subtle pt-4">
+                <button
+                  type="button"
+                  onClick={handlePrev}
+                  disabled={safeIndex <= 0}
+                  className="inline-flex items-center gap-1.5 rounded-md border border-line px-3.5 py-2 text-xs font-medium text-ink-secondary transition-colors hover:bg-hover hover:text-ink-strong disabled:pointer-events-none disabled:opacity-40"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
+                  <span>Previous</span>
+                </button>
 
-                  <button
-                    type="button"
-                    onClick={handleNext}
-                    className="inline-flex items-center gap-1.5 rounded-md bg-accent px-4 py-2 text-xs font-medium text-accent-fg hover:bg-accent-hover"
-                  >
-                    <span>Next Question</span>
-                    <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-                  </button>
-                </div>
+                <span className="hidden font-mono text-[11px] text-ink-faint sm:inline">
+                  {isAnswered ? 'Enter / → for next' : 'Keys A–D or 1–4'}
+                </span>
+
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  disabled={safeIndex >= activeQuestions.length - 1}
+                  className={`inline-flex items-center gap-1.5 rounded-md px-4 py-2 text-xs font-medium transition-colors disabled:pointer-events-none disabled:opacity-40 ${
+                    isAnswered
+                      ? 'bg-accent text-accent-fg hover:bg-accent-hover'
+                      : 'border border-line text-ink-secondary hover:bg-hover hover:text-ink-strong'
+                  }`}
+                >
+                  <span>Next Question</span>
+                  <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                </button>
               </div>
-            )}
+            </div>
           </div>
         </div>
       )}
+
+      <Modal
+        open={resetModalOpen}
+        onClose={() => setResetModalOpen(false)}
+        subtitle={coursePart.shortLabel}
+        title="Reset quiz progress?"
+        maxWidthClass="max-w-sm"
+      >
+        <div className="space-y-4">
+          <p className="text-sm leading-relaxed text-ink-secondary">
+            This clears your answered history and accuracy score for the{' '}
+            <span className="font-mono text-ink-strong">{scopedBase.length}</span>{' '}
+            questions currently in scope.
+          </p>
+          <div className="flex items-center justify-end gap-2.5">
+            <button
+              type="button"
+              onClick={() => setResetModalOpen(false)}
+              className="rounded-md border border-line px-3.5 py-1.5 text-xs font-medium text-ink-secondary hover:bg-hover hover:text-ink-strong"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                onResetQuiz(scopedBase.map((q) => q.id));
+                setCurrentIndex(0);
+                setMissedOnly(false);
+                setSessionAnswers({});
+                setResetModalOpen(false);
+              }}
+              className="rounded-md bg-rose-600 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-rose-500"
+            >
+              Reset Score
+            </button>
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 }

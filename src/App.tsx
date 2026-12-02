@@ -1,5 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Menu, Search, X } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  HelpCircle,
+  Menu,
+  PanelLeftOpen,
+  Search,
+  X,
+} from 'lucide-react';
 import { COURSE_PARTS, SUBJECTS } from './data/syllabusIndex';
 import { CoursePartId, SubjectId } from './types/syllabus';
 import {
@@ -14,12 +23,13 @@ import { Sidebar } from './components/Sidebar';
 import { DotPointArticle } from './components/DotPointArticle';
 import { ActiveRecallView } from './components/ActiveRecallView';
 import { McqQuizView } from './components/McqQuizView';
+import { Modal } from './components/Modal';
 
 type WorkspaceTab = 'notes' | 'recall' | 'quiz';
 
-const THEME_STORAGE_KEY = 'hsc_hr_theme';
 const SRS_STORAGE_KEY = 'hsc_srs_state_v1';
 const MCQ_STORAGE_KEY = 'hsc_mcq_state_v1';
+const SIDEBAR_STORAGE_KEY = 'slate_sidebar_open_v1';
 
 export function App() {
   const [activeSubjectId, setActiveSubjectId] =
@@ -31,15 +41,18 @@ export function App() {
   );
   const [activeDotPointId, setActiveDotPointId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  const [isDark, setIsDark] = useState<boolean>(() => {
+  const [desktopSidebarOpen, setDesktopSidebarOpen] = useState<boolean>(() => {
     try {
-      return localStorage.getItem(THEME_STORAGE_KEY) === 'dark';
+      const raw = localStorage.getItem(SIDEBAR_STORAGE_KEY);
+      return raw === null ? true : raw === 'true';
     } catch {
-      return false;
+      return true;
     }
   });
+  const [overviewModalOpen, setOverviewModalOpen] = useState(false);
+  const [shortcutsModalOpen, setShortcutsModalOpen] = useState(false);
 
   const [srsMap, setSrsMap] = useState<Record<string, SrsCardState>>(() => {
     try {
@@ -74,18 +87,15 @@ export function App() {
   const mcqs = useMemo(() => buildMcqBankForPart(coursePart), [coursePart]);
 
   useEffect(() => {
-    const root = document.documentElement;
-    if (isDark) {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
     try {
-      localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
+      localStorage.setItem(
+        SIDEBAR_STORAGE_KEY,
+        String(desktopSidebarOpen)
+      );
     } catch {
       // Ignore storage errors
     }
-  }, [isDark]);
+  }, [desktopSidebarOpen]);
 
   useEffect(() => {
     try {
@@ -109,16 +119,41 @@ export function App() {
       const isInput =
         target?.tagName === 'INPUT' ||
         target?.tagName === 'TEXTAREA' ||
+        target?.tagName === 'SELECT' ||
         target?.isContentEditable;
+
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'b') {
+        event.preventDefault();
+        setDesktopSidebarOpen((prev) => !prev);
+        return;
+      }
+
+      if (event.key === '[' && !isInput) {
+        event.preventDefault();
+        setDesktopSidebarOpen((prev) => !prev);
+        return;
+      }
+
+      if (event.key === '?' && !isInput) {
+        event.preventDefault();
+        setShortcutsModalOpen((prev) => !prev);
+        return;
+      }
+
       if (event.key === '/' && !isInput) {
         event.preventDefault();
-        searchInputRef.current?.focus();
+        setMobileSearchOpen(true);
+        window.requestAnimationFrame(() => {
+          searchInputRef.current?.focus();
+        });
       }
+
       if (
         event.key === 'Escape' &&
         document.activeElement === searchInputRef.current
       ) {
         setSearchQuery('');
+        setMobileSearchOpen(false);
         searchInputRef.current?.blur();
       }
     };
@@ -255,6 +290,16 @@ export function App() {
     { id: 'quiz', label: 'Quiz' },
   ];
 
+  const shortcutItems = [
+    { keys: '[  /  ⌘B', action: 'Toggle sidebar' },
+    { keys: '/', action: 'Focus search' },
+    { keys: '?', action: 'Open keyboard shortcuts' },
+    { keys: 'Space / Enter', action: 'Reveal flashcard answer' },
+    { keys: '1 – 4', action: 'Rate flashcard (Again → Easy)' },
+    { keys: 'A – D / 1 – 4', action: 'Pick quiz option' },
+    { keys: '←  /  →', action: 'Previous or next quiz question' },
+  ];
+
   return (
     <div className="flex h-screen w-screen overflow-hidden bg-canvas text-ink-primary">
       <Sidebar
@@ -263,19 +308,19 @@ export function App() {
         activePartId={activePartId}
         activeGroup={activeGroup}
         activeDotPointId={activeDotPointId}
-        isDark={isDark}
+        desktopOpen={desktopSidebarOpen}
         mobileOpen={mobileOpen}
         onSelectSubject={handleSelectSubject}
         onSelectPart={handleSelectPart}
         onSelectGroup={handleSelectGroup}
         onSelectDotPoint={handleSelectDotPoint}
-        onToggleTheme={() => setIsDark((prev) => !prev)}
+        onToggleDesktop={() => setDesktopSidebarOpen((prev) => !prev)}
         onCloseMobile={() => setMobileOpen(false)}
       />
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-14 shrink-0 items-center justify-between gap-4 border-b border-line bg-canvas px-4 sm:px-8">
-          <div className="flex items-center gap-3">
+        <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-line bg-canvas px-4 sm:px-8">
+          <div className="flex items-center gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
@@ -284,6 +329,18 @@ export function App() {
             >
               <Menu className="h-4 w-4" strokeWidth={1.75} />
             </button>
+
+            {!desktopSidebarOpen && (
+              <button
+                type="button"
+                onClick={() => setDesktopSidebarOpen(true)}
+                aria-label="Open sidebar"
+                title="Open sidebar ([)"
+                className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-md border border-line text-ink-secondary hover:bg-hover hover:text-ink-strong lg:flex"
+              >
+                <PanelLeftOpen className="h-4 w-4" strokeWidth={1.75} />
+              </button>
+            )}
 
             <div
               role="tablist"
@@ -300,7 +357,7 @@ export function App() {
                     setActiveTab(tab.id);
                     mainScrollRef.current?.scrollTo({ top: 0 });
                   }}
-                  className={`rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                  className={`rounded-md px-3 sm:px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                     activeTab === tab.id
                       ? 'bg-elevated text-ink-strong shadow-xs'
                       : 'text-ink-muted hover:text-ink-strong'
@@ -312,30 +369,67 @@ export function App() {
             </div>
           </div>
 
-          <div className="relative hidden w-full max-w-[220px] sm:block">
-            <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-faint"
-              strokeWidth={1.75}
-            />
-            <input
-              ref={searchInputRef}
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search"
-              aria-label="Search notes, flashcards, or quiz"
-              className="w-full rounded-md border border-line bg-subtle py-1.5 pl-8 pr-8 text-xs text-ink-primary placeholder:text-ink-faint focus:border-line-focus focus:bg-surface focus:outline-none"
-            />
-            {searchQuery && (
+          <div className="flex items-center gap-2">
+            <div
+              className={`relative ${
+                mobileSearchOpen
+                  ? 'w-44 sm:w-[220px]'
+                  : 'hidden w-full max-w-[220px] sm:block'
+              }`}
+            >
+              <Search
+                className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-faint"
+                strokeWidth={1.75}
+              />
+              <input
+                ref={searchInputRef}
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search"
+                aria-label="Search notes, flashcards, or quiz"
+                className="w-full rounded-md border border-line bg-subtle py-1.5 pl-8 pr-8 text-xs text-ink-primary placeholder:text-ink-faint focus:border-line-focus focus:bg-surface focus:outline-none"
+              />
+              {(searchQuery || mobileSearchOpen) && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery('');
+                    setMobileSearchOpen(false);
+                  }}
+                  aria-label="Clear search"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-ink-faint hover:text-ink-strong"
+                >
+                  <X className="h-3.5 w-3.5" strokeWidth={1.75} />
+                </button>
+              )}
+            </div>
+
+            {!mobileSearchOpen && (
               <button
                 type="button"
-                onClick={() => setSearchQuery('')}
-                aria-label="Clear search"
-                className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-ink-faint hover:text-ink-strong"
+                onClick={() => {
+                  setMobileSearchOpen(true);
+                  window.requestAnimationFrame(() => {
+                    searchInputRef.current?.focus();
+                  });
+                }}
+                aria-label="Search"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-line text-ink-secondary hover:bg-hover sm:hidden"
               >
-                <X className="h-3.5 w-3.5" strokeWidth={1.75} />
+                <Search className="h-4 w-4" strokeWidth={1.75} />
               </button>
             )}
+
+            <button
+              type="button"
+              onClick={() => setShortcutsModalOpen(true)}
+              aria-label="Keyboard shortcuts"
+              title="Keyboard shortcuts (?)"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-line text-ink-muted transition-colors hover:bg-hover hover:text-ink-strong"
+            >
+              <HelpCircle className="h-4 w-4" strokeWidth={1.75} />
+            </button>
           </div>
         </header>
 
@@ -343,15 +437,26 @@ export function App() {
           <div className="mx-auto max-w-3xl px-5 py-8 sm:px-8 sm:py-10">
             {activeTab === 'notes' && (
               <div className="space-y-10">
-                <div className="border-b border-line pb-5">
-                  <div className="text-xs text-ink-subtle">
-                    {coursePart.subjectLabel} · {coursePart.shortLabel}
+                <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
+                  <div>
+                    <div className="text-xs text-ink-subtle">
+                      {coursePart.subjectLabel} · {coursePart.shortLabel}
+                    </div>
+                    <h1 className="mt-1.5 font-display text-3xl font-semibold tracking-tight text-ink-strong">
+                      {query
+                        ? `Search: "${searchQuery.trim()}"`
+                        : `${currentGroupMeta?.index}. ${currentGroupMeta?.title}`}
+                    </h1>
                   </div>
-                  <h1 className="mt-1.5 font-display text-3xl font-semibold tracking-tight text-ink-strong">
-                    {query
-                      ? `Search: "${searchQuery.trim()}"`
-                      : `${currentGroupMeta?.index}. ${currentGroupMeta?.title}`}
-                  </h1>
+
+                  <button
+                    type="button"
+                    onClick={() => setOverviewModalOpen(true)}
+                    className="inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink-secondary transition-colors hover:border-line-strong hover:bg-hover hover:text-ink-strong whitespace-nowrap shrink-0"
+                  >
+                    <BookOpen className="h-3.5 w-3.5" strokeWidth={1.75} />
+                    <span>Syllabus Overview</span>
+                  </button>
                 </div>
 
                 {visibleDotPoints.length === 0 ? (
@@ -442,6 +547,111 @@ export function App() {
           </div>
         </main>
       </div>
+
+      <Modal
+        open={overviewModalOpen}
+        onClose={() => setOverviewModalOpen(false)}
+        subtitle={`${coursePart.subjectLabel} · ${coursePart.overview.weighting}`}
+        title={coursePart.overview.coursePart}
+        maxWidthClass="max-w-xl"
+      >
+        <div className="space-y-5">
+          <div className="grid grid-cols-3 gap-2.5">
+            <div className="rounded-lg border border-line bg-subtle p-3">
+              <div className="font-mono text-lg font-semibold tabular-nums text-ink-strong">
+                {coursePart.dotPoints.length}
+              </div>
+              <div className="text-[11px] text-ink-muted">Syllabus Dot-Points</div>
+            </div>
+            <div className="rounded-lg border border-line bg-subtle p-3">
+              <div className="font-mono text-lg font-semibold tabular-nums text-ink-strong">
+                {recallCards.length}
+              </div>
+              <div className="text-[11px] text-ink-muted">Flashcards</div>
+            </div>
+            <div className="rounded-lg border border-line bg-subtle p-3">
+              <div className="font-mono text-lg font-semibold tabular-nums text-ink-strong">
+                {mcqs.length}
+              </div>
+              <div className="text-[11px] text-ink-muted">Quiz MCQs</div>
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <div className="font-mono text-[11px] uppercase tracking-wider text-ink-subtle">
+              NESA Principal Focus
+            </div>
+            <p className="text-sm leading-relaxed text-ink-primary">
+              {coursePart.overview.principalFocus}
+            </p>
+          </div>
+
+          <div className="space-y-2">
+            <div className="font-mono text-[11px] uppercase tracking-wider text-ink-subtle">
+              Core Themes &amp; Outcomes
+            </div>
+            <ul className="space-y-1.5 text-sm text-ink-secondary">
+              {coursePart.overview.themesAndChallenges.map((item) => (
+                <li key={item} className="flex gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="mt-[8px] h-1 w-1 shrink-0 rounded-full bg-ink-faint"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="space-y-2 border-t border-line-subtle pt-4">
+            <div className="font-mono text-[11px] uppercase tracking-wider text-ink-subtle">
+              Jump to Chapter
+            </div>
+            <div className="grid gap-1.5 sm:grid-cols-2">
+              {coursePart.groups.map((grp) => (
+                <button
+                  key={grp.id}
+                  type="button"
+                  onClick={() => {
+                    handleSelectGroup(grp.id);
+                    setOverviewModalOpen(false);
+                  }}
+                  className={`flex items-center gap-2 rounded-md border px-3 py-2 text-left text-xs font-medium transition-colors ${
+                    activeGroup === grp.id
+                      ? 'border-line-strong bg-hover text-ink-strong'
+                      : 'border-line bg-faint text-ink-secondary hover:bg-hover hover:text-ink-strong'
+                  }`}
+                >
+                  <span className="font-mono text-ink-subtle">{grp.index}.</span>
+                  <span className="truncate">{grp.title}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </Modal>
+
+      <Modal
+        open={shortcutsModalOpen}
+        onClose={() => setShortcutsModalOpen(false)}
+        subtitle="Slate Workspace"
+        title="Keyboard Shortcuts"
+        maxWidthClass="max-w-md"
+      >
+        <dl className="divide-y divide-line-subtle">
+          {shortcutItems.map((item) => (
+            <div
+              key={item.action}
+              className="flex items-center justify-between gap-4 py-2.5 text-sm"
+            >
+              <dt className="text-ink-secondary">{item.action}</dt>
+              <dd className="shrink-0 rounded border border-line bg-subtle px-2 py-0.5 font-mono text-xs text-ink-strong">
+                {item.keys}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </Modal>
     </div>
   );
 }

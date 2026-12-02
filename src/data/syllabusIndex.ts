@@ -13,6 +13,20 @@ import {
   OPERATIONS_OVERVIEW,
 } from './operationsNotes';
 import { OPERATIONS_MCQS } from './operationsMcqs';
+import {
+  MARKETING_DOT_POINTS,
+  MARKETING_GROUPS,
+  MARKETING_OVERVIEW,
+} from './marketingNotes';
+import { MARKETING_MCQS } from './marketingMcqs';
+import {
+  FINANCE_DOT_POINTS,
+  FINANCE_GROUPS,
+  FINANCE_OVERVIEW,
+} from './financeNotes';
+import { FINANCE_MCQS } from './financeMcqs';
+import { HR_DOT_POINTS, HR_GROUPS, HR_OVERVIEW } from './hrNotes';
+import { HR_MCQS } from './hrMcqs';
 
 export const SUBJECTS: { id: SubjectId; label: string; defaultPartId: CoursePartId }[] = [
   { id: 'business-studies', label: 'Business Studies', defaultPartId: 'operations' },
@@ -34,6 +48,51 @@ export const COURSE_PARTS: Record<CoursePartId, CoursePartBundle> = {
     groups: OPERATIONS_GROUPS,
     dotPoints: OPERATIONS_DOT_POINTS,
     mcqs: OPERATIONS_MCQS,
+  },
+  marketing: {
+    id: 'marketing',
+    subjectId: 'business-studies',
+    subjectLabel: 'Business Studies',
+    shortLabel: 'Topic 2: Marketing',
+    authorityTabLabel: 'Case Studies & Formulas',
+    instrumentsHeading: 'Formulas, Frameworks & Regulations',
+    casesHeading: 'Real-World Business Case Studies',
+    nonLegalHeading: 'Regulators & Stakeholder Perspectives',
+    tensionHeading: 'Strategic Trade-Off · Short-Term Sales vs Long-Term Brand & Ethics',
+    overview: MARKETING_OVERVIEW,
+    groups: MARKETING_GROUPS,
+    dotPoints: MARKETING_DOT_POINTS,
+    mcqs: MARKETING_MCQS,
+  },
+  finance: {
+    id: 'finance',
+    subjectId: 'business-studies',
+    subjectLabel: 'Business Studies',
+    shortLabel: 'Topic 3: Finance',
+    authorityTabLabel: 'Case Studies & Formulas',
+    instrumentsHeading: 'Formulas, Frameworks & Regulations',
+    casesHeading: 'Real-World Business Case Studies',
+    nonLegalHeading: 'Regulators & Stakeholder Perspectives',
+    tensionHeading: 'Strategic Trade-Off · Short-Term Liquidity vs Long-Term Return & Risk',
+    overview: FINANCE_OVERVIEW,
+    groups: FINANCE_GROUPS,
+    dotPoints: FINANCE_DOT_POINTS,
+    mcqs: FINANCE_MCQS,
+  },
+  'human-resources': {
+    id: 'human-resources',
+    subjectId: 'business-studies',
+    subjectLabel: 'Business Studies',
+    shortLabel: 'Topic 4: Human Resources',
+    authorityTabLabel: 'Case Studies & Laws',
+    instrumentsHeading: 'Legislation, Formulas & Frameworks',
+    casesHeading: 'Real-World Workplace Cases',
+    nonLegalHeading: 'Unions, Regulators & Stakeholders',
+    tensionHeading: 'Strategic Trade-Off · Labour Cost Control vs Engagement & Legal Compliance',
+    overview: HR_OVERVIEW,
+    groups: HR_GROUPS,
+    dotPoints: HR_DOT_POINTS,
+    mcqs: HR_MCQS,
   },
   crime: {
     id: 'crime',

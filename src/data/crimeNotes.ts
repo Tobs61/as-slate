@@ -799,7 +799,7 @@ export const CRIME_DOT_POINTS: SyllabusDotPoint[] = [
       {
         heading: 'Search, Seizure & Use of Warrants',
         points: [
-          'Warrantless Search (s 21 LEPRA): Permitted on reasonable suspicion of drugs/weapons; strip searches require urgent necessity.',
+          'Warrantless & Strip Search (LEPRA ss 21, 31–33): Needs reasonable suspicion; strip searches demand urgency, privacy, same-sex officer, and no body cavity search.',
           'Judicial Warrants (Part 5 LEPRA): Magistrate approval checks arbitrary entry; covert warrants allow delayed notice.',
         ],
       },
@@ -1087,7 +1087,7 @@ export const CRIME_DOT_POINTS: SyllabusDotPoint[] = [
         ['Drug Court of NSW', 'Supervised addiction diversion for eligible adults.', 'None.'],
         ['District Court', 'Most indictable trials (robbery, assault, drugs) with jury.', 'Appeals from Local & Children’s Courts.'],
         ['Supreme Court', 'Murder, manslaughter, treason, major terrorism.', 'Single-judge law appeals from Local Court.'],
-        ['Court of Criminal Appeal', 'None.', 'Highest NSW criminal appellate court (3 judges).'],
+        ['Court of Criminal Appeal (CCA)', 'None.', 'Highest NSW criminal appellate court (3 judges hearing law/sentence appeals from District & Supreme Courts).'],
         ['High Court of Australia', 'Rare federal constitutional criminal cases.', 'Final Australian appeal by special leave (s 35).'],
       ],
     },
@@ -2404,7 +2404,7 @@ export const CRIME_DOT_POINTS: SyllabusDotPoint[] = [
         heading: 'Section 33 Penalties & Recent Bail Tension',
         points: [
           'Graduated Options (s 33): Dismissal, bond (≤2y), fine (≤$1,100), YJC referral, probation, community work, Control Order.',
-          'Last Resort Detention: Control Orders cap at 2 years (3 aggregate); CROC Art 37(b) demands shortest last resort.',
+          'Last Resort Detention (s 6 CCPA): Rehabilitation and education take priority; Control Orders cap at 2 years (3 aggregate) under CROC Art 37(b).',
           '2024 Youth Bail Tightening (s 22C): Restricts bail for 14–17s charged with repeat car theft or "post and boast" crimes.',
         ],
       },

@@ -252,7 +252,7 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
         heading: 'Progressive Expansion of the Franchise',
         points: [
           'Property Restrictions: Early voting was limited to wealthy land-owning men until Chartist reforms.',
-          'Women’s Suffrage: NZ led in 1893; SA in 1894; federal vote via Commonwealth Franchise Act 1902 (Cth).',
+          'Women’s Suffrage: NZ led voting (1893); South Australia granted vote and parliament rights (1894); federal vote via 1902 Act.',
           'Indigenous Australians: Excluded federally until Commonwealth Electoral Act 1962 (Cth); compulsory from 1984.',
           'Youth Franchise: Australian federal voting age lowered from 21 to 18 in 1973.',
         ],
@@ -675,7 +675,7 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
         heading: 'Key Rights, Obligations & Oversight',
         points: [
           'First-Generation Protections: Life (Art 6), no torture (Art 7), fair trial (Art 14), expression (Art 19), voting (Art 25).',
-          'Binding Hard Law: Immediately obligates 170+ state parties (ratified by Australia in 1980).',
+          'International Bill of Rights: Forms the binding civil/political pillar alongside UDHR (1948) and ICESCR (1966) (ratified 1980).',
           'UNHRCtee & First Optional Protocol: Audits state reports and hears individual complaints (Australia ratified 1991).',
           'Second Optional Protocol (1989): Commits ratifying parties (Australia 1990) to abolishing the death penalty.',
         ],
@@ -696,7 +696,7 @@ export const HUMAN_RIGHTS_DOT_POINTS: SyllabusDotPoint[] = [
     cases: [
       {
         citation: 'Toonen v Australia (UNHRC Communication No. 488/1992, 1994)',
-        principle: 'Tasmanian anti-gay laws breached ICCPR Arts 17 & 26, triggering 1994 federal reform.',
+        principle: 'Tasmanian anti-gay laws breached ICCPR Arts 17 & 26, prompting the Human Rights (Sexual Conduct) Act 1994 (Cth).',
       },
     ],
     nonLegalResponses: [

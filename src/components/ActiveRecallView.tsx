@@ -1,10 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
+import { RotateCcw } from 'lucide-react';
 import { CoursePartBundle, RecallCard } from '../types/syllabus';
 import {
   SrsCardState,
   SrsRating,
   previewIntervalLabel,
 } from '../lib/srs';
+import { Modal } from './Modal';
+import { TopicFilterDropdown } from './TopicFilterDropdown';
 
 interface ActiveRecallViewProps {
   coursePart: CoursePartBundle;
@@ -23,19 +26,40 @@ export function ActiveRecallView({
   onRateCard,
   onResetSrs,
 }: ActiveRecallViewProps) {
-  const [topicFilter, setTopicFilter] = useState<string>('all');
+  const [selectedTopicIds, setSelectedTopicIds] = useState<string[]>([]);
   const [practiceAhead, setPracticeAhead] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const [cramIndex, setCramIndex] = useState(0);
   const [againBump, setAgainBump] = useState<Record<string, number>>({});
   const [bumpSeq, setBumpSeq] = useState(1);
+  const [resetModalOpen, setResetModalOpen] = useState(false);
 
   const now = Date.now();
   const query = searchQuery.trim().toLowerCase();
 
+  useEffect(() => {
+    setSelectedTopicIds([]);
+    setPracticeAhead(false);
+    setCramIndex(0);
+    setRevealed(false);
+  }, [coursePart.id]);
+
+  const countsByDotPoint = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const c of cards) {
+      counts[c.dotPointId] = (counts[c.dotPointId] ?? 0) + 1;
+    }
+    return counts;
+  }, [cards]);
+
+  const selectedTopicSet = useMemo(
+    () => new Set(selectedTopicIds),
+    [selectedTopicIds]
+  );
+
   const scopedCards = useMemo(() => {
     return cards.filter((c) => {
-      if (topicFilter !== 'all' && c.dotPointId !== topicFilter) {
+      if (selectedTopicSet.size > 0 && !selectedTopicSet.has(c.dotPointId)) {
         return false;
       }
       if (!query) return true;
@@ -45,7 +69,12 @@ export function ActiveRecallView({
         c.dotPointTitle.toLowerCase().includes(query)
       );
     });
-  }, [cards, topicFilter, query]);
+  }, [cards, selectedTopicSet, query]);
+
+  const reviewedCount = useMemo(
+    () => scopedCards.filter((c) => Boolean(srsMap[c.id])).length,
+    [scopedCards, srsMap]
+  );
 
   const dueQueue = useMemo(() => {
     const dueList = scopedCards.filter((c) => {
@@ -88,7 +117,7 @@ export function ActiveRecallView({
         target?.tagName === 'TEXTAREA' ||
         target?.tagName === 'SELECT' ||
         target?.isContentEditable;
-      if (isInput || !activeCard) return;
+      if (isInput || !activeCard || resetModalOpen) return;
 
       if (!revealed && (e.key === ' ' || e.key === 'Enter')) {
         e.preventDefault();
@@ -144,23 +173,31 @@ export function ActiveRecallView({
           </p>
         </div>
 
-        <select
-          aria-label="Filter by topic"
-          value={topicFilter}
-          onChange={(e) => {
-            setTopicFilter(e.target.value);
-            setPracticeAhead(false);
-            setCramIndex(0);
-          }}
-          className="max-w-[260px] rounded-md border border-line bg-surface px-3 py-1.5 text-xs text-ink-primary focus:border-line-focus focus:outline-none"
-        >
-          <option value="all">All topics ({cards.length})</option>
-          {coursePart.dotPoints.map((dp) => (
-            <option key={dp.id} value={dp.id}>
-              {dp.code} {dp.syllabusTitle}
-            </option>
-          ))}
-        </select>
+        <div className="flex flex-wrap items-center gap-2">
+          <TopicFilterDropdown
+            coursePart={coursePart}
+            selectedIds={selectedTopicIds}
+            countsByDotPoint={countsByDotPoint}
+            totalCount={cards.length}
+            onChange={(nextIds) => {
+              setSelectedTopicIds(nextIds);
+              setPracticeAhead(false);
+              setCramIndex(0);
+            }}
+          />
+
+          {reviewedCount > 0 && (
+            <button
+              type="button"
+              onClick={() => setResetModalOpen(true)}
+              aria-label="Reset flashcard schedule"
+              className="inline-flex items-center gap-1.5 rounded-md border border-line px-3 py-1.5 text-xs font-medium text-ink-muted hover:bg-hover hover:text-ink-strong whitespace-nowrap shrink-0"
+            >
+              <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} />
+              <span>Reset</span>
+            </button>
+          )}
+        </div>
       </div>
 
       {!activeCard ? (
@@ -187,11 +224,7 @@ export function ActiveRecallView({
             )}
             <button
               type="button"
-              onClick={() => {
-                onResetSrs(scopedCards.map((c) => c.id));
-                setAgainBump({});
-                setPracticeAhead(false);
-              }}
+              onClick={() => setResetModalOpen(true)}
               className="rounded-md border border-line px-4 py-2 text-xs font-medium text-ink-secondary hover:bg-hover hover:text-ink-strong"
             >
               Reset Schedule
@@ -201,11 +234,11 @@ export function ActiveRecallView({
       ) : (
         <div className="rounded-lg border border-line bg-surface p-6 sm:p-8">
           <div className="flex items-center justify-between gap-3 text-xs text-ink-subtle">
-            <span>
+            <span className="truncate">
               <span className="font-mono tabular-nums text-ink-strong">
                 {activeCard.dotPointCode}
               </span>{' '}
-              · {activeCard.dotPointTitle}
+              · {activeCard.category} · {activeCard.dotPointTitle}
             </span>
             <span className="font-mono tabular-nums shrink-0">
               {practiceAhead
@@ -259,6 +292,46 @@ export function ActiveRecallView({
           </div>
         </div>
       )}
+
+      <Modal
+        open={resetModalOpen}
+        onClose={() => setResetModalOpen(false)}
+        subtitle={coursePart.shortLabel}
+        title="Reset flashcard schedule?"
+        maxWidthClass="max-w-sm"
+      >
+        <div className="space-y-4">
+          <p className="text-sm leading-relaxed text-ink-secondary">
+            This resets spaced-repetition intervals so all{' '}
+            <span className="font-mono text-ink-strong">
+              {scopedCards.length}
+            </span>{' '}
+            cards in scope become due immediately.
+          </p>
+          <div className="flex items-center justify-end gap-2.5">
+            <button
+              type="button"
+              onClick={() => setResetModalOpen(false)}
+              className="rounded-md border border-line px-3.5 py-1.5 text-xs font-medium text-ink-secondary hover:bg-hover hover:text-ink-strong"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                onResetSrs(scopedCards.map((c) => c.id));
+                setAgainBump({});
+                setPracticeAhead(false);
+                setCramIndex(0);
+                setResetModalOpen(false);
+              }}
+              className="rounded-md bg-rose-600 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-rose-500"
+            >
+              Reset Schedule
+            </button>
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 }

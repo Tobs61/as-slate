@@ -1,9 +1,17 @@
 export type SubjectId = 'legal-studies' | 'business-studies';
 
-export type CoursePartId = 'crime' | 'human-rights' | 'operations';
+export type CoursePartId =
+  | 'crime'
+  | 'human-rights'
+  | 'operations'
+  | 'marketing'
+  | 'finance'
+  | 'human-resources';
 
 export type NesaDirective =
+  | 'Calculate'
   | 'Describe'
+  | 'Distinguish'
   | 'Recognise'
   | 'Define'
   | 'Outline'
