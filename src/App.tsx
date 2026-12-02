@@ -286,18 +286,19 @@ export function App() {
 
   const tabs: { id: WorkspaceTab; label: string }[] = [
     { id: 'notes', label: 'Notes' },
-    { id: 'recall', label: 'Flashcards' },
-    { id: 'quiz', label: 'Quiz' },
+    { id: 'recall', label: 'Short Answers' },
+    { id: 'quiz', label: 'MCQs' },
   ];
 
   const shortcutItems = [
     { keys: '[  /  ⌘B', action: 'Toggle sidebar' },
     { keys: '/', action: 'Focus search' },
     { keys: '?', action: 'Open keyboard shortcuts' },
-    { keys: 'Space / Enter', action: 'Reveal flashcard answer' },
-    { keys: '1 – 4', action: 'Rate flashcard (Again → Easy)' },
-    { keys: 'A – D / 1 – 4', action: 'Pick quiz option' },
-    { keys: '←  /  →', action: 'Previous or next quiz question' },
+    { keys: 'Space / Enter', action: 'Reveal sample short answer' },
+    { keys: '⌘ / Ctrl + Enter', action: 'Check typed short answer' },
+    { keys: '1 – 4', action: 'Rate short answer (Again → Easy)' },
+    { keys: 'A – D / 1 – 4', action: 'Pick MCQ option' },
+    { keys: '←  /  →', action: 'Previous or next question' },
   ];
 
   return (
@@ -387,7 +388,7 @@ export function App() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search"
-                aria-label="Search notes, flashcards, or quiz"
+                aria-label="Search notes, short answers, or MCQs"
                 className="w-full rounded-md border border-line bg-subtle py-1.5 pl-8 pr-8 text-xs text-ink-primary placeholder:text-ink-faint focus:border-line-focus focus:bg-surface focus:outline-none"
               />
               {(searchQuery || mobileSearchOpen) && (
@@ -514,7 +515,7 @@ export function App() {
                         onClick={() => setActiveTab('quiz')}
                         className="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-xs font-medium text-accent-fg hover:bg-accent-hover"
                       >
-                        <span>Take the Quiz</span>
+                        <span>Practice MCQs</span>
                         <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
                       </button>
                     )}
@@ -567,13 +568,13 @@ export function App() {
               <div className="font-mono text-lg font-semibold tabular-nums text-ink-strong">
                 {recallCards.length}
               </div>
-              <div className="text-[11px] text-ink-muted">Flashcards</div>
+              <div className="text-[11px] text-ink-muted">Short Answers</div>
             </div>
             <div className="rounded-lg border border-line bg-subtle p-3">
               <div className="font-mono text-lg font-semibold tabular-nums text-ink-strong">
                 {mcqs.length}
               </div>
-              <div className="text-[11px] text-ink-muted">Quiz MCQs</div>
+              <div className="text-[11px] text-ink-muted">MCQs</div>
             </div>
           </div>
 

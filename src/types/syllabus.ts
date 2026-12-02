@@ -70,6 +70,8 @@ export interface ExamPrompt {
   scaffold: string[];
 }
 
+export type DifficultyLevel = 'easy' | 'medium' | 'hard';
+
 export interface McqQuestion {
   id: string;
   dotPointId: string;
@@ -77,6 +79,7 @@ export interface McqQuestion {
   options: [string, string, string, string];
   correctIndex: 0 | 1 | 2 | 3;
   explanation: string;
+  difficulty?: DifficultyLevel;
 }
 
 export type RecallCardCategory =
@@ -92,6 +95,7 @@ export interface RecallCard {
   dotPointTitle: string;
   groupId: string;
   category: RecallCardCategory;
+  difficulty: DifficultyLevel;
   prompt: string;
   answer: string;
   context?: string;
