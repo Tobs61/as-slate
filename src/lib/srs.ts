@@ -1,4 +1,11 @@
-import { CoursePartBundle, McqQuestion, RecallCard } from '../types/syllabus';
+import {
+  CoursePartBundle,
+  DifficultyLevel,
+  McqQuestion,
+  RecallCard,
+  ResolvedMcqQuestion,
+  SyllabusDotPoint,
+} from '../types/syllabus';
 
 export type SrsRating = 'again' | 'hard' | 'good' | 'easy';
 
@@ -142,6 +149,81 @@ function deterministicShuffle<T>(items: T[], seedStr: string): T[] {
   return arr;
 }
 
+function classifyKeyConceptDifficulty(
+  dp: SyllabusDotPoint,
+  bIdx: number,
+  pIdx: number,
+  point: string
+): DifficultyLevel {
+  const hasAnalyticalSignal =
+    /\b(trade-off|tension|conflict|limitation|risk|criticism|disadvantage|challenge|ineffective|weakness|versus|vs\.)\b/i.test(
+      point
+    );
+  if (
+    hasAnalyticalSignal ||
+    (['Assess', 'Evaluate', 'Analyse', 'Justify'].includes(
+      dp.nesaFraming.directive
+    ) &&
+      bIdx >= 1 &&
+      pIdx >= 2)
+  ) {
+    return 'hard';
+  }
+  if (bIdx === 0 && pIdx < 2 && point.length < 155) {
+    return 'easy';
+  }
+  return 'medium';
+}
+
+function classifyHandcraftedMcqDifficulty(
+  mcq: McqQuestion,
+  dp?: SyllabusDotPoint
+): DifficultyLevel {
+  if (mcq.difficulty) return mcq.difficulty;
+
+  const q = mcq.question;
+
+  const isQuantCalc =
+    (/\$\d|\bcalculate\b|\bunit cost\b|\btotal profit\b|\bcurrent ratio\b|\bdebt[- ]to[- ]equity\b|\bgross profit\b|\bnet profit\b|\breturn on equity\b|\bexpense ratio\b|\bturnover\b|\bworking capital\b|\bbreak[- ]even\b|\bROI\b/i.test(
+      q
+    ) &&
+      /\d/.test(q)) ||
+    /^\s*(A|An)\s+.*\b(incurs|sells|earns|generates|reports|records|has)\b.*\d/i.test(
+      q
+    );
+
+  if (isQuantCalc) {
+    return 'hard';
+  }
+
+  const isEvaluativeOrSynthesis =
+    /\b(conflict|trade[- ]off|main long[- ]term risk|discourage|why does|why is|why are|distinguish|contrast|tension|except|least likely|most likely consequence|inconsistent|limitation|weakness|critic|fails to|cannot)\b/i.test(
+      q
+    ) ||
+    (/^how (can|does|do)\b/i.test(q) &&
+      dp !== undefined &&
+      ['Evaluate', 'Assess', 'Analyse', 'Justify'].includes(
+        dp.nesaFraming.directive
+      ));
+
+  if (isEvaluativeOrSynthesis) {
+    return 'hard';
+  }
+
+  const hasCaseOrStatutoryRef =
+    /\bv\b|\b\(\d{4}\)\b|\bs\s+\d+|\bdiv\s+\d+|\bsection\s+\d+/i.test(q);
+  const isDirectRecall =
+    /^(what is|what are|which four|which characteristic|which term|which financial objective|which objective|which level of|which landmark|which uk statute|which statute|which act|when does|what does ["“])/i.test(
+      q
+    );
+
+  if (isDirectRecall && !hasCaseOrStatutoryRef && q.length <= 135) {
+    return 'easy';
+  }
+
+  return 'medium';
+}
+
 export function buildRecallCardsForPart(part: CoursePartBundle): RecallCard[] {
   const cards: RecallCard[] = [];
 
@@ -153,7 +235,8 @@ export function buildRecallCardsForPart(part: CoursePartBundle): RecallCard[] {
       dotPointTitle: dp.syllabusTitle,
       groupId: dp.groupId,
       category: 'Concept',
-      prompt: `Core meaning: ${dp.syllabusTitle}`,
+      difficulty: 'easy',
+      prompt: 'Explain the core meaning',
       answer: cleanText(dp.summary),
       context: dp.groupTitle,
     });
@@ -169,9 +252,10 @@ export function buildRecallCardsForPart(part: CoursePartBundle): RecallCard[] {
           dotPointTitle: dp.syllabusTitle,
           groupId: dp.groupId,
           category: 'Concept',
+          difficulty: classifyKeyConceptDifficulty(dp, bIdx, pIdx, point),
           prompt: split
-            ? `Explain "${split.lead}" (${dp.code} ${dp.syllabusTitle})`
-            : `${block.heading}: Key point for ${dp.syllabusTitle}`,
+            ? `Explain "${split.lead}"`
+            : `Key point: ${block.heading}`,
           answer: split ? split.body : point,
           context: block.heading,
         });
@@ -185,6 +269,12 @@ export function buildRecallCardsForPart(part: CoursePartBundle): RecallCard[] {
           : inst.jurisdiction === 'Worked Example'
             ? `Walk through: ${inst.name}`
             : `What does ${inst.name} establish?`;
+      const difficulty: DifficultyLevel =
+        inst.jurisdiction === 'Worked Example'
+          ? 'hard'
+          : inst.detail.length > 155
+            ? 'hard'
+            : 'medium';
       cards.push({
         id: `${part.id}::${dp.id}::inst-${iIdx}`,
         dotPointId: dp.id,
@@ -192,6 +282,7 @@ export function buildRecallCardsForPart(part: CoursePartBundle): RecallCard[] {
         dotPointTitle: dp.syllabusTitle,
         groupId: dp.groupId,
         category: 'Statute / Formula',
+        difficulty,
         prompt,
         answer: cleanText(inst.detail),
         context: inst.jurisdiction,
@@ -206,6 +297,7 @@ export function buildRecallCardsForPart(part: CoursePartBundle): RecallCard[] {
         dotPointTitle: dp.syllabusTitle,
         groupId: dp.groupId,
         category: 'Case',
+        difficulty: c.principle.length > 145 ? 'hard' : 'medium',
         prompt:
           part.subjectId === 'business-studies'
             ? `Case Study Evidence: ${c.citation}`
@@ -223,7 +315,8 @@ export function buildRecallCardsForPart(part: CoursePartBundle): RecallCard[] {
         dotPointTitle: dp.syllabusTitle,
         groupId: dp.groupId,
         category: 'Exam Focus',
-        prompt: `${part.tensionHeading} — ${dp.syllabusTitle}`,
+        difficulty: 'hard',
+        prompt: part.tensionHeading,
         answer: cleanText(dp.tensionAnalysis),
         context: 'Core Tension',
       });
@@ -236,7 +329,8 @@ export function buildRecallCardsForPart(part: CoursePartBundle): RecallCard[] {
       dotPointTitle: dp.syllabusTitle,
       groupId: dp.groupId,
       category: 'Exam Focus',
-      prompt: `Band 6 Takeaway (${dp.nesaFraming.directive}): ${dp.syllabusTitle}`,
+      difficulty: 'hard',
+      prompt: `Band 6 Takeaway (${dp.nesaFraming.directive})`,
       answer: cleanText(dp.nesaFraming.judgement),
       context: `NESA ${dp.nesaFraming.directive}`,
     });
@@ -245,8 +339,11 @@ export function buildRecallCardsForPart(part: CoursePartBundle): RecallCard[] {
   return cards;
 }
 
-export function buildMcqBankForPart(part: CoursePartBundle): McqQuestion[] {
-  const generated: McqQuestion[] = [];
+export function buildMcqBankForPart(
+  part: CoursePartBundle
+): ResolvedMcqQuestion[] {
+  const generated: ResolvedMcqQuestion[] = [];
+  const dpMap = new Map(part.dotPoints.map((dp) => [dp.id, dp]));
 
   const casePool = Array.from(
     new Set(
@@ -344,6 +441,8 @@ export function buildMcqBankForPart(part: CoursePartBundle): McqQuestion[] {
           options: shuffled as [string, string, string, string],
           correctIndex,
           explanation: `${dp.code} ${dp.syllabusTitle} — ${split.lead}: ${split.body}`,
+          difficulty:
+            bIdx === 0 && split.body.length < 115 ? 'easy' : 'medium',
         });
       });
     });
@@ -371,6 +470,7 @@ export function buildMcqBankForPart(part: CoursePartBundle): McqQuestion[] {
         options: shuffled as [string, string, string, string],
         correctIndex,
         explanation: `${dp.code} ${dp.syllabusTitle} — ${inst.name} (${inst.jurisdiction}).`,
+        difficulty: inst.jurisdiction === 'Formula' ? 'hard' : 'medium',
       });
     });
 
@@ -395,9 +495,15 @@ export function buildMcqBankForPart(part: CoursePartBundle): McqQuestion[] {
         options: shuffled as [string, string, string, string],
         correctIndex,
         explanation: `${dp.code} ${dp.syllabusTitle} — ${c.citation}.`,
+        difficulty: 'hard',
       });
     });
   }
 
-  return [...part.mcqs, ...generated];
+  const handcrafted: ResolvedMcqQuestion[] = part.mcqs.map((mcq) => ({
+    ...mcq,
+    difficulty: classifyHandcraftedMcqDifficulty(mcq, dpMap.get(mcq.dotPointId)),
+  }));
+
+  return [...handcrafted, ...generated];
 }

@@ -7,14 +7,19 @@ import {
   Shuffle,
   XCircle,
 } from 'lucide-react';
-import { CoursePartBundle, McqQuestion } from '../types/syllabus';
+import {
+  CoursePartBundle,
+  DifficultyLevel,
+  ResolvedMcqQuestion,
+} from '../types/syllabus';
 import { McqAttemptState } from '../lib/srs';
 import { Modal } from './Modal';
 import { TopicFilterDropdown } from './TopicFilterDropdown';
+import { DIFFICULTY_META, DifficultyFilter } from './DifficultyFilter';
 
 interface McqQuizViewProps {
   coursePart: CoursePartBundle;
-  mcqs: McqQuestion[];
+  mcqs: ResolvedMcqQuestion[];
   mcqProgress: Record<string, McqAttemptState>;
   searchQuery: string;
   onRecordAttempt: (
@@ -36,6 +41,9 @@ export function McqQuizView({
   onResetQuiz,
 }: McqQuizViewProps) {
   const [selectedTopicIds, setSelectedTopicIds] = useState<string[]>([]);
+  const [selectedDifficulties, setSelectedDifficulties] = useState<
+    DifficultyLevel[]
+  >([]);
   const [missedOnly, setMissedOnly] = useState(false);
   const [shuffleSeed, setShuffleSeed] = useState(1);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -62,13 +70,27 @@ export function McqQuizView({
   const countsByDotPoint = useMemo(() => {
     const counts: Record<string, number> = {};
     for (const q of mcqs) {
+      if (
+        selectedDifficulties.length > 0 &&
+        !selectedDifficulties.includes(q.difficulty)
+      ) {
+        continue;
+      }
       counts[q.dotPointId] = (counts[q.dotPointId] ?? 0) + 1;
     }
     return counts;
-  }, [mcqs]);
+  }, [mcqs, selectedDifficulties]);
+
+  const totalTopicFilteredCount = useMemo(() => {
+    return mcqs.filter(
+      (q) =>
+        selectedDifficulties.length === 0 ||
+        selectedDifficulties.includes(q.difficulty)
+    ).length;
+  }, [mcqs, selectedDifficulties]);
 
   const mcqById = useMemo(() => {
-    const map = new Map<string, McqQuestion>();
+    const map = new Map<string, ResolvedMcqQuestion>();
     for (const q of mcqs) {
       map.set(q.id, q);
     }
@@ -80,7 +102,7 @@ export function McqQuizView({
     [selectedTopicIds]
   );
 
-  const scopedBase = useMemo(() => {
+  const topicAndSearchBase = useMemo(() => {
     return mcqs.filter((q) => {
       if (selectedTopicSet.size > 0 && !selectedTopicSet.has(q.dotPointId)) {
         return false;
@@ -93,6 +115,30 @@ export function McqQuizView({
       );
     });
   }, [mcqs, selectedTopicSet, query]);
+
+  const countsByDifficulty = useMemo(() => {
+    const counts: Record<DifficultyLevel, number> = {
+      easy: 0,
+      medium: 0,
+      hard: 0,
+    };
+    for (const q of topicAndSearchBase) {
+      counts[q.difficulty] += 1;
+    }
+    return counts;
+  }, [topicAndSearchBase]);
+
+  const selectedDifficultySet = useMemo(
+    () => new Set(selectedDifficulties),
+    [selectedDifficulties]
+  );
+
+  const scopedBase = useMemo(() => {
+    if (selectedDifficultySet.size === 0) return topicAndSearchBase;
+    return topicAndSearchBase.filter((q) =>
+      selectedDifficultySet.has(q.difficulty)
+    );
+  }, [topicAndSearchBase, selectedDifficultySet]);
 
   const missedCount = useMemo(
     () =>
@@ -150,12 +196,13 @@ export function McqQuizView({
     () =>
       sessionOrderIds
         .map((id) => mcqById.get(id))
-        .filter((q): q is McqQuestion => Boolean(q)),
+        .filter((q): q is ResolvedMcqQuestion => Boolean(q)),
     [sessionOrderIds, mcqById]
   );
 
   useEffect(() => {
     setSelectedTopicIds([]);
+    setSelectedDifficulties([]);
     setMissedOnly(false);
     setCurrentIndex(0);
     setSessionAnswers({});
@@ -248,85 +295,99 @@ export function McqQuizView({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-5">
-        <div>
-          <h1 className="font-display text-2xl font-semibold tracking-tight text-ink-strong">
-            Quiz
-          </h1>
-          <p className="mt-1 text-sm text-ink-subtle">
-            <span className="font-mono tabular-nums text-ink-strong">
-              {scopedBase.length}
-            </span>{' '}
-            questions ·{' '}
-            <span className="font-mono tabular-nums">{attemptedCount}</span>{' '}
-            answered
-            {attemptedCount > 0 && (
-              <>
-                {' '}
-                ·{' '}
-                <span className="font-mono tabular-nums">{accuracyPct}%</span>{' '}
-                accuracy
-              </>
+      <div className="space-y-4 border-b border-line pb-5">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 className="font-display text-2xl font-semibold tracking-tight text-ink-strong">
+              MCQs
+            </h1>
+            <p className="mt-1 text-sm text-ink-subtle">
+              <span className="font-mono tabular-nums text-ink-strong">
+                {scopedBase.length}
+              </span>{' '}
+              questions ·{' '}
+              <span className="font-mono tabular-nums">{attemptedCount}</span>{' '}
+              answered
+              {attemptedCount > 0 && (
+                <>
+                  {' '}
+                  ·{' '}
+                  <span className="font-mono tabular-nums">{accuracyPct}%</span>{' '}
+                  accuracy
+                </>
+              )}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <TopicFilterDropdown
+              coursePart={coursePart}
+              selectedIds={selectedTopicIds}
+              countsByDotPoint={countsByDotPoint}
+              totalCount={totalTopicFilteredCount}
+              onChange={(nextIds) => {
+                setSelectedTopicIds(nextIds);
+                setCurrentIndex(0);
+                setSessionAnswers({});
+              }}
+            />
+
+            {missedCount > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  setMissedOnly((m) => !m);
+                  setCurrentIndex(0);
+                  setSessionAnswers({});
+                }}
+                aria-pressed={missedOnly}
+                className={`rounded-md border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                  missedOnly
+                    ? 'border-accent bg-accent text-accent-fg'
+                    : 'border-line bg-surface text-ink-secondary hover:bg-hover hover:text-ink-strong'
+                }`}
+              >
+                Missed ({missedCount})
+              </button>
             )}
-          </p>
+
+            <button
+              type="button"
+              onClick={() => {
+                setShuffleSeed((s) => s + 1);
+                setCurrentIndex(0);
+                setSessionAnswers({});
+              }}
+              className="inline-flex items-center gap-1.5 rounded-md border border-line px-3 py-1.5 text-xs font-medium text-ink-secondary hover:bg-hover hover:text-ink-strong whitespace-nowrap shrink-0"
+            >
+              <Shuffle className="h-3.5 w-3.5" strokeWidth={1.75} />
+              <span>Shuffle</span>
+            </button>
+
+            {attemptedCount > 0 && (
+              <button
+                type="button"
+                onClick={() => setResetModalOpen(true)}
+                aria-label="Reset MCQ score"
+                className="inline-flex items-center gap-1.5 rounded-md border border-line px-3 py-1.5 text-xs font-medium text-ink-muted hover:bg-hover hover:text-ink-strong whitespace-nowrap shrink-0"
+              >
+                <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} />
+                <span>Reset</span>
+              </button>
+            )}
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <TopicFilterDropdown
-            coursePart={coursePart}
-            selectedIds={selectedTopicIds}
-            countsByDotPoint={countsByDotPoint}
-            totalCount={mcqs.length}
-            onChange={(nextIds) => {
-              setSelectedTopicIds(nextIds);
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <DifficultyFilter
+            selectedDifficulties={selectedDifficulties}
+            countsByDifficulty={countsByDifficulty}
+            onChange={(next) => {
+              setSelectedDifficulties(next);
               setCurrentIndex(0);
               setSessionAnswers({});
             }}
           />
-
-          {missedCount > 0 && (
-            <button
-              type="button"
-              onClick={() => {
-                setMissedOnly((m) => !m);
-                setCurrentIndex(0);
-                setSessionAnswers({});
-              }}
-              aria-pressed={missedOnly}
-              className={`rounded-md border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-                missedOnly
-                  ? 'border-accent bg-accent text-accent-fg'
-                  : 'border-line bg-surface text-ink-secondary hover:bg-hover hover:text-ink-strong'
-              }`}
-            >
-              Missed ({missedCount})
-            </button>
-          )}
-
-          <button
-            type="button"
-            onClick={() => {
-              setShuffleSeed((s) => s + 1);
-              setCurrentIndex(0);
-              setSessionAnswers({});
-            }}
-            className="inline-flex items-center gap-1.5 rounded-md border border-line px-3 py-1.5 text-xs font-medium text-ink-secondary hover:bg-hover hover:text-ink-strong whitespace-nowrap shrink-0"
-          >
-            <Shuffle className="h-3.5 w-3.5" strokeWidth={1.75} />
-            <span>Shuffle</span>
-          </button>
-
-          {attemptedCount > 0 && (
-            <button
-              type="button"
-              onClick={() => setResetModalOpen(true)}
-              aria-label="Reset quiz score"
-              className="inline-flex items-center gap-1.5 rounded-md border border-line px-3 py-1.5 text-xs font-medium text-ink-muted hover:bg-hover hover:text-ink-strong whitespace-nowrap shrink-0"
-            >
-              <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} />
-              <span>Reset</span>
-            </button>
-          )}
         </div>
       </div>
 
@@ -340,6 +401,7 @@ export function McqQuizView({
             onClick={() => {
               setMissedOnly(false);
               setSelectedTopicIds([]);
+              setSelectedDifficulties([]);
               setCurrentIndex(0);
             }}
             className="mt-4 rounded-md border border-line px-3.5 py-1.5 text-xs font-medium text-ink-primary hover:bg-hover"
@@ -368,9 +430,18 @@ export function McqQuizView({
                   </>
                 )}
               </span>
-              <span className="font-mono tabular-nums shrink-0">
-                {safeIndex + 1} / {activeQuestions.length}
-              </span>
+              <div className="flex items-center gap-2 shrink-0">
+                <span
+                  className={`rounded border px-1.5 py-0.5 font-mono text-[10px] font-medium ${
+                    DIFFICULTY_META[currentQ.difficulty].badgeClass
+                  }`}
+                >
+                  {DIFFICULTY_META[currentQ.difficulty].label}
+                </span>
+                <span className="font-mono tabular-nums">
+                  {safeIndex + 1} / {activeQuestions.length}
+                </span>
+              </div>
             </div>
 
             <div className="mt-5 space-y-5">
@@ -500,7 +571,7 @@ export function McqQuizView({
         open={resetModalOpen}
         onClose={() => setResetModalOpen(false)}
         subtitle={coursePart.shortLabel}
-        title="Reset quiz progress?"
+        title="Reset MCQ progress?"
         maxWidthClass="max-w-sm"
       >
         <div className="space-y-4">
