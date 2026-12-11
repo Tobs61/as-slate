@@ -41,8 +41,27 @@ Right-angled trigonometry links acute angles and side ratios via SOHCAHTOA, enab
 | Compass Bearing | \(\text{S}40^\circ\text{E}\) (from North or South toward East or West) | Equivalent to \(180^\circ - 40^\circ = 140^\circ\text{T}\); reverse swaps both letters to \(\text{N}40^\circ\text{W}\) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Right-Angled Trigonometric Ratios:** $$\sin\theta = \frac{O}{H}, \qquad \cos\theta = \frac{A}{H}, \qquad \tan\theta = \frac{O}{A}, \qquad O^2 + A^2 = H^2$$
-- **[Worked Example] Worked Example: 3D Tower Height From Two Ground Bearings:** A vertical mast \(TP\) stands at \(P\). From point \(A\) due South of \(P\), the angle of elevation to \(T\) is \(30^\circ\). Point \(B\) lies \(40\text{ m}\) due East of \(A\), and from \(B\) the elevation to \(T\) is \(20^\circ\). Let height \(TP = h\): then \(AP = \frac{h}{\tan 30^\circ} = h\sqrt{3}\) and \(BP = \frac{h}{\tan 20^\circ}\). Since \(\triangle PAB\) is right-angled at \(A\), Pythagoras gives \(BP^2 = AP^2 + 40^2 \implies h^2\left(\frac{1}{\tan^2 20^\circ} - 3\right) = 1600\), yielding \(h = \frac{40}{\sqrt{\cot^2 20^\circ - 3}} \approx 18.8\text{ m}\).
+- **[Formula] Right-Angled Trigonometric Ratios:**
+  $$
+  \begin{aligned}
+  \sin\theta &= \frac{O}{H} \\
+  \cos\theta &= \frac{A}{H} \\
+  \tan\theta &= \frac{O}{A} \\
+  O^2 + A^2 &= H^2
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: 3D Tower Height From Two Ground Bearings:** A vertical mast \(TP\) of height \(h\) stands at \(P\). From \(A\) due South of \(P\), elevation to \(T\) is \(30^\circ\); from \(B\) (\(40\text{ m}\) due East of \(A\)), elevation is \(20^\circ\).
+  1. Express horizontal base lengths in terms of \(h\):
+     \(AP = \frac{h}{\tan 30^\circ} = h\sqrt{3}\)
+     \(BP = \frac{h}{\tan 20^\circ} = h\cot 20^\circ\)
+  2. Apply Pythagoras to horizontal \(\triangle PAB\) (right-angled at \(A\)):
+     $$
+     \begin{aligned}
+     BP^2 &= AP^2 + 40^2 \\
+     h^2\left(\cot^2 20^\circ - 3\right) &= 1600 \\
+     h &= \frac{40}{\sqrt{\cot^2 20^\circ - 3}} \approx 18.8\text{ m}
+     \end{aligned}
+     $$
 
 ### Cases & Evidence
 - **Reverse Bearing Rule (B from A vs A from B):** Always draw a fresh North–South–East–West cross at the second reference point when finding the return bearing; the acute interior angle translates via parallel North lines.
@@ -79,8 +98,24 @@ The sine rule equates side-to-sine ratios across any triangle, requiring careful
 | \(b\sin A < a < b\) | \(0 < \sin B < 1\) and \(B_2 = 180^\circ - B_1\) fits | Two valid triangles (one acute \(B_1\), one obtuse \(B_2\)) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Sine Rule Identity:** $$\frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C}, \qquad \sin(180^\circ - B) = \sin B$$
-- **[Worked Example] Worked Example: Resolving Both Triangles in an Ambiguous Case:** In \(\triangle ABC\), \(A = 30^\circ\), \(a = 7\), and \(b = 10\). Using the sine rule, \(\frac{\sin B}{10} = \frac{\sin 30^\circ}{7} = \frac{1}{14} \implies \sin B = \frac{10}{14} = \frac{5}{7}\). The acute solution is \(B_1 = \sin^{-1}\left(\frac{5}{7}\right) \approx 45.6^\circ\), and the obtuse supplement is \(B_2 = 180^\circ - 45.6^\circ = 134.4^\circ\). Checking angle sums: \(30^\circ + 134.4^\circ = 164.4^\circ < 180^\circ\), so both triangles exist (with \(C_1 \approx 104.4^\circ\) or \(C_2 \approx 15.6^\circ\)).
+- **[Formula] Sine Rule Identity:**
+  $$
+  \begin{aligned}
+  \frac{a}{\sin A} &= \frac{b}{\sin B} = \frac{c}{\sin C} \\
+  \sin(180^\circ - B) &= \sin B
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Resolving Both Triangles in an Ambiguous Case:** In \(\triangle ABC\), \(A = 30^\circ\), \(a = 7\), and \(b = 10\). Find all possible values of angle \(B\).
+  1. Apply the sine rule:
+     $$
+     \begin{aligned}
+     \frac{\sin B}{10} &= \frac{\sin 30^\circ}{7} = \frac{1}{14} \\
+     \sin B &= \frac{10}{14} = \frac{5}{7}
+     \end{aligned}
+     $$
+  2. Acute angle solution: \(B_1 = \sin^{-1}\left(\frac{5}{7}\right) \approx 45.6^\circ\)
+  3. Obtuse supplement: \(B_2 = 180^\circ - 45.6^\circ = 134.4^\circ\)
+  4. Angle-sum check: \(30^\circ + 134.4^\circ = 164.4^\circ < 180^\circ\), so both triangles exist (\(C_1 \approx 104.4^\circ\) or \(C_2 \approx 15.6^\circ\))
 
 ### Cases & Evidence
 - **Choosing Between Sine Rule and Cosine Rule:** Use the sine rule whenever you know or seek a complete opposite angle-side pair (AAS, ASA, or SSA); switch to the cosine rule for SAS or SSS configurations where no complete opposite pair exists.
@@ -117,8 +152,37 @@ The cosine rule handles triangles with two sides and an included angle or three 
 | Two sides + area known | \(\text{Area} = \frac{1}{2}ab\sin C\) | Rearranges to \(\sin C = \frac{2\text{Area}}{ab}\) (remember to check acute/obtuse \(C\)) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Cosine Rule & Triangle Area Formulas:** $$c^2 = a^2 + b^2 - 2ab\cos C, \qquad \cos C = \frac{a^2 + b^2 - c^2}{2ab}, \qquad \text{Area} = \frac{1}{2}ab\sin C$$
-- **[Worked Example] Worked Example: Exact Cosine Angle & Area on a 5-7-8 Triangle:** A triangle has sides \(a = 5\), \(b = 7\), and \(c = 8\). Find \(\cos C\) and the exact area. By the cosine rule for the largest angle \(C\): \(\cos C = \frac{5^2 + 7^2 - 8^2}{2(5)(7)} = \frac{25 + 49 - 64}{70} = \frac{10}{70} = \frac{1}{7}\), so \(C \approx 81.8^\circ\). Using \(\sin C = \sqrt{1 - \cos^2 C} = \sqrt{1 - \frac{1}{49}} = \frac{\sqrt{48}}{7} = \frac{4\sqrt{3}}{7}\), the exact area is \(\frac{1}{2}(5)(7)\left(\frac{4\sqrt{3}}{7}\right) = 10\sqrt{3}\text{ units}^2\).
+- **[Formula] Cosine Rule & Triangle Area Formulas:**
+  $$
+  \begin{aligned}
+  c^2 &= a^2 + b^2 - 2ab\cos C \\
+  \cos C &= \frac{a^2 + b^2 - c^2}{2ab} \\
+  \text{Area} &= \frac{1}{2}ab\sin C
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Exact Cosine Angle & Area on a 5-7-8 Triangle:** A triangle has sides \(a = 5\), \(b = 7\), and \(c = 8\). Find \(\cos C\) and the exact area.
+  1. Cosine rule for angle \(C\):
+     $$
+     \begin{aligned}
+     \cos C &= \frac{5^2 + 7^2 - 8^2}{2(5)(7)} \\
+     &= \frac{25 + 49 - 64}{70} \\
+     &= \frac{10}{70} = \frac{1}{7} \quad (C \approx 81.8^\circ)
+     \end{aligned}
+     $$
+  2. Exact \(\sin C\) via Pythagoras:
+     $$
+     \begin{aligned}
+     \sin C &= \sqrt{1 - \cos^2 C} \\
+     &= \sqrt{1 - \frac{1}{49}} = \frac{\sqrt{48}}{7} = \frac{4\sqrt{3}}{7}
+     \end{aligned}
+     $$
+  3. Exact triangle area:
+     $$
+     \begin{aligned}
+     \text{Area} &= \frac{1}{2}(5)(7)\left(\frac{4\sqrt{3}}{7}\right) \\
+     &= 10\sqrt{3}\text{ units}^2
+     \end{aligned}
+     $$
 
 ### Cases & Evidence
 - **Finding the Largest Angle First in SSS Triangles:** In an SSS triangle, using the cosine rule on the longest side first guarantees the remaining two angles are acute, eliminating any ambiguity if you subsequently switch to the sine rule.
@@ -157,8 +221,25 @@ Radian measure scales angles by arc-to-radius ratio so pi radians equal 180 degr
 | \(\frac{\pi}{2}\) (\(90^\circ\)) | \(\sin\frac{\pi}{2} = 1, \quad \cos\frac{\pi}{2} = 0\) | \(\tan\frac{\pi}{2}\) undefined |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Radian Conversion Equivalence:** $$\pi\text{ rad} = 180^\circ, \qquad 1\text{ rad} = \frac{180^\circ}{\pi} \approx 57.3^\circ, \qquad \theta_{\text{rad}} = \frac{l}{r}$$
-- **[Worked Example] Worked Example: Exact Surd Arithmetic With Radians:** Convert \(210^\circ\) to radians: \(210 \times \frac{\pi}{180} = \frac{7\pi}{6}\). Convert \(\frac{5\pi}{12}\) to degrees: \(\frac{5(180^\circ)}{12} = 75^\circ\). Evaluate \(\sin\frac{\pi}{3}\cos\frac{\pi}{6} + \tan^2\frac{\pi}{4}\): substitute exact triangle values \(\left(\frac{\sqrt{3}}{2}\right)\left(\frac{\sqrt{3}}{2}\right) + 1^2 = \frac{3}{4} + 1 = \frac{7}{4}\).
+- **[Formula] Radian Conversion Equivalence:**
+  $$
+  \begin{aligned}
+  \pi\text{ rad} &= 180^\circ \\
+  1\text{ rad} &= \frac{180^\circ}{\pi} \approx 57.3^\circ \\
+  \theta_{\text{rad}} &= \frac{l}{r}
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Exact Surd Arithmetic With Radians:** Convert \(210^\circ\) to radians, convert \(\frac{5\pi}{12}\) to degrees, and evaluate \(\sin\frac{\pi}{3}\cos\frac{\pi}{6} + \tan^2\frac{\pi}{4}\).
+  1. Degrees to radians: \(210^\circ \times \frac{\pi}{180^\circ} = \frac{7\pi}{6}\)
+  2. Radians to degrees: \(\frac{5\pi}{12} \times \frac{180^\circ}{\pi} = 75^\circ\)
+  3. Exact trig evaluation:
+     $$
+     \begin{aligned}
+     \sin\frac{\pi}{3}\cos\frac{\pi}{6} + \tan^2\frac{\pi}{4} &= \left(\frac{\sqrt{3}}{2}\right)\left(\frac{\sqrt{3}}{2}\right) + 1^2 \\
+     &= \frac{3}{4} + 1 \\
+     &= \frac{7}{4}
+     \end{aligned}
+     $$
 
 ### Cases & Evidence
 - **Hand-Rule & Root-Four Memory Pattern:** For \(0, \frac{\pi}{6}, \frac{\pi}{4}, \frac{\pi}{3}, \frac{\pi}{2}\), sine follows \(\frac{\sqrt{0}}{2}, \frac{\sqrt{1}}{2}, \frac{\sqrt{2}}{2}, \frac{\sqrt{3}}{2}, \frac{\sqrt{4}}{2}\), and cosine follows the exact reverse sequence.
@@ -195,8 +276,26 @@ Expressing central angles in radians simplifies circular proportions into clean 
 | Minor segment area | \(A = \frac{1}{2}r^2(\theta - \sin\theta)\) | Setting calculator to Degrees instead of Radians when evaluating \(\sin\theta\) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Arc, Sector & Minor Segment Formulas:** $$l = r\theta, \qquad A_{\text{sector}} = \frac{1}{2}r^2\theta, \qquad A_{\text{segment}} = \frac{1}{2}r^2(\theta - \sin\theta)$$
-- **[Worked Example] Worked Example: Exact Sector Perimeter & Minor Segment Area:** A circle of radius \(6\text{ cm}\) has a sector with central angle \(\frac{2\pi}{3}\). The arc length is \(l = 6\left(\frac{2\pi}{3}\right) = 4\pi\text{ cm}\), giving sector perimeter \(12 + 4\pi\text{ cm}\). The sector area is \(\frac{1}{2}(6)^2\left(\frac{2\pi}{3}\right) = 12\pi\text{ cm}^2\). Subtracting the triangle area \(\frac{1}{2}(6)^2\sin\frac{2\pi}{3} = 18\left(\frac{\sqrt{3}}{2}\right) = 9\sqrt{3}\) gives minor segment area \((12\pi - 9\sqrt{3})\text{ cm}^2\).
+- **[Formula] Arc, Sector & Minor Segment Formulas:**
+  $$
+  \begin{aligned}
+  l &= r\theta \\
+  A_{\text{sector}} &= \frac{1}{2}r^2\theta \\
+  A_{\text{segment}} &= \frac{1}{2}r^2(\theta - \sin\theta)
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Exact Sector Perimeter & Minor Segment Area:** A circle of radius \(6\text{ cm}\) has a sector with central angle \(\frac{2\pi}{3}\). Find the sector perimeter and minor segment area.
+  1. Arc length: \(l = 6\left(\frac{2\pi}{3}\right) = 4\pi\text{ cm}\)
+  2. Sector perimeter: \(P = 2(6) + 4\pi = (12 + 4\pi)\text{ cm}\)
+  3. Sector area: \(A_{\text{sector}} = \frac{1}{2}(6)^2\left(\frac{2\pi}{3}\right) = 12\pi\text{ cm}^2\)
+  4. Minor segment area:
+     $$
+     \begin{aligned}
+     A_{\text{segment}} &= 12\pi - \frac{1}{2}(6)^2\sin\frac{2\pi}{3} \\
+     &= 12\pi - 18\left(\frac{\sqrt{3}}{2}\right) \\
+     &= (12\pi - 9\sqrt{3})\text{ cm}^2
+     \end{aligned}
+     $$
 
 ### Cases & Evidence
 - **Major Sector vs Major Segment Decomposition:** For a major segment, either compute \(\pi r^2 - A_{\text{minor segment}}\) or use reflex angle \(\theta > \pi\) in \(\frac{1}{2}r^2(\theta - \sin\theta)\), noting that \(\sin\theta < 0\) automatically adds the central triangle.
@@ -235,8 +334,28 @@ Parametrising points on the unit circle as (cos theta, sin theta) extends trigon
 | Q4: \(2\pi - \theta\) or \(-\theta\) | \(\sin(-\theta) = -\sin\theta\), \(\cos(-\theta) = \cos\theta\) | \(\tan(-\theta) = -\tan\theta\) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Unit Circle & Parity Identities:** $$P(\theta) = (\cos\theta, \sin\theta), \quad \cos(-\theta) = \cos\theta, \quad \sin(-\theta) = -\sin\theta, \quad \sin\left(\frac{\pi}{2} - \theta\right) = \cos\theta$$
-- **[Worked Example] Worked Example: Evaluating Non-Acute & Negative Exact Angles:** Evaluate \(\cos\frac{5\pi}{6} + \tan\left(-\frac{2\pi}{3}\right) - \sin\frac{7\pi}{4}\). First, \(\frac{5\pi}{6} = \pi - \frac{\pi}{6}\) is in Q2 where cosine is negative: \(\cos\frac{5\pi}{6} = -\cos\frac{\pi}{6} = -\frac{\sqrt{3}}{2}\). Second, tangent is odd and \(\frac{2\pi}{3} = \pi - \frac{\pi}{3}\) (Q2): \(\tan(-\frac{2\pi}{3}) = -\tan\frac{2\pi}{3} = -(-\sqrt{3}) = \sqrt{3}\). Third, \(\frac{7\pi}{4} = 2\pi - \frac{\pi}{4}\) (Q4, sine negative): \(\sin\frac{7\pi}{4} = -\frac{1}{\sqrt{2}}\). Combining gives \(\frac{\sqrt{3}}{2} + \frac{1}{\sqrt{2}}\).
+- **[Formula] Unit Circle & Parity Identities:**
+  $$
+  \begin{aligned}
+  P(\theta) &= (\cos\theta, \sin\theta) \\
+  \cos(-\theta) &= \cos\theta \\
+  \sin(-\theta) &= -\sin\theta \\
+  \sin\left(\frac{\pi}{2} - \theta\right) &= \cos\theta
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Evaluating Non-Acute & Negative Exact Angles:** Evaluate \(\cos\frac{5\pi}{6} + \tan\left(-\frac{2\pi}{3}\right) - \sin\frac{7\pi}{4}\).
+  1. Reduce \(\cos\frac{5\pi}{6}\) (Q2, cosine negative):
+     \(\cos\left(\pi - \frac{\pi}{6}\right) = -\cos\frac{\pi}{6} = -\frac{\sqrt{3}}{2}\)
+  2. Reduce \(\tan\left(-\frac{2\pi}{3}\right)\) (tangent odd, then Q2):
+     \(-\tan\frac{2\pi}{3} = -\left(-\tan\frac{\pi}{3}\right) = \sqrt{3}\)
+  3. Reduce \(\sin\frac{7\pi}{4}\) (Q4, sine negative):
+     \(\sin\left(2\pi - \frac{\pi}{4}\right) = -\sin\frac{\pi}{4} = -\frac{1}{\sqrt{2}}\)
+  4. Combine terms:
+     $$
+     \begin{aligned}
+     -\frac{\sqrt{3}}{2} + \sqrt{3} - \left(-\frac{1}{\sqrt{2}}\right) &= \frac{\sqrt{3}}{2} + \frac{1}{\sqrt{2}}
+     \end{aligned}
+     $$
 
 ### Cases & Evidence
 - **Finding All Ratios From One Ratio & Quadrant Constraint:** Given \(\sin\theta = -\frac{3}{5}\) and \(\cos\theta > 0\), place \(\theta\) in Q4, build a \(3\text{--}4\text{--}5\) right triangle, and read \(\cos\theta = +\frac{4}{5}\) and \(\tan\theta = -\frac{3}{4}\).
@@ -273,8 +392,25 @@ Cosecant, secant, and cotangent invert sine, cosine, and tangent respectively, p
 | \(\cot\theta\) | \(\frac{1}{\tan\theta} = \frac{\cos\theta}{\sin\theta}\) | All real values \((-\infty, \infty)\); undefined at \(\theta = n\pi\) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Reciprocal Trigonometric Definitions:** $$\operatorname{cosec}\theta = \frac{1}{\sin\theta}, \qquad \sec\theta = \frac{1}{\cos\theta}, \qquad \cot\theta = \frac{\cos\theta}{\sin\theta}$$
-- **[Worked Example] Worked Example: Evaluating Exact Reciprocal Values & Products:** Evaluate \(\sec\frac{5\pi}{6} \cdot \cot\frac{4\pi}{3} + \operatorname{cosec}^2\frac{3\pi}{4}\). First, \(\cos\frac{5\pi}{6} = -\frac{\sqrt{3}}{2} \implies \sec\frac{5\pi}{6} = -\frac{2}{\sqrt{3}}\). Second, \(\tan\frac{4\pi}{3} = \tan\frac{\pi}{3} = \sqrt{3} \implies \cot\frac{4\pi}{3} = \frac{1}{\sqrt{3}}\). Third, \(\sin\frac{3\pi}{4} = \frac{1}{\sqrt{2}} \implies \operatorname{cosec}\frac{3\pi}{4} = \sqrt{2}\), so \(\operatorname{cosec}^2\frac{3\pi}{4} = 2\). Multiplying and adding gives \(\left(-\frac{2}{\sqrt{3}}\right)\left(\frac{1}{\sqrt{3}}\right) + 2 = -\frac{2}{3} + 2 = \frac{4}{3}\).
+- **[Formula] Reciprocal Trigonometric Definitions:**
+  $$
+  \begin{aligned}
+  \operatorname{cosec}\theta &= \frac{1}{\sin\theta} \\
+  \sec\theta &= \frac{1}{\cos\theta} \\
+  \cot\theta &= \frac{\cos\theta}{\sin\theta}
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Evaluating Exact Reciprocal Values & Products:** Evaluate \(\sec\frac{5\pi}{6} \cdot \cot\frac{4\pi}{3} + \operatorname{cosec}^2\frac{3\pi}{4}\).
+  1. Secant term: \(\cos\frac{5\pi}{6} = -\frac{\sqrt{3}}{2} \implies \sec\frac{5\pi}{6} = -\frac{2}{\sqrt{3}}\)
+  2. Cotangent term: \(\tan\frac{4\pi}{3} = \tan\frac{\pi}{3} = \sqrt{3} \implies \cot\frac{4\pi}{3} = \frac{1}{\sqrt{3}}\)
+  3. Cosecant squared term: \(\sin\frac{3\pi}{4} = \frac{1}{\sqrt{2}} \implies \operatorname{cosec}\frac{3\pi}{4} = \sqrt{2}\), so \(\operatorname{cosec}^2\frac{3\pi}{4} = 2\)
+  4. Combine:
+     $$
+     \begin{aligned}
+     \left(-\frac{2}{\sqrt{3}}\right)\left(\frac{1}{\sqrt{3}}\right) + 2 &= -\frac{2}{3} + 2 \\
+     &= \frac{4}{3}
+     \end{aligned}
+     $$
 
 ### Cases & Evidence
 - **Distinguishing Reciprocal Values From Inverse Angles:** Writing \(\sin^{-1}(0.5)\) finds an angle (\(\frac{\pi}{6}\)), whereas \((\sin 0.5)^{-1} = \operatorname{cosec}(0.5)\) calculates the numerical reciprocal of the sine output.
@@ -311,8 +447,25 @@ Three Pythagorean identities arise directly from the unit circle equation and go
 | \(1 + \cot^2\theta = \operatorname{cosec}^2\theta\) | Divide \(\sin^2\theta + \cos^2\theta = 1\) by \(\sin^2\theta\) | \(\operatorname{cosec}^2\theta - \cot^2\theta = 1\) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Pythagorean & Quotient Trigonometric Identities:** $$\sin^2\theta + \cos^2\theta = 1, \qquad 1 + \tan^2\theta = \sec^2\theta, \qquad 1 + \cot^2\theta = \operatorname{cosec}^2\theta$$
-- **[Worked Example] Worked Example: Proving a Rational Identity One-Sidedly:** Prove that \(\frac{\sin\theta}{1 - \cos\theta} - \cot\theta = \operatorname{cosec}\theta\). Start from LHS and convert to sine/cosine: \(\text{LHS} = \frac{\sin\theta}{1 - \cos\theta} - \frac{\cos\theta}{\sin\theta}\). Combine over common denominator \(\sin\theta(1 - \cos\theta)\): \(\frac{\sin^2\theta - \cos\theta(1 - \cos\theta)}{\sin\theta(1 - \cos\theta)} = \frac{\sin^2\theta + \cos^2\theta - \cos\theta}{\sin\theta(1 - \cos\theta)}\). Replace \(\sin^2\theta + \cos^2\theta = 1\): \(\frac{1 - \cos\theta}{\sin\theta(1 - \cos\theta)} = \frac{1}{\sin\theta} = \operatorname{cosec}\theta = \text{RHS}\).
+- **[Formula] Pythagorean & Quotient Trigonometric Identities:**
+  $$
+  \begin{aligned}
+  \sin^2\theta + \cos^2\theta &= 1 \\
+  1 + \tan^2\theta &= \sec^2\theta \\
+  1 + \cot^2\theta &= \operatorname{cosec}^2\theta
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Proving a Rational Identity One-Sidedly:** Prove that \(\frac{\sin\theta}{1 - \cos\theta} - \cot\theta = \operatorname{cosec}\theta\).
+  $$
+  \begin{aligned}
+  \text{LHS} &= \frac{\sin\theta}{1 - \cos\theta} - \frac{\cos\theta}{\sin\theta} \\
+  &= \frac{\sin^2\theta - \cos\theta(1 - \cos\theta)}{\sin\theta(1 - \cos\theta)} \\
+  &= \frac{\sin^2\theta + \cos^2\theta - \cos\theta}{\sin\theta(1 - \cos\theta)} \\
+  &= \frac{1 - \cos\theta}{\sin\theta(1 - \cos\theta)} \\
+  &= \frac{1}{\sin\theta} \\
+  &= \operatorname{cosec}\theta = \text{RHS}
+  \end{aligned}
+  $$
 
 ### Cases & Evidence
 - **Conjugate Multiplication Trick in Identities:** Expressions containing \(1 \pm \sin\theta\) or \(1 \pm \cos\theta\) in the denominator often simplify rapidly upon multiplying top and bottom by the conjugate to create \(1 - \sin^2\theta = \cos^2\theta\).
@@ -349,8 +502,28 @@ Solving trigonometric equations systematically relies on finding the acute refer
 | \(a\sin x = b\cos x\) | Check if \(\cos x = 0\) solves it; otherwise divide by \(\cos x\) for \(\tan x = \frac{b}{a}\) | Never divide by a variable ratio such as \(\sin x\) without keeping \(\sin x = 0\) roots |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] General Solution Spacing Summary:** $$\sin u = \sin\alpha \implies u \in \{\alpha + 2n\pi,\; \pi - \alpha + 2n\pi\}, \quad \cos u = \cos\alpha \implies u = \pm\alpha + 2n\pi, \quad \tan u = \tan\alpha \implies u = \alpha + n\pi$$
-- **[Worked Example] Worked Example: Shifted Angle & Identity Quadratic Equations:** 1) Solve \(2\sin\left(2x - \frac{\pi}{3}\right) = -\sqrt{3}\) for \(0 \le x \le \pi\). Set \(u = 2x - \frac{\pi}{3}\), so adjusted bounds are \(-\frac{\pi}{3} \le u \le \frac{5\pi}{3}\). Solve \(\sin u = -\frac{\sqrt{3}}{2}\): reference angle \(\frac{\pi}{3}\), negative in Q3/Q4 gives \(u = -\frac{\pi}{3}, \frac{4\pi}{3}, \frac{5\pi}{3}\). Solving \(2x = u + \frac{\pi}{3}\) yields \(x = 0, \frac{5\pi}{6}, \pi\). 2) Solve \(2\cos^2 x + 3\sin x - 3 = 0\) on \([0, 2\pi]\): replace \(\cos^2 x = 1 - \sin^2 x\) to get \(2\sin^2 x - 3\sin x + 1 = (2\sin x - 1)(\sin x - 1) = 0\), giving \(x = \frac{\pi}{6}, \frac{\pi}{2}, \frac{5\pi}{6}\).
+- **[Formula] General Solution Spacing Summary:**
+  $$
+  \begin{aligned}
+  \sin u = \sin\alpha &\implies u \in \{\alpha + 2n\pi,\; \pi - \alpha + 2n\pi\} \\
+  \cos u = \cos\alpha &\implies u = \pm\alpha + 2n\pi \\
+  \tan u = \tan\alpha &\implies u = \alpha + n\pi
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Shifted Angle & Identity Quadratic Equations:** Solve (1) \(2\sin\left(2x - \frac{\pi}{3}\right) = -\sqrt{3}\) for \(0 \le x \le \pi\), and (2) \(2\cos^2 x + 3\sin x - 3 = 0\) on \([0, 2\pi]\).
+  1. Part 1 (Domain adjustment for \(u = 2x - \frac{\pi}{3}\)):
+     Adjusted domain: \(-\frac{\pi}{3} \le u \le \frac{5\pi}{3}\)
+     Solve \(\sin u = -\frac{\sqrt{3}}{2}\) in Q3/Q4: \(u = -\frac{\pi}{3},\; \frac{4\pi}{3},\; \frac{5\pi}{3}\)
+     Reverse substitution \(2x = u + \frac{\pi}{3}\): \(x = 0,\; \frac{5\pi}{6},\; \pi\)
+  2. Part 2 (Pythagorean quadratic):
+     $$
+     \begin{aligned}
+     2(1 - \sin^2 x) + 3\sin x - 3 &= 0 \\
+     2\sin^2 x - 3\sin x + 1 &= 0 \\
+     (2\sin x - 1)(\sin x - 1) &= 0
+     \end{aligned}
+     $$
+     Solutions on \([0, 2\pi]\): \(x = \frac{\pi}{6},\; \frac{\pi}{2},\; \frac{5\pi}{6}\)
 
 ### Cases & Evidence
 - **Rejecting Extraneous Roots Outside [-1, 1]:** After factoring a quadratic equation in \(\sin x\) or \(\cos x\) such as \((2\cos x - 1)(\cos x + 2) = 0\), explicitly write "no solution for \(\cos x = -2\) since \(-1 \le \cos x \le 1\)" before solving \(\cos x = \frac{1}{2}\).
@@ -388,8 +561,19 @@ Projecting unit circle coordinates onto horizontal angle axes generates smooth p
 | Intercepts | \(\sin x = 0\) at \(n\pi\); \(\cos x = 0\) at \(\frac{\pi}{2} + n\pi\) | \(\tan x = 0\) at \(n\pi\); \(y\)-intercept \((0, 0)\) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Basic Trigonometric Graph Parameters:** $$T_{\sin} = T_{\cos} = 2\pi, \quad T_{\tan} = \pi, \quad \text{Asymptotes of } \tan x:\; x = \frac{\pi}{2} + n\pi \; (n \in \mathbb{Z})$$
-- **[Worked Example] Worked Example: Key Points on [-pi, pi] & Intersection sin x = cos x:** On \([-\pi, \pi]\): \(y = \sin x\) passes through \((-\pi, 0)\), minimum \((-\frac{\pi}{2}, -1)\), \((0, 0)\), maximum \((\frac{\pi}{2}, 1)\), and \((\pi, 0)\). Meanwhile \(y = \cos x\) passes through \((-\pi, -1)\), \((-\frac{\pi}{2}, 0)\), maximum \((0, 1)\), \((\frac{\pi}{2}, 0)\), and \((\pi, -1)\). Where \(\sin x = \cos x\) (equivalently \(\tan x = 1\)), the two waves intersect at \((-\frac{3\pi}{4}, -\frac{1}{\sqrt{2}})\) and \((\frac{\pi}{4}, \frac{1}{\sqrt{2}})\).
+- **[Formula] Basic Trigonometric Graph Parameters:**
+  $$
+  \begin{aligned}
+  T_{\sin} &= T_{\cos} = 2\pi \\
+  T_{\tan} &= \pi \\
+  \text{Asymptotes of } \tan x: &\quad x = \frac{\pi}{2} + n\pi \quad (n \in \mathbb{Z})
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Key Points on [-pi, pi] & Intersection sin x = cos x:** List quarter-period anchor points on \([-\pi, \pi]\) and locate where \(\sin x = \cos x\).
+  1. \(y = \sin x\) anchors: \((-\pi, 0),\; \left(-\frac{\pi}{2}, -1\right),\; (0, 0),\; \left(\frac{\pi}{2}, 1\right),\; (\pi, 0)\)
+  2. \(y = \cos x\) anchors: \((-\pi, -1),\; \left(-\frac{\pi}{2}, 0\right),\; (0, 1),\; \left(\frac{\pi}{2}, 0\right),\; (\pi, -1)\)
+  3. Intersections (\(\sin x = \cos x \implies \tan x = 1\)):
+     \(\left(-\frac{3\pi}{4}, -\frac{1}{\sqrt{2}}\right)\) and \(\left(\frac{\pi}{4}, \frac{1}{\sqrt{2}}\right)\)
 
 ### Cases & Evidence
 - **Gradient at the Origin & Inflection Points:** Near \(x = 0\), both \(y = \sin x\) and \(y = \tan x\) cross the origin with slope \(1\) (tangent to \(y = x\)), giving points of inflection at every root rather than vertical corners.

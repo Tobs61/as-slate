@@ -42,8 +42,19 @@ A logarithm answers "what exponent on base \(a\) produces \(y\)?", making \(y = 
 | Asymptote Equation | Horizontal asymptote \(y = 0\) (shifted by \(+c\)) | Vertical asymptote \(x = 0\) (shifted by \(x - h = 0\)) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Index–Logarithm Equivalence:** $$y = a^x \iff x = \log_a y \quad (a > 0, \; a \neq 1, \; y > 0)$$
-- **[Worked Example] Worked Example: Evaluating Exact Logs and Locating a Shifted Asymptote:** Evaluate \(\log_2 32\), \(\log_9 3\), and \(\log_3\left(\frac{1}{27}\right)\), and find the domain and asymptote of \(y = \log_2(6 - 2x)\). Since \(2^5 = 32\), \(\log_2 32 = 5\); since \(9^{1/2} = 3\), \(\log_9 3 = \frac{1}{2}\); and since \(3^{-3} = \frac{1}{27}\), \(\log_3\left(\frac{1}{27}\right) = -3\). For \(y = \log_2(6 - 2x)\), positivity requires \(6 - 2x > 0 \implies x < 3\), giving vertical asymptote \(x = 3\), \(x\)-intercept at \(6 - 2x = 1 \implies x = \frac{5}{2}\), and \(y\)-intercept \((0, \log_2 6)\).
+- **[Formula] Index–Logarithm Equivalence:**
+  $$y = a^x \iff x = \log_a y \quad (a > 0, \; a \neq 1, \; y > 0)$$
+- **[Worked Example] Worked Example: Evaluating Exact Logs and Locating a Shifted Asymptote:** Evaluate \(\log_2 32\), \(\log_9 3\), and \(\log_3\left(\frac{1}{27}\right)\), and find the domain, asymptote, and intercepts of \(y = \log_2(6 - 2x)\).
+  1. Exact logarithm evaluations:
+     \(\log_2 32 = 5 \quad (2^5 = 32)\)
+     \(\log_9 3 = \frac{1}{2} \quad (9^{1/2} = 3)\)
+     \(\log_3\left(\frac{1}{27}\right) = -3 \quad (3^{-3} = \frac{1}{27})\)
+  2. Domain & asymptote of \(y = \log_2(6 - 2x)\):
+     Require \(6 - 2x > 0 \implies x < 3\)
+     Vertical asymptote: \(x = 3\)
+  3. Intercepts:
+     \(x\)-intercept (\(y = 0\)): \(6 - 2x = 1 \implies x = \frac{5}{2}\)
+     \(y\)-intercept (\(x = 0\)): \((0, \log_2 6)\)
 
 ### Cases & Evidence
 - **Undefined Logarithms:** Expressions such as \(\log_2 0\) or \(\log_{10}(-4)\) have no real values because \(a^x > 0\) for every real \(x\); likewise base \(a = 1\) is excluded since \(1^x = 1\) is constant and non-invertible.
@@ -80,8 +91,24 @@ Because logarithms represent exponents, the three index laws translate directly 
 | \(\frac{\log_a x}{\log_a y}\) | Quotient of two logs (leave or change base to \(\log_y x\)) | Not equal to \(\log_a(x - y)\) or \(\log_a\left(\frac{x}{y}\right)\) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Core Logarithm Laws (Base a > 0, a ≠ 1):** $$\log_a(xy) = \log_a x + \log_a y, \qquad \log_a\left(\frac{x}{y}\right) = \log_a x - \log_a y, \qquad \log_a(x^k) = k\log_a x$$
-- **[Worked Example] Worked Example: Condensing a Multi-Term Expression Into a Single Logarithm:** Simplify \(2\log_a 3 + \frac{1}{2}\log_a 16 - \log_a 6\) to a single logarithm. First move coefficients inside as powers: \(\log_a(3^2) + \log_a(16^{1/2}) - \log_a 6 = \log_a 9 + \log_a 4 - \log_a 6\). Apply the product and quotient laws together: \(\log_a\left(\frac{9 \times 4}{6}\right) = \log_a\left(\frac{36}{6}\right) = \log_a 6\).
+- **[Formula] Core Logarithm Laws (Base a > 0, a ≠ 1):**
+  $$
+  \begin{aligned}
+  \log_a(xy) &= \log_a x + \log_a y \\
+  \log_a\left(\frac{x}{y}\right) &= \log_a x - \log_a y \\
+  \log_a(x^k) &= k\log_a x
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Condensing a Multi-Term Expression Into a Single Logarithm:** Simplify \(2\log_a 3 + \frac{1}{2}\log_a 16 - \log_a 6\) to a single logarithm.
+  $$
+  \begin{aligned}
+  2\log_a 3 + \frac{1}{2}\log_a 16 - \log_a 6 &= \log_a(3^2) + \log_a(16^{1/2}) - \log_a 6 \\
+  &= \log_a 9 + \log_a 4 - \log_a 6 \\
+  &= \log_a\left(\frac{9 \times 4}{6}\right) \\
+  &= \log_a\left(\frac{36}{6}\right) \\
+  &= \log_a 6
+  \end{aligned}
+  $$
 
 ### Cases & Evidence
 - **Domain Side-Effects of the Power Law:** When condensing \(2\log_a x\) into \(\log_a(x^2)\) while solving equations, remember that the original expression requires \(x > 0\), even though \(x^2 > 0\) permits negative \(x\).
@@ -119,8 +146,26 @@ Changing bases converts any logarithm into base \(10\) or base \(e\) for exact s
 | Combined logs | \(\log_2(x + 2) + \log_2(x - 1) = 2\) | Condense to \(\log_2[(x+2)(x-1)] = 2\), convert to \(2^2\), reject \(x \le 1\) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Change-of-Base Identity:** $$\log_a x = \frac{\log_b x}{\log_b a} = \frac{\ln x}{\ln a}, \qquad \log_a b = \frac{1}{\log_b a}$$
-- **[Worked Example] Worked Example: Rejecting an Extraneous Root in a Log Equation:** Solve \(\log_2(x + 2) + \log_2(x - 1) = 2\). Condensing the left side gives \(\log_2[(x + 2)(x - 1)] = 2\). Rewriting in exponential form yields \((x + 2)(x - 1) = 2^2 = 4 \implies x^2 + x - 6 = 0 \implies (x + 3)(x - 2) = 0\), giving candidates \(x = -3\) or \(x = 2\). Since the original equation requires \(x + 2 > 0\) and \(x - 1 > 0\) (i.e. \(x > 1\)), reject \(x = -3\), leaving unique solution \(x = 2\).
+- **[Formula] Change-of-Base Identity:**
+  $$
+  \begin{aligned}
+  \log_a x &= \frac{\log_b x}{\log_b a} = \frac{\ln x}{\ln a} \\
+  \log_a b &= \frac{1}{\log_b a}
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Rejecting an Extraneous Root in a Log Equation:** Solve \(\log_2(x + 2) + \log_2(x - 1) = 2\).
+  1. Condense left side and convert to index form:
+     $$
+     \begin{aligned}
+     \log_2[(x + 2)(x - 1)] &= 2 \\
+     (x + 2)(x - 1) &= 2^2 = 4 \\
+     x^2 + x - 6 &= 0 \\
+     (x + 3)(x - 2) &= 0
+     \end{aligned}
+     $$
+  2. Candidate roots: \(x = -3\) or \(x = 2\)
+  3. Domain validity check: Require \(x + 2 > 0\) and \(x - 1 > 0\), so \(x > 1\)
+  4. Reject \(x = -3\): Unique valid solution is \(x = 2\)
 
 ### Cases & Evidence
 - **Hidden Quadratics With Negative Constants:** In \(u = a^x\), only strictly positive roots \(u > 0\) produce real solutions \(x = \log_a u\); any root \(u \le 0\) yields no real \(x\).
@@ -159,8 +204,21 @@ Euler's number \(e\) is the unique exponential base whose curve \(y = e^x\) cros
 | \(y = \ln x\) | Domain \((0, \infty)\), Range \(\mathbb{R}\) | Asymptote \(x = 0\); \(x\)-int \((1, 0)\) | Increasing; gradient \(1\) at \((1, 0)\) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Natural Exponential & Logarithm Identities:** $$e = \lim_{n \to \infty}\left(1 + \frac{1}{n}\right)^n \approx 2.71828, \qquad \ln(e^x) = x, \qquad e^{\ln x} = x \; (x > 0)$$
-- **[Worked Example] Worked Example: Transforming and Sketching y = 2 - e^{-x}:** Describe the features and asymptote of \(y = 2 - e^{-x}\). Starting from \(y = e^x\), reflecting in the \(y\)-axis gives \(e^{-x}\), reflecting in the \(x\)-axis gives \(-e^{-x}\), and shifting up \(2\) units yields \(y = 2 - e^{-x}\). As \(x \to \infty\), \(e^{-x} \to 0^+\), so the horizontal asymptote is \(y = 2\) (approached from below). The \(y\)-intercept is \((0, 1)\), and setting \(y = 0\) gives \(e^{-x} = 2 \implies x = -\ln 2\), giving exact \(x\)-intercept \((-\ln 2, 0)\).
+- **[Formula] Natural Exponential & Logarithm Identities:**
+  $$
+  \begin{aligned}
+  e &= \lim_{n \to \infty}\left(1 + \frac{1}{n}\right)^n \approx 2.71828 \\
+  \ln(e^x) &= x \\
+  e^{\ln x} &= x \quad (x > 0)
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Transforming and Sketching y = 2 - e^{-x}:** Describe the transformations, asymptote, and intercepts of \(y = 2 - e^{-x}\).
+  1. Transformation sequence from \(y = e^x\):
+     Reflect in \(y\)-axis (\(e^{-x}\)) \(\to\) reflect in \(x\)-axis (\(-e^{-x}\)) \(\to\) translate \(2\) units up (\(2 - e^{-x}\)).
+  2. Horizontal asymptote: As \(x \to \infty\), \(e^{-x} \to 0^+\), so \(y \to 2\) from below (asymptote \(y = 2\)).
+  3. Intercepts:
+     \(y\)-intercept: \((0, 1)\)
+     \(x\)-intercept (\(y = 0\)): \(e^{-x} = 2 \implies x = -\ln 2\), giving \((-\ln 2, 0)\)
 
 ### Cases & Evidence
 - **Gradient Between Base 2 and Base 3:** Computing secant slopes at \(x = 0\) shows \(y = 2^x\) has gradient \(\ln 2 \approx 0.693 < 1\) while \(y = 3^x\) has gradient \(\ln 3 \approx 1.099 > 1\), placing \(e \approx 2.718\) uniquely where the slope hits \(1\).
@@ -197,8 +255,29 @@ Because \(y = e^x\) equals its own gradient at every point, differentiating any 
 | \(y = a^{f(x)}\) | \(\frac{dy}{dx} = f'(x)a^{f(x)}\ln a\) | Include factor \(\ln a\) whenever base \(a \neq e\) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Exponential Differentiation Formulas:** $$\frac{d}{dx}(e^x) = e^x, \qquad \frac{d}{dx}\left(e^{f(x)}\right) = f'(x)e^{f(x)}, \qquad \frac{d}{dx}\left(a^{f(x)}\right) = f'(x)a^{f(x)}\ln a$$
-- **[Worked Example] Worked Example: Quotient Rule With e^{2x} and General-Base Derivative:** Differentiate (a) \(y = \frac{e^{2x}}{x^2 + 1}\) and (b) \(y = 5^{3x - 1}\). For (a), set \(u = e^{2x}\) (\(u' = 2e^{2x}\)) and \(v = x^2 + 1\) (\(v' = 2x\)); the quotient rule gives \(y' = \frac{2e^{2x}(x^2 + 1) - e^{2x}(2x)}{(x^2 + 1)^2} = \frac{2e^{2x}(x^2 - x + 1)}{(x^2 + 1)^2}\). For (b), multiplying by both the inner exponent derivative \(3\) and \(\ln 5\) yields \(\frac{dy}{dx} = 3(\ln 5)\,5^{3x - 1}\).
+- **[Formula] Exponential Differentiation Formulas:**
+  $$
+  \begin{aligned}
+  \frac{d}{dx}(e^x) &= e^x \\
+  \frac{d}{dx}\left(e^{f(x)}\right) &= f'(x)e^{f(x)} \\
+  \frac{d}{dx}\left(a^{f(x)}\right) &= f'(x)a^{f(x)}\ln a
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Quotient Rule With e^{2x} and General-Base Derivative:** Differentiate (a) \(y = \frac{e^{2x}}{x^2 + 1}\) and (b) \(y = 5^{3x - 1}\).
+  1. Part (a) Quotient rule (\(u = e^{2x} \implies u' = 2e^{2x}\); \(v = x^2 + 1 \implies v' = 2x\)):
+     $$
+     \begin{aligned}
+     \frac{dy}{dx} &= \frac{2e^{2x}(x^2 + 1) - e^{2x}(2x)}{(x^2 + 1)^2} \\
+     &= \frac{2e^{2x}(x^2 - x + 1)}{(x^2 + 1)^2}
+     \end{aligned}
+     $$
+  2. Part (b) General-base exponential rule:
+     $$
+     \begin{aligned}
+     \frac{dy}{dx} &= \frac{d}{dx}(3x - 1) \cdot 5^{3x - 1}\ln 5 \\
+     &= 3(\ln 5)\,5^{3x - 1}
+     \end{aligned}
+     $$
 
 ### Cases & Evidence
 - **Solving Exponential Stationary Equations:** Because \(e^{f(x)} > 0\) for every real \(x\), setting \(e^{f(x)} \cdot p(x) = 0\) reduces directly to \(p(x) = 0\) after explicitly stating \(e^{f(x)} \neq 0\).
@@ -235,8 +314,32 @@ Because the derivative of \(Q(t) = Q_0 e^{kt}\) is \(kQ(t)\), quantities whose r
 | Acidity (pH Scale) | \(\text{pH} = -\log_{10}[\text{H}^+]\) | Each \(-1\) decrease in pH means \(10\times\) higher \([\text{H}^+]\) concentration |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Growth/Decay Law & Rate Equation:** $$Q(t) = Q_0 e^{kt}, \qquad \frac{dQ}{dt} = kQ, \qquad k = \frac{\ln(Q_1 / Q_0)}{t_1}$$
-- **[Worked Example] Worked Example: Radioactive Half-Life and Instantaneous Decay Rate:** A radioactive isotope with initial mass \(200\text{ g}\) decays according to \(M(t) = 200e^{-kt}\) and drops to \(50\text{ g}\) after \(12\text{ hours}\). Find exact \(k\) and the rate of decay at \(t = 12\text{ hours}\). Setting \(50 = 200e^{-12k}\) gives \(e^{-12k} = \frac{1}{4} \implies -12k = \ln\left(\frac{1}{4}\right) = -2\ln 2 \implies k = \frac{\ln 2}{6}\text{ h}^{-1}\). Using \(M'(t) = -k M(t)\), at \(t = 12\) we obtain \(M'(12) = -\frac{\ln 2}{6}(50) = -\frac{25\ln 2}{3}\text{ g h}^{-1}\), meaning mass is decreasing at \(\frac{25\ln 2}{3}\text{ g h}^{-1}\).
+- **[Formula] Growth/Decay Law & Rate Equation:**
+  $$
+  \begin{aligned}
+  Q(t) &= Q_0 e^{kt} \\
+  \frac{dQ}{dt} &= kQ \\
+  k &= \frac{\ln(Q_1 / Q_0)}{t_1}
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Radioactive Half-Life and Instantaneous Decay Rate:** A radioactive isotope decays as \(M(t) = 200e^{-kt}\) and drops to \(50\text{ g}\) after \(12\text{ hours}\). Find exact \(k\) and the decay rate at \(t = 12\text{ hours}\).
+  1. Solve for decay constant \(k\):
+     $$
+     \begin{aligned}
+     50 &= 200e^{-12k} \\
+     e^{-12k} &= \frac{1}{4} \\
+     -12k &= \ln\left(\frac{1}{4}\right) = -2\ln 2 \\
+     k &= \frac{\ln 2}{6}\text{ h}^{-1}
+     \end{aligned}
+     $$
+  2. Instantaneous rate at \(t = 12\) via \(M'(t) = -kM(t)\):
+     $$
+     \begin{aligned}
+     M'(12) &= -\frac{\ln 2}{6}(50) \\
+     &= -\frac{25\ln 2}{3}\text{ g h}^{-1}
+     \end{aligned}
+     $$
+  3. Interpretation: Mass is decreasing at \(\frac{25\ln 2}{3}\text{ g h}^{-1}\).
 
 ### Cases & Evidence
 - **Exact Storage of Growth Constant k:** Rounding \(k\) to \(2\) decimal places early inside \(e^{kt}\) magnifies errors exponentially over large \(t\); store exact \(k = \frac{\ln(\dots)}{t_1}\) in calculator memory until the final step.

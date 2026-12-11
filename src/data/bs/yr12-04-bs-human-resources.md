@@ -1,5 +1,5 @@
 ---
-coursePart: "HSC Topic 4: Human Resources"
+coursePart: "Year 12 · Topic 4: Human Resources"
 weighting: "25% of indicative course time"
 principalFocus: "The focus of this topic is the contribution of human resource management to business performance."
 themesAndChallenges:

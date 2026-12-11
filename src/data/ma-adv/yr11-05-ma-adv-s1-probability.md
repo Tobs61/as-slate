@@ -43,8 +43,20 @@ Set notation links overlapping sample regions cleanly through the addition rule 
 | Neither \(A\) nor \(B\) occurs | \((A \cup B)' = A' \cap B'\) | \(1 - P(A \cup B)\) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Complement & Addition Laws:** $$P(A') = 1 - P(A), \qquad P(A \cup B) = P(A) + P(B) - P(A \cap B)$$
-- **[Worked Example] Worked Example: Completing a Survey Venn Diagram:** In a year group of \(60\) students, \(34\) study Physics (\(P\)), \(28\) study Chemistry (\(C\)), and \(12\) study neither. Find the probability a randomly chosen student studies (a) both sciences and (b) Physics only. Since \(60 - 12 = 48\) students study at least one science, \(n(P \cup C) = 48\), so \(n(P \cap C) = 34 + 28 - 48 = 14\). Students taking Physics only number \(34 - 14 = 20\) (and Chemistry only \(28 - 14 = 14\), checking \(20 + 14 + 14 + 12 = 60\)). Thus \(P(P \cap C) = \frac{14}{60} = \frac{7}{30}\) and \(P(P \cap C') = \frac{20}{60} = \frac{1}{3}\).
+- **[Formula] Complement & Addition Laws:**
+  $$
+  \begin{aligned}
+  P(A') &= 1 - P(A) \\
+  P(A \cup B) &= P(A) + P(B) - P(A \cap B)
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Completing a Survey Venn Diagram:** In a year group of \(60\) students, \(34\) study Physics (\(P\)), \(28\) study Chemistry (\(C\)), and \(12\) study neither. Find (a) \(P(P \cap C)\) and (b) \(P(P \cap C')\).
+  1. Students studying at least one science: \(n(P \cup C) = 60 - 12 = 48\)
+  2. Both sciences (intersection): \(n(P \cap C) = 34 + 28 - 48 = 14\)
+  3. Physics only: \(n(P \cap C') = 34 - 14 = 20\) (check: \(20 + 14 + 14 + 12 = 60\))
+  4. Probabilities:
+     \(P(P \cap C) = \frac{14}{60} = \frac{7}{30}\)
+     \(P(P \cap C') = \frac{20}{60} = \frac{1}{3}\)
 
 ### Cases & Evidence
 - **Two-Way Contingency Tables vs Venn Diagrams:** Two-way tables display complements \((A, A')\) vs \((B, B')\) cleanly as row/column totals for categorical datasets, making every joint probability immediately readable without mental subtraction.
@@ -81,8 +93,26 @@ Conditioning on an observed event \(B\) restricts the sample space strictly to \
 | Reverse condition (given \(B\), find \(A\)) | \(P(A \mid B)\) | Divide path \(P(A \cap B)\) by sum of *all* paths ending in \(B\) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Conditional & Product Probability Rules:** $$P(A \mid B) = \frac{P(A \cap B)}{P(B)} \; (P(B) > 0), \qquad P(A \cap B) = P(A)\,P(B \mid A)$$
-- **[Worked Example] Worked Example: Urn Draws Without Replacement:** A bag contains \(5\) red and \(3\) blue marbles; two marbles are drawn sequentially without replacement. Find (a) \(P(\text{2nd marble is red})\) and (b) \(P(\text{1st was red} \mid \text{2nd is red})\). From a tree diagram, \(P(R_1 R_2) = \frac{5}{8} \cdot \frac{4}{7} = \frac{20}{56}\) and \(P(B_1 R_2) = \frac{3}{8} \cdot \frac{5}{7} = \frac{15}{56}\). Summing both paths ending in \(R_2\) gives \(P(R_2) = \frac{35}{56} = \frac{5}{8}\). Dividing gives \(P(R_1 \mid R_2) = \frac{20/56}{35/56} = \frac{20}{35} = \frac{4}{7}\).
+- **[Formula] Conditional & Product Probability Rules:**
+  $$
+  \begin{aligned}
+  P(A \mid B) &= \frac{P(A \cap B)}{P(B)} \quad (P(B) > 0) \\
+  P(A \cap B) &= P(A)\,P(B \mid A)
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Urn Draws Without Replacement:** A bag contains \(5\) red and \(3\) blue marbles; two are drawn sequentially without replacement. Find (a) \(P(R_2)\) and (b) \(P(R_1 \mid R_2)\).
+  1. Tree paths ending in \(R_2\):
+     \(P(R_1 R_2) = \frac{5}{8} \cdot \frac{4}{7} = \frac{20}{56}\)
+     \(P(B_1 R_2) = \frac{3}{8} \cdot \frac{5}{7} = \frac{15}{56}\)
+  2. Total probability for \(R_2\):
+     \(P(R_2) = \frac{20}{56} + \frac{15}{56} = \frac{35}{56} = \frac{5}{8}\)
+  3. Reverse conditional probability:
+     $$
+     \begin{aligned}
+     P(R_1 \mid R_2) &= \frac{P(R_1 \cap R_2)}{P(R_2)} \\
+     &= \frac{20/56}{35/56} = \frac{20}{35} = \frac{4}{7}
+     \end{aligned}
+     $$
 
 ### Cases & Evidence
 - **Base-Rate Fallacy in Medical Testing:** Even when a diagnostic test is \(95\%\) accurate, a rare \(4\%\) disease rate produces more healthy false positives than true positives out of \(96\%\) healthy people, making \(P(\text{infected} \mid \text{positive})\) below \(50\%\)!
@@ -119,8 +149,23 @@ Independent events do not influence each other's probabilities so their intersec
 | Venn Diagram Visual | Overlapping regions proportional in both rows/columns | Two completely separate non-touching circles |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Independence & Disjointness Conditions:** $$\text{Independent} \iff P(A \cap B) = P(A)P(B), \qquad \text{Mutually Exclusive} \iff P(A \cap B) = 0$$
-- **[Worked Example] Worked Example: Testing Independence and Exclusivity From Union Data:** Suppose \(P(A) = 0.6\), \(P(B) = 0.5\), and \(P(A \cup B) = 0.8\). Are \(A\) and \(B\) (a) mutually exclusive, or (b) independent? Computing \(P(A \cap B) = 0.6 + 0.5 - 0.8 = 0.30 \neq 0\) shows they are *not* mutually exclusive. Checking the product gives \(P(A)P(B) = 0.6 \times 0.5 = 0.30 = P(A \cap B)\), proving \(A\) and \(B\) *are* independent.
+- **[Formula] Independence & Disjointness Conditions:**
+  $$
+  \begin{aligned}
+  \text{Independent} &\iff P(A \cap B) = P(A)P(B) \\
+  \text{Mutually Exclusive} &\iff P(A \cap B) = 0
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Testing Independence and Exclusivity From Union Data:** Given \(P(A) = 0.6\), \(P(B) = 0.5\), and \(P(A \cup B) = 0.8\), test whether \(A\) and \(B\) are mutually exclusive or independent.
+  1. Compute intersection probability:
+     $$
+     \begin{aligned}
+     P(A \cap B) &= P(A) + P(B) - P(A \cup B) \\
+     &= 0.6 + 0.5 - 0.8 = 0.30
+     \end{aligned}
+     $$
+  2. Exclusivity test: Since \(0.30 \neq 0\), \(A\) and \(B\) are *not* mutually exclusive.
+  3. Independence test: Since \(P(A)P(B) = 0.6 \times 0.5 = 0.30 = P(A \cap B)\), \(A\) and \(B\) *are* independent.
 
 ### Cases & Evidence
 - **"At Least One Succeeds" Complement Trick:** When three independent alarms have individual detection probabilities \(p_1, p_2, p_3\), compute \(P(\text{at least one triggers}) = 1 - (1 - p_1)(1 - p_2)(1 - p_3)\) rather than summing seven overlapping combinations.
@@ -159,8 +204,30 @@ A discrete random variable \(X\) maps each outcome of a random experiment onto a
 | Uniform Discrete Distribution | \(p(x) = \frac{1}{n}\) across \(n\) outcomes | Equal probability bars (e.g. fair die \(p(x) = \frac{1}{6}\)) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Discrete Distribution Axioms & CDF:** $$0 \le p(x) \le 1, \qquad \sum_{\text{all } x} p(x) = 1, \qquad F(x) = P(X \le x)$$
-- **[Worked Example] Worked Example: Finding Normalisation Constant k From a Formula:** A discrete random variable \(X \in \{0, 1, 2, 3\}\) has probability distribution \(P(X = x) = k(x^2 + 1)\). Find constant \(k\) and compute \(P(X \ge 2)\). Summing probabilities across \(x = 0, 1, 2, 3\) gives \(k(1 + 2 + 5 + 10) = 18k = 1 \implies k = \frac{1}{18}\) (confirming all values lie between \(0\) and \(1\)). Therefore \(P(X \ge 2) = P(X = 2) + P(X = 3) = \frac{5}{18} + \frac{10}{18} = \frac{15}{18} = \frac{5}{6}\).
+- **[Formula] Discrete Distribution Axioms & CDF:**
+  $$
+  \begin{aligned}
+  0 \le p(x) &\le 1 \\
+  \sum_{\text{all } x} p(x) &= 1 \\
+  F(x) &= P(X \le x)
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Finding Normalisation Constant k From a Formula:** A discrete random variable \(X \in \{0, 1, 2, 3\}\) has \(P(X = x) = k(x^2 + 1)\). Find \(k\) and \(P(X \ge 2)\).
+  1. Sum all probabilities to \(1\):
+     $$
+     \begin{aligned}
+     k(1 + 2 + 5 + 10) &= 1 \\
+     18k &= 1 \\
+     k &= \frac{1}{18} \quad (\text{every } p(x) \in [0, 1])
+     \end{aligned}
+     $$
+  2. Evaluate \(P(X \ge 2)\):
+     $$
+     \begin{aligned}
+     P(X \ge 2) &= P(X = 2) + P(X = 3) \\
+     &= \frac{5}{18} + \frac{10}{18} = \frac{15}{18} = \frac{5}{6}
+     \end{aligned}
+     $$
 
 ### Cases & Evidence
 - **Quadratic Probability Equations:** Whenever \(\sum p(x) = 1\) produces a quadratic in parameter \(k\) with two roots, test every root back into *each individual \(p(x)\)* to reject any \(k\) that makes a probability negative or above \(1\).
@@ -197,8 +264,21 @@ Expected value \(E(X)\) computes the probability-weighted average across all pos
 | Combined Affine \(Y = aX + b\) | \(E(aX + b) = aE(X) + b\) | Taxing payouts and charging flat entry fee simultaneously |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Discrete Expected Value & Linear Scaling:** $$E(X) = \mu = \sum x_i p_i, \qquad E(aX + b) = aE(X) + b$$
-- **[Worked Example] Worked Example: Solving Two Unknown Probabilities From E(X):** A discrete variable \(X \in \{0, 1, 2, 3\}\) has probabilities \(0.15, \, a, \, 0.35, \, b\) and expected value \(E(X) = 1.65\). Find \(a\) and \(b\). Total probability gives \(0.15 + a + 0.35 + b = 1 \implies a + b = 0.50\). Expected value gives \(0(0.15) + 1(a) + 2(0.35) + 3(b) = 1.65 \implies a + 3b = 0.95\). Subtracting equations yields \(2b = 0.45 \implies b = 0.225\), and hence \(a = 0.275\).
+- **[Formula] Discrete Expected Value & Linear Scaling:**
+  $$
+  \begin{aligned}
+  E(X) &= \mu = \sum x_i p_i \\
+  E(aX + b) &= aE(X) + b
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Solving Two Unknown Probabilities From E(X):** A discrete variable \(X \in \{0, 1, 2, 3\}\) has probabilities \(0.15,\; a,\; 0.35,\; b\) and \(E(X) = 1.65\). Find \(a\) and \(b\).
+  1. Total probability equation:
+     \(0.15 + a + 0.35 + b = 1 \implies a + b = 0.50\)
+  2. Expected value equation:
+     \(0(0.15) + 1(a) + 2(0.35) + 3(b) = 1.65 \implies a + 3b = 0.95\)
+  3. Solve simultaneously (subtract equations):
+     \(2b = 0.45 \implies b = 0.225\)
+     \(a = 0.50 - 0.225 = 0.275\)
 
 ### Cases & Evidence
 - **Fair Game Criterion:** A financial game is *fair* if and only if the expected **net gain** equals zero, that is, \(E(\text{payout}) = \text{entry cost}\), so neither player nor house profits in the long run.
@@ -234,8 +314,36 @@ Variance measures the average squared spread of outcomes around \(\mu\), reveali
 | Computational Shortcut | \(\left(\sum x_i^2 p_i\right) - \mu^2\) | Almost all exam problems, especially with decimal/fractional means |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Discrete Variance & Linear Spread Transformation:** $$\text{Var}(X) = E(X^2) - [E(X)]^2, \qquad \sigma = \sqrt{\text{Var}(X)}, \qquad \text{Var}(aX + b) = a^2\text{Var}(X)$$
-- **[Worked Example] Worked Example: Computing Mean, Variance, and Standard Deviation:** Given \(X \in \{1, 2, 4, 6\}\) with respective probabilities \(0.2, \, 0.4, \, 0.3, \, 0.1\), find \(E(X)\), \(\text{Var}(X)\), and \(\sigma\). First compute \(E(X) = 1(0.2) + 2(0.4) + 4(0.3) + 6(0.1) = 2.8\). Next compute \(E(X^2) = 1^2(0.2) + 2^2(0.4) + 4^2(0.3) + 6^2(0.1) = 0.2 + 1.6 + 4.8 + 3.6 = 10.2\). Subtract \(\mu^2\) to find \(\text{Var}(X) = 10.2 - 2.8^2 = 10.2 - 7.84 = 2.36\), giving standard deviation \(\sigma = \sqrt{2.36} \approx 1.536\).
+- **[Formula] Discrete Variance & Linear Spread Transformation:**
+  $$
+  \begin{aligned}
+  \text{Var}(X) &= E(X^2) - [E(X)]^2 \\
+  \sigma &= \sqrt{\text{Var}(X)} \\
+  \text{Var}(aX + b) &= a^2\text{Var}(X)
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Computing Mean, Variance, and Standard Deviation:** Given \(X \in \{1, 2, 4, 6\}\) with probabilities \(0.2,\; 0.4,\; 0.3,\; 0.1\), find \(E(X)\), \(\text{Var}(X)\), and \(\sigma\).
+  1. Expected value:
+     $$
+     \begin{aligned}
+     E(X) &= 1(0.2) + 2(0.4) + 4(0.3) + 6(0.1) \\
+     &= 2.8
+     \end{aligned}
+     $$
+  2. Second moment \(E(X^2)\):
+     $$
+     \begin{aligned}
+     E(X^2) &= 1^2(0.2) + 2^2(0.4) + 4^2(0.3) + 6^2(0.1) \\
+     &= 0.2 + 1.6 + 4.8 + 3.6 = 10.2
+     \end{aligned}
+     $$
+  3. Variance & standard deviation:
+     $$
+     \begin{aligned}
+     \text{Var}(X) &= 10.2 - 2.8^2 = 10.2 - 7.84 = 2.36 \\
+     \sigma &= \sqrt{2.36} \approx 1.536
+     \end{aligned}
+     $$
 
 ### Cases & Evidence
 - **Variance Must Never Be Negative:** Because \(\text{Var}(X)\) is a sum of squares, any negative result immediately signals a calculation slip, usually forgetting to square \(\mu\) or mis-evaluating \(E(X^2)\).

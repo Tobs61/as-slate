@@ -42,8 +42,30 @@ A secant measures the average rate of change between two distinct points on a cu
 | Continuous but Non-Differentiable | Unbroken graph with a sharp corner or cusp | Left and right secant limits differ (e.g. \(y = \|x - 2\|\) has slopes \(-1\) and \(+1\) at \(x = 2\)) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Difference Quotient & Tangent Limit:** $$m_{\text{sec}} = \frac{f(x + h) - f(x)}{h}, \qquad m_{\text{tan}} = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h}$$
-- **[Worked Example] Worked Example: Secant Slope Approaching a Tangent on a Quadratic:** For \(f(x) = x^2 + 3x\), find the average rate of change over \([1, 3]\) and the secant gradient from \(x = 1\) to \(x = 1 + h\). Over \([1, 3]\), \(m_{\text{sec}} = \frac{f(3) - f(1)}{3 - 1} = \frac{18 - 4}{2} = 7\). For general step \(h \neq 0\), \(\frac{f(1 + h) - f(1)}{h} = \frac{(1 + h)^2 + 3(1 + h) - 4}{h} = \frac{5h + h^2}{h} = 5 + h\). Letting \(h \to 0\) gives the instantaneous tangent gradient \(5\) at \(x = 1\).
+- **[Formula] Difference Quotient & Tangent Limit:**
+  $$
+  \begin{aligned}
+  m_{\text{sec}} &= \frac{f(x + h) - f(x)}{h} \\
+  m_{\text{tan}} &= \lim_{h \to 0} \frac{f(x + h) - f(x)}{h}
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Secant Slope Approaching a Tangent on a Quadratic:** For \(f(x) = x^2 + 3x\), find the average rate of change over \([1, 3]\) and the tangent gradient at \(x = 1\) via \(h \to 0\).
+  1. Average rate of change over \([1, 3]\):
+     $$
+     \begin{aligned}
+     m_{\text{sec}} &= \frac{f(3) - f(1)}{3 - 1} \\
+     &= \frac{18 - 4}{2} = 7
+     \end{aligned}
+     $$
+  2. Difference quotient from \(x = 1\) to \(1 + h\) (\(h \neq 0\)):
+     $$
+     \begin{aligned}
+     \frac{f(1 + h) - f(1)}{h} &= \frac{(1 + h)^2 + 3(1 + h) - 4}{h} \\
+     &= \frac{5h + h^2}{h} \\
+     &= 5 + h
+     \end{aligned}
+     $$
+  3. Take limit as \(h \to 0\): Instantaneous tangent gradient is \(5\) at \(x = 1\)
 
 ### Cases & Evidence
 - **Differentiable Implies Continuous:** Every differentiable point on a curve must first be continuous, because a finite limit for \(\frac{f(x+h)-f(x)}{h}\) forces \(f(x+h) - f(x) \to 0\); however, the converse is false at corners and cusps.
@@ -80,8 +102,18 @@ Differentiating from first principles cancels the common factor \(h\) from the s
 | Square Root (e.g. \(\sqrt{x}\)) | Multiply numerator and denominator by conjugate \(\sqrt{x+h} + \sqrt{x}\) | \(\frac{1}{2\sqrt{x}}\) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] First-Principles Definition & Equivalence:** $$f'(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h} = \frac{dy}{dx} = y'$$
-- **[Worked Example] Worked Example: First-Principles Derivative of a Reciprocal:** Differentiate \(f(x) = \frac{1}{x}\) (\(x \neq 0\)) from first principles. Form the difference quotient: \(\frac{f(x+h)-f(x)}{h} = \frac{\frac{1}{x+h} - \frac{1}{x}}{h} = \frac{x - (x + h)}{hx(x + h)} = \frac{-h}{hx(x + h)} = \frac{-1}{x(x + h)}\) for \(h \neq 0\). Taking the limit as \(h \to 0\) gives \(f'(x) = \frac{-1}{x(x + 0)} = -\frac{1}{x^2}\).
+- **[Formula] First-Principles Definition & Equivalence:**
+  $$f'(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h} = \frac{dy}{dx} = y'$$
+- **[Worked Example] Worked Example: First-Principles Derivative of a Reciprocal:** Differentiate \(f(x) = \frac{1}{x}\) (\(x \neq 0\)) from first principles.
+  $$
+  \begin{aligned}
+  f'(x) &= \lim_{h \to 0} \frac{\frac{1}{x+h} - \frac{1}{x}}{h} \\
+  &= \lim_{h \to 0} \frac{x - (x + h)}{hx(x + h)} \\
+  &= \lim_{h \to 0} \frac{-h}{hx(x + h)} \\
+  &= \lim_{h \to 0} \frac{-1}{x(x + h)} \quad (h \neq 0) \\
+  &= -\frac{1}{x^2}
+  \end{aligned}
+  $$
 
 ### Cases & Evidence
 - **Leibniz Fraction Intuition & Rigour:** While \(\frac{dy}{dx}\) is not literally a fraction, it tracks units directly (\(\text{units of } y \text{ per unit of } x\)) and generalises naturally to the chain rule \(\frac{dy}{dx} = \frac{dy}{du}\frac{du}{dx}\).
@@ -119,8 +151,18 @@ Translating between \(y = f(x)\) and its gradient curve \(y = f'(x)\) maps incre
 | Oblique inflection (steepest descent/ascent) | Local minimum or local maximum of \(f'(x)\) | \(f'(x)\) reaches an extreme negative or positive value |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Slope-Sign & Stationary Rules:** $$f\text{ increasing} \iff f'(x) > 0, \qquad f\text{ decreasing} \iff f'(x) < 0, \qquad \text{stationary point} \iff f'(x) = 0$$
-- **[Worked Example] Worked Example: Deriving f'(x) From a Cubic Graph:** Suppose a smooth cubic \(y = f(x)\) has a local maximum at \((-1, 5)\), an inflection point at \((1, 1)\) where the tangent gradient is \(-6\), and a local minimum at \((3, -3)\). Its gradient function \(y = f'(x)\) is an upward-opening parabola with \(x\)-intercepts at \(x = -1\) and \(x = 3\), positive values for \(x < -1\) and \(x > 3\), negative values for \(-1 < x < 3\), and a vertex (minimum) at \((1, -6)\).
+- **[Formula] Slope-Sign & Stationary Rules:**
+  $$
+  \begin{aligned}
+  f \text{ increasing} &\iff f'(x) > 0 \\
+  f \text{ decreasing} &\iff f'(x) < 0 \\
+  \text{Stationary point} &\iff f'(x) = 0
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Deriving f'(x) From a Cubic Graph:** Suppose a smooth cubic \(y = f(x)\) has a local maximum at \((-1, 5)\), an inflection point at \((1, 1)\) with slope \(-6\), and a local minimum at \((3, -3)\).
+  1. \(x\)-intercepts of \(f'(x)\): \(x = -1\) and \(x = 3\) (where \(f\) is stationary)
+  2. Sign intervals of \(f'(x)\): Positive for \(x < -1\) and \(x > 3\); negative for \(-1 < x < 3\)
+  3. Vertex of \(f'(x)\): Minimum at \((1, -6)\), forming an upward-opening parabola
 
 ### Cases & Evidence
 - **Reading f From f' (Reverse Direction):** A graph of \(f'(x)\) gives exact \(x\)-coordinates of turning points and intervals of increase/decrease, but cannot pin down vertical height \(f(x)\) without a given initial point \((x_0, y_0)\).
@@ -159,8 +201,29 @@ Linearity lets you differentiate sums and constant multiples term by term once e
 | \(\frac{x^3 - 6x + 4}{2x}\) | \(\frac{1}{2}x^2 - 3 + 2x^{-1}\) | \(x - \frac{2}{x^2}\) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Power Rule & Linearity Laws:** $$\frac{d}{dx}(c) = 0, \qquad \frac{d}{dx}(ax^n) = anx^{n-1}, \qquad \frac{d}{dx}[u \pm v] = \frac{du}{dx} \pm \frac{dv}{dx}$$
-- **[Worked Example] Worked Example: Splitting a Fraction Before Using the Power Rule:** Differentiate \(y = \frac{3x^3 - 4\sqrt{x} + 5}{x^2}\) for \(x > 0\). Split each numerator term over \(x^2\) and convert radicals to fractional indices: \(y = 3x - 4x^{-3/2} + 5x^{-2}\). Differentiate term by term: \(\frac{dy}{dx} = 3 - 4\left(-\frac{3}{2}\right)x^{-5/2} + 5(-2)x^{-3} = 3 + \frac{6}{x^{5/2}} - \frac{10}{x^3}\).
+- **[Formula] Power Rule & Linearity Laws:**
+  $$
+  \begin{aligned}
+  \frac{d}{dx}(c) &= 0 \\
+  \frac{d}{dx}(ax^n) &= anx^{n-1} \\
+  \frac{d}{dx}[u \pm v] &= \frac{du}{dx} \pm \frac{dv}{dx}
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Splitting a Fraction Before Using the Power Rule:** Differentiate \(y = \frac{3x^3 - 4\sqrt{x} + 5}{x^2}\) for \(x > 0\).
+  1. Split each numerator term and rewrite in index form:
+     $$
+     \begin{aligned}
+     y &= \frac{3x^3}{x^2} - \frac{4x^{1/2}}{x^2} + \frac{5}{x^2} \\
+     &= 3x - 4x^{-3/2} + 5x^{-2}
+     \end{aligned}
+     $$
+  2. Differentiate term by term:
+     $$
+     \begin{aligned}
+     \frac{dy}{dx} &= 3 - 4\left(-\frac{3}{2}\right)x^{-5/2} + 5(-2)x^{-3} \\
+     &= 3 + \frac{6}{x^{5/2}} - \frac{10}{x^3}
+     \end{aligned}
+     $$
 
 ### Cases & Evidence
 - **Derivative of Product Is Not Product of Derivatives:** Never differentiate factors inside \((2x - 1)(x^2 + 3)\) separately and multiply; expand into a polynomial sum first or apply the product rule.
@@ -197,8 +260,24 @@ The chain rule differentiates a composite function by multiplying the derivative
 | \(y = \sqrt{f(x)}\) | Half power (\(n = \frac{1}{2}\)) | \(y' = \frac{f'(x)}{2\sqrt{f(x)}}\) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Chain Rule Identities:** $$\frac{dy}{dx} = \frac{dy}{du}\cdot\frac{du}{dx}, \qquad \frac{d}{dx}[f(x)]^n = n f'(x)[f(x)]^{n-1}$$
-- **[Worked Example] Worked Example: Differentiating an Inverse Square-Root Composite:** Find \(\frac{dy}{dx}\) for \(y = \frac{6}{\sqrt{4x^2 + 9}}\). Rewrite in index form: \(y = 6(4x^2 + 9)^{-1/2}\). Letting \(u = 4x^2 + 9\) gives \(\frac{du}{dx} = 8x\) and \(\frac{dy}{du} = -3u^{-3/2}\). Multiplying both factors gives \(\frac{dy}{dx} = -3(8x)(4x^2 + 9)^{-3/2} = \frac{-24x}{(4x^2 + 9)\sqrt{4x^2 + 9}}\).
+- **[Formula] Chain Rule Identities:**
+  $$
+  \begin{aligned}
+  \frac{dy}{dx} &= \frac{dy}{du} \cdot \frac{du}{dx} \\
+  \frac{d}{dx}[f(x)]^n &= n f'(x)[f(x)]^{n-1}
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Differentiating an Inverse Square-Root Composite:** Find \(\frac{dy}{dx}\) for \(y = \frac{6}{\sqrt{4x^2 + 9}}\).
+  1. Rewrite in index form: \(y = 6(4x^2 + 9)^{-1/2}\)
+  2. Set inner substitution \(u = 4x^2 + 9\):
+     \(\frac{du}{dx} = 8x\) and \(\frac{dy}{du} = -3u^{-3/2}\)
+  3. Multiply rates via chain rule:
+     $$
+     \begin{aligned}
+     \frac{dy}{dx} &= -3(8x)(4x^2 + 9)^{-3/2} \\
+     &= \frac{-24x}{(4x^2 + 9)\sqrt{4x^2 + 9}}
+     \end{aligned}
+     $$
 
 ### Cases & Evidence
 - **Preserving the Original Variable:** When using an intermediate substitution \(u = g(x)\), always substitute back \(g(x)\) in the final line so \(\frac{dy}{dx}\) is expressed purely in terms of \(x\).
@@ -235,8 +314,25 @@ When two functions of \(x\) are multiplied or divided and cannot easily expand i
 | \(\frac{2x - 1}{(x^2 + 3)^2}\) | Quotient rule (or product with negative index) | Factor shared bracket powers in numerator before expanding \(v^2\) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Product & Quotient Rule Identities:** $$\frac{d}{dx}(uv) = u\frac{dv}{dx} + v\frac{du}{dx}, \qquad \frac{d}{dx}\left(\frac{u}{v}\right) = \frac{v\frac{du}{dx} - u\frac{dv}{dx}}{v^2}$$
-- **[Worked Example] Worked Example: Factoring Common Powers After the Product Rule:** Differentiate \(y = x^2\sqrt{2x + 1}\). Set \(u = x^2 \implies u' = 2x\) and \(v = (2x + 1)^{1/2} \implies v' = \frac{1}{2}(2x + 1)^{-1/2}(2) = (2x + 1)^{-1/2}\). Applying \(u'v + uv'\) gives \(y' = 2x(2x + 1)^{1/2} + x^2(2x + 1)^{-1/2}\). Factoring out \(x(2x + 1)^{-1/2}\) produces \(x(2x + 1)^{-1/2}[2(2x + 1) + x] = \frac{x(5x + 2)}{\sqrt{2x + 1}}\).
+- **[Formula] Product & Quotient Rule Identities:**
+  $$
+  \begin{aligned}
+  \frac{d}{dx}(uv) &= u\frac{dv}{dx} + v\frac{du}{dx} \\
+  \frac{d}{dx}\left(\frac{u}{v}\right) &= \frac{v\frac{du}{dx} - u\frac{dv}{dx}}{v^2}
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Factoring Common Powers After the Product Rule:** Differentiate \(y = x^2\sqrt{2x + 1}\).
+  1. Identify factors and derivatives:
+     \(u = x^2 \implies u' = 2x\)
+     \(v = (2x + 1)^{1/2} \implies v' = \frac{1}{2}(2x + 1)^{-1/2}(2) = (2x + 1)^{-1/2}\)
+  2. Apply product rule \(u'v + uv'\) and factor common power \(x(2x + 1)^{-1/2}\):
+     $$
+     \begin{aligned}
+     \frac{dy}{dx} &= 2x(2x + 1)^{1/2} + x^2(2x + 1)^{-1/2} \\
+     &= x(2x + 1)^{-1/2}\left[2(2x + 1) + x\right] \\
+     &= \frac{x(5x + 2)}{\sqrt{2x + 1}}
+     \end{aligned}
+     $$
 
 ### Cases & Evidence
 - **Numerator Sign Order in Quotient Rule:** Because subtraction is non-commutative, always list \(u'v\) (top derivative times bottom) first and \(-uv'\) second; reversing them flips the sign of \(\frac{dy}{dx}\).
@@ -272,8 +368,31 @@ Evaluating the derivative at a point of contact supplies the tangent gradient \(
 | Normal | \(m_N = -\frac{1}{f'(a)}\) | Vertical line: \(x = a\) (undefined slope) | \(y - f(a) = -\frac{1}{f'(a)}(x - a)\) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Tangent and Normal Equations at (a, f(a)):** $$y - f(a) = f'(a)(x - a), \qquad y - f(a) = -\frac{1}{f'(a)}(x - a) \quad (f'(a) \neq 0)$$
-- **[Worked Example] Worked Example: Tangent and Normal to a Cubic at a Point:** Find the equations of the tangent and normal to \(y = x^3 - 3x + 2\) at \(P(2, 4)\) in general form. Differentiating gives \(\frac{dy}{dx} = 3x^2 - 3\). At \(x = 2\), \(m_T = 3(2)^2 - 3 = 9\), so the tangent is \(y - 4 = 9(x - 2) \implies 9x - y - 14 = 0\). The normal gradient is \(m_N = -\frac{1}{9}\), giving \(y - 4 = -\frac{1}{9}(x - 2) \implies 9y - 36 = -x + 2 \implies x + 9y - 38 = 0\).
+- **[Formula] Tangent and Normal Equations at (a, f(a)):**
+  $$
+  \begin{aligned}
+  \text{Tangent:} &\quad y - f(a) = f'(a)(x - a) \\
+  \text{Normal:} &\quad y - f(a) = -\frac{1}{f'(a)}(x - a) \quad (f'(a) \neq 0)
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Tangent and Normal to a Cubic at a Point:** Find the tangent and normal to \(y = x^3 - 3x + 2\) at \(P(2, 4)\) in general form.
+  1. Gradient at \(x = 2\):
+     \(\frac{dy}{dx} = 3x^2 - 3 \implies m_T = 3(2)^2 - 3 = 9\)
+  2. Tangent equation:
+     $$
+     \begin{aligned}
+     y - 4 &= 9(x - 2) \\
+     9x - y - 14 &= 0
+     \end{aligned}
+     $$
+  3. Normal equation (\(m_N = -\frac{1}{9}\)):
+     $$
+     \begin{aligned}
+     y - 4 &= -\frac{1}{9}(x - 2) \\
+     9y - 36 &= -x + 2 \\
+     x + 9y - 38 &= 0
+     \end{aligned}
+     $$
 
 ### Cases & Evidence
 - **Number vs Function Gradient Error:** Never substitute the function \(f'(x)\) directly as \(m\) inside \(y - y_1 = m(x - x_1)\); \(m\) must be the numerical value \(f'(a)\) at the point of contact \((a, f(a))\).
@@ -310,8 +429,24 @@ Interpreting \(\frac{dQ}{dt}\) as the instantaneous rate of change connects calc
 | \(v\) and \(a\) have opposite signs | Positive if \(v > 0\), negative if \(v < 0\) | Slowing down (decelerating toward a stop) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Rectilinear Motion Derivatives:** $$v(t) = \frac{dx}{dt} = \dot{x}, \qquad a(t) = \frac{dv}{dt} = \ddot{x}, \qquad \text{speed} = |v(t)|$$
-- **[Worked Example] Worked Example: Particle Reversals and Total Distance Travelled:** A particle moves along the \(x\)-axis with displacement \(x(t) = t^3 - 6t^2 + 9t + 2\) metres after \(t \ge 0\) seconds. Velocity is \(v(t) = 3t^2 - 12t + 9 = 3(t - 1)(t - 3)\), and acceleration is \(a(t) = 6t - 12\). The particle is momentarily at rest when \(t = 1\text{ s}\) and \(t = 3\text{ s}\). Tracking positions gives \(x(0) = 2\), \(x(1) = 6\), \(x(3) = 2\), and \(x(4) = 6\), so the total distance travelled during the first \(4\) seconds is \(\|6 - 2\| + \|2 - 6\| + \|6 - 2\| = 4 + 4 + 4 = 12\text{ m}\), whereas net displacement is \(6 - 2 = 4\text{ m}\).
+- **[Formula] Rectilinear Motion Derivatives:**
+  $$
+  \begin{aligned}
+  v(t) &= \frac{dx}{dt} = \dot{x} \\
+  a(t) &= \frac{dv}{dt} = \ddot{x} \\
+  \text{speed} &= |v(t)|
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Particle Reversals and Total Distance Travelled:** A particle moves with displacement \(x(t) = t^3 - 6t^2 + 9t + 2\text{ m}\) for \(t \ge 0\text{ s}\). Find total distance travelled and net displacement in the first \(4\text{ s}\).
+  1. Velocity and acceleration:
+     \(v(t) = 3t^2 - 12t + 9 = 3(t - 1)(t - 3)\)
+     \(a(t) = 6t - 12\)
+  2. Times momentarily at rest (\(v(t) = 0\)): \(t = 1\text{ s}\) and \(t = 3\text{ s}\)
+  3. Positions at endpoints and stops:
+     \(x(0) = 2,\; x(1) = 6,\; x(3) = 2,\; x(4) = 6\)
+  4. Total distance vs net displacement:
+     Total distance: \(|6 - 2| + |2 - 6| + |6 - 2| = 4 + 4 + 4 = 12\text{ m}\)
+     Net displacement: \(x(4) - x(0) = 6 - 2 = 4\text{ m}\)
 
 ### Cases & Evidence
 - **Negative Acceleration Does Not Always Mean Slowing Down:** When a particle moves left (\(v < 0\)) with negative acceleration (\(a < 0\)), its velocity becomes more negative so its speed \(\|v\|\) increases.

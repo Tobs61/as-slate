@@ -1,24 +1,24 @@
 import { CoursePartBundle, CoursePartId, SubjectCode, SubjectId } from '../types/syllabus';
 import { parseMarkdownTopic } from '../lib/markdownNotes';
 
-import operationsRaw from './business-studies/operations.md?raw';
-import marketingRaw from './business-studies/marketing.md?raw';
-import financeRaw from './business-studies/finance.md?raw';
-import humanResourcesRaw from './business-studies/human-resources.md?raw';
-import crimeRaw from './legal-studies/crime.md?raw';
-import humanRightsRaw from './legal-studies/human-rights.md?raw';
-import physicsM5Raw from './physics/module-5-advanced-mechanics.md?raw';
-import mathAdvF1Raw from './mathematics-advanced/ma-f1-functions.md?raw';
-import mathAdvF2Raw from './mathematics-advanced/ma-f2-graphing.md?raw';
-import mathAdvT1T2Raw from './mathematics-advanced/ma-t1-t2-trig.md?raw';
-import mathAdvT3Raw from './mathematics-advanced/ma-t3-trig-graphs.md?raw';
-import mathAdvC1Raw from './mathematics-advanced/ma-c1-calculus.md?raw';
-import mathAdvE1Raw from './mathematics-advanced/ma-e1-exp-logs.md?raw';
-import mathAdvC2C3Raw from './mathematics-advanced/ma-c2-c3-diff-calculus.md?raw';
-import mathAdvC4Raw from './mathematics-advanced/ma-c4-integral-calculus.md?raw';
-import mathAdvM1Raw from './mathematics-advanced/ma-m1-financial-maths.md?raw';
-import mathAdvS1Raw from './mathematics-advanced/ma-s1-probability.md?raw';
-import mathAdvS2S3Raw from './mathematics-advanced/ma-s2-s3-statistics.md?raw';
+import operationsRaw from './bs/yr12-01-bs-operations.md?raw';
+import marketingRaw from './bs/yr12-02-bs-marketing.md?raw';
+import financeRaw from './bs/yr12-03-bs-finance.md?raw';
+import humanResourcesRaw from './bs/yr12-04-bs-human-resources.md?raw';
+import crimeRaw from './ls/yr12-01-ls-crime.md?raw';
+import humanRightsRaw from './ls/yr12-02-ls-human-rights.md?raw';
+import physicsM5Raw from './py/yr12-01-py-module-5-advanced-mechanics.md?raw';
+import mathAdvF1Raw from './ma-adv/yr11-01-ma-adv-f1-functions.md?raw';
+import mathAdvT1T2Raw from './ma-adv/yr11-02-ma-adv-t1-t2-trig.md?raw';
+import mathAdvC1Raw from './ma-adv/yr11-03-ma-adv-c1-calculus.md?raw';
+import mathAdvE1Raw from './ma-adv/yr11-04-ma-adv-e1-exp-logs.md?raw';
+import mathAdvS1Raw from './ma-adv/yr11-05-ma-adv-s1-probability.md?raw';
+import mathAdvF2Raw from './ma-adv/yr12-01-ma-adv-f2-graphing.md?raw';
+import mathAdvT3Raw from './ma-adv/yr12-02-ma-adv-t3-trig-graphs.md?raw';
+import mathAdvC2C3Raw from './ma-adv/yr12-03-ma-adv-c2-c3-diff-calculus.md?raw';
+import mathAdvC4Raw from './ma-adv/yr12-04-ma-adv-c4-integral-calculus.md?raw';
+import mathAdvM1Raw from './ma-adv/yr12-05-ma-adv-m1-financial-maths.md?raw';
+import mathAdvS2S3Raw from './ma-adv/yr12-06-ma-adv-s2-s3-statistics.md?raw';
 
 export const SUBJECT_CODES: Record<SubjectCode, { label: string; subjectId?: SubjectId }> = {
   'ma adv': { label: 'Mathematics Advanced', subjectId: 'mathematics-advanced' },
@@ -41,7 +41,7 @@ export const COURSE_PARTS: Record<CoursePartId, CoursePartBundle> = {
     id: 'operations',
     subjectId: 'business-studies',
     subjectLabel: 'Business Studies',
-    shortLabel: 'Topic 1: Operations',
+    shortLabel: 'Year 12 · Topic 1: Operations',
     authorityTabLabel: 'Case Studies & Formulas',
     instrumentsHeading: 'Formulas, Frameworks & Regulations',
     casesHeading: 'Real-World Business Case Studies',
@@ -53,7 +53,7 @@ export const COURSE_PARTS: Record<CoursePartId, CoursePartBundle> = {
     id: 'marketing',
     subjectId: 'business-studies',
     subjectLabel: 'Business Studies',
-    shortLabel: 'Topic 2: Marketing',
+    shortLabel: 'Year 12 · Topic 2: Marketing',
     authorityTabLabel: 'Case Studies & Formulas',
     instrumentsHeading: 'Formulas, Frameworks & Regulations',
     casesHeading: 'Real-World Business Case Studies',
@@ -65,7 +65,7 @@ export const COURSE_PARTS: Record<CoursePartId, CoursePartBundle> = {
     id: 'finance',
     subjectId: 'business-studies',
     subjectLabel: 'Business Studies',
-    shortLabel: 'Topic 3: Finance',
+    shortLabel: 'Year 12 · Topic 3: Finance',
     authorityTabLabel: 'Case Studies & Formulas',
     instrumentsHeading: 'Formulas, Frameworks & Regulations',
     casesHeading: 'Real-World Business Case Studies',
@@ -77,7 +77,7 @@ export const COURSE_PARTS: Record<CoursePartId, CoursePartBundle> = {
     id: 'human-resources',
     subjectId: 'business-studies',
     subjectLabel: 'Business Studies',
-    shortLabel: 'Topic 4: Human Resources',
+    shortLabel: 'Year 12 · Topic 4: Human Resources',
     authorityTabLabel: 'Case Studies & Laws',
     instrumentsHeading: 'Legislation, Formulas & Frameworks',
     casesHeading: 'Real-World Workplace Cases',
@@ -89,7 +89,7 @@ export const COURSE_PARTS: Record<CoursePartId, CoursePartBundle> = {
     id: 'crime',
     subjectId: 'legal-studies',
     subjectLabel: 'Legal Studies',
-    shortLabel: 'Part I: Crime',
+    shortLabel: 'Year 12 · Part I: Crime',
     authorityTabLabel: 'Cases & Statutes',
     instrumentsHeading: 'Legislation & International Instruments',
     casesHeading: 'Landmark Cases',
@@ -101,7 +101,7 @@ export const COURSE_PARTS: Record<CoursePartId, CoursePartBundle> = {
     id: 'human-rights',
     subjectId: 'legal-studies',
     subjectLabel: 'Legal Studies',
-    shortLabel: 'Part II: Human Rights',
+    shortLabel: 'Year 12 · Part II: Human Rights',
     authorityTabLabel: 'Cases & Statutes',
     instrumentsHeading: 'Legislation & International Instruments',
     casesHeading: 'Landmark Cases',
@@ -113,7 +113,7 @@ export const COURSE_PARTS: Record<CoursePartId, CoursePartBundle> = {
     id: 'module-5-advanced-mechanics',
     subjectId: 'physics',
     subjectLabel: 'Physics',
-    shortLabel: 'Module 5: Advanced Mechanics',
+    shortLabel: 'Year 12 · Module 5: Advanced Mechanics',
     authorityTabLabel: 'Formulas & Experiments',
     instrumentsHeading: 'Formulas & Worked Examples',
     casesHeading: 'Experiments & Orbital Missions',

@@ -195,6 +195,7 @@ export function parseMarkdownTopic(rawMarkdown: string): ParsedMarkdownTopic {
   let section: SectionKind = 'meta';
   let activeConceptHeading: string | null = null;
   let tableRowsBuffer: string[] = [];
+  let inDisplayMathBlock = false;
 
   const flushTable = () => {
     if (!activeDp || !activeDp.comparisonTable || tableRowsBuffer.length === 0) {
@@ -213,15 +214,17 @@ export function parseMarkdownTopic(rawMarkdown: string): ParsedMarkdownTopic {
 
   const flushDotPoint = () => {
     flushTable();
+    inDisplayMathBlock = false;
     if (!activeDp) return;
     const tension = activeDp.tensionLines.join(' ').trim();
+    const judgement = activeDp.nesaFraming.judgementLines.join(' ').trim();
     dotPoints.push({
       id: activeDp.id,
       code: activeDp.code,
       groupId: activeDp.groupId,
       groupTitle: activeDp.groupTitle,
       syllabusTitle: activeDp.syllabusTitle,
-      learnTo: activeDp.learnTo,
+      ...(activeDp.learnTo ? { learnTo: activeDp.learnTo } : {}),
       nesaKeywords: activeDp.nesaKeywords,
       summary: activeDp.summaryLines.join(' ').trim(),
       keyConcepts: activeDp.keyConcepts,
@@ -230,10 +233,14 @@ export function parseMarkdownTopic(rawMarkdown: string): ParsedMarkdownTopic {
       legislationAndInstruments: activeDp.legislationAndInstruments,
       cases: activeDp.cases,
       nonLegalResponses: activeDp.nonLegalResponses,
-      nesaFraming: {
-        directive: activeDp.nesaFraming.directive,
-        judgement: activeDp.nesaFraming.judgementLines.join(' ').trim(),
-      },
+      ...(judgement
+        ? {
+            nesaFraming: {
+              directive: activeDp.nesaFraming.directive,
+              judgement,
+            },
+          }
+        : {}),
     });
     activeDp = null;
     activeConceptHeading = null;
@@ -295,8 +302,9 @@ export function parseMarkdownTopic(rawMarkdown: string): ParsedMarkdownTopic {
     // Subsections inside dot-point
     if (line.startsWith('### ')) {
       flushTable();
+      inDisplayMathBlock = false;
       const heading = trimmed.slice(4).trim();
-      if (heading === 'Key Concepts') {
+      if (heading === 'Key Concepts' || heading === 'Notes') {
         section = 'keyConcepts';
         activeConceptHeading = null;
       } else if (heading.startsWith('Comparison:')) {
@@ -325,12 +333,15 @@ export function parseMarkdownTopic(rawMarkdown: string): ParsedMarkdownTopic {
     }
 
     if (line.startsWith('#### ') && section === 'keyConcepts') {
+      inDisplayMathBlock = false;
       activeConceptHeading = trimmed.slice(5).trim();
       activeDp.keyConcepts.push({ heading: activeConceptHeading, points: [] });
       continue;
     }
 
     if (!trimmed) continue;
+
+    const isIndented = line.startsWith('  ') || line.startsWith('\t');
 
     if (section === 'meta') {
       if (trimmed.startsWith('- **Learn to:**')) {
@@ -345,43 +356,77 @@ export function parseMarkdownTopic(rawMarkdown: string): ParsedMarkdownTopic {
         activeDp.summaryLines.push(trimmed);
       }
     } else if (section === 'keyConcepts') {
-      if (trimmed.startsWith('- ')) {
-        if (activeDp.keyConcepts.length === 0) {
-          activeDp.keyConcepts.push({ heading: 'Key Concepts', points: [] });
+      if (activeDp.keyConcepts.length === 0) {
+        activeDp.keyConcepts.push({ heading: 'Notes', points: [] });
+      }
+      const targetPoints =
+        activeDp.keyConcepts[activeDp.keyConcepts.length - 1].points;
+
+      if (inDisplayMathBlock && targetPoints.length > 0) {
+        targetPoints[targetPoints.length - 1] += `\n${trimmed}`;
+        if (trimmed === '$$' || (trimmed.endsWith('$$') && trimmed.length >= 2)) {
+          inDisplayMathBlock = false;
         }
-        activeDp.keyConcepts[activeDp.keyConcepts.length - 1].points.push(
-          trimmed.slice(2).trim()
-        );
+      } else if (trimmed.startsWith('$$')) {
+        targetPoints.push(trimmed);
+        if (trimmed === '$$' || !trimmed.endsWith('$$')) {
+          inDisplayMathBlock = true;
+        }
+      } else if (trimmed.startsWith('- ')) {
+        targetPoints.push(trimmed.slice(2).trim());
+      } else if (/^\d+\.\s+/.test(trimmed) || trimmed.startsWith('> ')) {
+        targetPoints.push(trimmed);
+      } else {
+        targetPoints.push(`¶ ${trimmed}`);
       }
     } else if (section === 'comparison') {
       if (trimmed.startsWith('|')) {
         tableRowsBuffer.push(trimmed);
       }
     } else if (section === 'instruments') {
-      const m = trimmed.match(/^-\s+\*\*\[([^\]]+)\]\s+(.+?):\*\*\s+(.+)$/);
+      const m = !isIndented
+        ? trimmed.match(/^-\s+\*\*\[([^\]]+)\]\s+(.+?):\*\*(?:\s+(.*))?$/)
+        : null;
       if (m) {
         activeDp.legislationAndInstruments.push({
           jurisdiction: m[1].trim() as LegalInstrument['jurisdiction'],
           name: m[2].trim(),
-          detail: m[3].trim(),
+          detail: (m[3] ?? '').trim(),
         });
+      } else if (isIndented && activeDp.legislationAndInstruments.length > 0) {
+        const last =
+          activeDp.legislationAndInstruments[
+            activeDp.legislationAndInstruments.length - 1
+          ];
+        last.detail = last.detail ? `${last.detail}\n${trimmed}` : trimmed;
       }
     } else if (section === 'cases') {
-      const m = trimmed.match(/^-\s+\*\*(.+?):\*\*\s+(.+)$/);
+      const m = !isIndented
+        ? trimmed.match(/^-\s+\*\*(.+?):\*\*(?:\s+(.*))?$/)
+        : null;
       if (m) {
         activeDp.cases.push({
           citation: m[1].trim(),
-          principle: m[2].trim(),
+          principle: (m[2] ?? '').trim(),
         });
+      } else if (isIndented && activeDp.cases.length > 0) {
+        const last = activeDp.cases[activeDp.cases.length - 1];
+        last.principle = last.principle ? `${last.principle}\n${trimmed}` : trimmed;
       }
     } else if (section === 'nonLegal') {
-      const m = trimmed.match(/^-\s+\*\*\[([^\]]+)\]\s+(.+?):\*\*\s+(.+)$/);
+      const m = !isIndented
+        ? trimmed.match(/^-\s+\*\*\[([^\]]+)\]\s+(.+?):\*\*(?:\s+(.*))?$/)
+        : null;
       if (m) {
         activeDp.nonLegalResponses.push({
           type: m[1].trim() as NonLegalResponse['type'],
           actor: m[2].trim(),
-          impact: m[3].trim(),
+          impact: (m[3] ?? '').trim(),
         });
+      } else if (isIndented && activeDp.nonLegalResponses.length > 0) {
+        const last =
+          activeDp.nonLegalResponses[activeDp.nonLegalResponses.length - 1];
+        last.impact = last.impact ? `${last.impact}\n${trimmed}` : trimmed;
       }
     } else if (section === 'tension') {
       activeDp.tensionLines.push(trimmed);

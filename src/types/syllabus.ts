@@ -93,7 +93,7 @@ export interface SyllabusDotPoint {
   groupId: string;
   groupTitle: string;
   syllabusTitle: string;
-  learnTo: string;
+  learnTo?: string;
   nesaKeywords: NesaDirective[];
   summary: string;
   keyConcepts: {
@@ -105,7 +105,7 @@ export interface SyllabusDotPoint {
   legislationAndInstruments: LegalInstrument[];
   cases: LandmarkCase[];
   nonLegalResponses: NonLegalResponse[];
-  nesaFraming: {
+  nesaFraming?: {
     directive: NesaDirective;
     judgement: string;
   };

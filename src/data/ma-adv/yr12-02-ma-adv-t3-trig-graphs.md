@@ -42,8 +42,21 @@ Vertical parameter k sets wave amplitude |k| and orientation, while constant c s
 | General \(k \neq 0\), \(c \neq 0\) | Amplitude \(\|k\|\), midline \(y = c\) | Range \([c - \|k\|, c + \|k\|]\); half of peak-to-trough difference equals \(\|k\|\) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Amplitude, Midline & Range Formulas:** $$\text{Amplitude} = |k| = \frac{y_{\max} - y_{\min}}{2}, \qquad c = \frac{y_{\max} + y_{\min}}{2}, \qquad \text{Range} = [c - |k|,\; c + |k|]$$
-- **[Worked Example] Worked Example: Inverted Cosine With Vertical Shift:** Sketch \(y = 1 - 2\cos x\) on \([0, 2\pi]\) and find its \(x\)-intercepts. Rewriting as \(y = -2\cos x + 1\) identifies amplitude \(|-2| = 2\), midline \(y = 1\), range \([1 - 2, 1 + 2] = [-1, 3]\), and vertical reflection (trough at \((0, -1)\), peak at \((\pi, 3)\), returning to \((2\pi, -1)\)). Midline crossings occur at \((\frac{\pi}{2}, 1)\) and \((\frac{3\pi}{2}, 1)\), while \(x\)-intercepts solve \(1 - 2\cos x = 0 \implies \cos x = \frac{1}{2} \implies x = \frac{\pi}{3}, \frac{5\pi}{3}\).
+- **[Formula] Amplitude, Midline & Range Formulas:**
+  $$
+  \begin{aligned}
+  \text{Amplitude} &= |k| = \frac{y_{\max} - y_{\min}}{2} \\
+  c &= \frac{y_{\max} + y_{\min}}{2} \\
+  \text{Range} &= [c - |k|,\; c + |k|]
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Inverted Cosine With Vertical Shift:** Sketch \(y = 1 - 2\cos x\) on \([0, 2\pi]\) and locate its \(x\)-intercepts.
+  1. Rewrite in standard form: \(y = -2\cos x + 1\)
+  2. Read parameters: Amplitude \(|-2| = 2\), midline \(y = 1\), range \([-1, 3]\)
+  3. Quarter-period landmarks (reflected cosine):
+     Troughs at \((0, -1)\) and \((2\pi, -1)\); peak at \((\pi, 3)\); midline crossings at \(\left(\frac{\pi}{2}, 1\right)\) and \(\left(\frac{3\pi}{2}, 1\right)\)
+  4. Solve \(x\)-intercepts (\(y = 0\)):
+     \(1 - 2\cos x = 0 \implies \cos x = \frac{1}{2} \implies x = \frac{\pi}{3},\; \frac{5\pi}{3}\)
 
 ### Cases & Evidence
 - **Determining Whether Transformed Waves Have x-Intercepts:** A wave \(y = k\sin(ax) + c\) crosses the \(x\)-axis if and only if \(0\) lies inside \([c - |k|, c + |k|]\), equivalently \(|c| \le |k|\).
@@ -80,8 +93,21 @@ Coefficient a compresses or stretches trigonometric waves horizontally by factor
 | \(y = \sin(\pi x)\) | \(\frac{2\pi}{\pi} = 2\) | Rational period \(2\); quarter step \(\frac{1}{2}\) (no \(\pi\) on \(x\)-axis) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Period & Frequency Equations:** $$T = \frac{2\pi}{|a|} \;(\sin, \cos), \qquad f = \frac{1}{T} = \frac{|a|}{2\pi}, \qquad \text{Quarter-step} = \frac{T}{4} = \frac{\pi}{2|a|}$$
-- **[Worked Example] Worked Example: Sketching Multiple Cycles Over [0, 2pi]:** Sketch \(y = 3\cos(2x)\) for \(0 \le x \le 2\pi\). Amplitude is \(3\), and period is \(T = \frac{2\pi}{2} = \pi\), so two complete waves fit inside \([0, 2\pi]\). Using quarter-step \(\frac{\pi}{4}\), key points are crests at \((0, 3), (\pi, 3), (2\pi, 3)\), troughs at \((\frac{\pi}{2}, -3), (\frac{3\pi}{2}, -3)\), and \(x\)-intercepts at \(\frac{\pi}{4}, \frac{3\pi}{4}, \frac{5\pi}{4}, \frac{7\pi}{4}\).
+- **[Formula] Period & Frequency Equations:**
+  $$
+  \begin{aligned}
+  T &= \frac{2\pi}{|a|} \quad (\sin, \cos) \\
+  f &= \frac{1}{T} = \frac{|a|}{2\pi} \\
+  \text{Quarter-step} &= \frac{T}{4} = \frac{\pi}{2|a|}
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Sketching Multiple Cycles Over [0, 2pi]:** Sketch \(y = 3\cos(2x)\) for \(0 \le x \le 2\pi\).
+  1. Amplitude & period: Amplitude \(3\); period \(T = \frac{2\pi}{2} = \pi\) (\(2\) complete cycles on \([0, 2\pi]\))
+  2. Quarter-cycle step: \(\frac{T}{4} = \frac{\pi}{4}\)
+  3. Key points:
+     Crests: \((0, 3),\; (\pi, 3),\; (2\pi, 3)\)
+     Troughs: \(\left(\frac{\pi}{2}, -3\right),\; \left(\frac{3\pi}{2}, -3\right)\)
+     \(x\)-intercepts: \(\frac{\pi}{4},\; \frac{3\pi}{4},\; \frac{5\pi}{4},\; \frac{7\pi}{4}\)
 
 ### Cases & Evidence
 - **Finding Parameter a From Adjacent Peak and Trough:** If a curve drops from a local maximum at \(x_1\) to the next local minimum at \(x_2\), the distance \(x_2 - x_1\) equals half a period \(\frac{T}{2}\), so \(T = 2(x_2 - x_1)\) and \(|a| = \frac{\pi}{x_2 - x_1}\).
@@ -118,8 +144,22 @@ Factoring the horizontal multiplier inside y = k f(a(x - b)) + c isolates exact 
 | Phase shift | \(b = -\frac{d}{a}\) (right if \(b > 0\)) | Shifted \(\frac{\pi}{6}\) units to the right |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Combined Sinusoidal Form & Phase Identities:** $$y = k\sin(a(x - b)) + c, \qquad \sin\left(x + \frac{\pi}{2}\right) = \cos x, \qquad \cos\left(x - \frac{\pi}{2}\right) = \sin x$$
-- **[Worked Example] Worked Example: Sketching a Phase-Shifted Wave With Intercepts:** Sketch \(y = 2\cos\left(2x + \frac{\pi}{3}\right) - 1\) for \(0 \le x \le \pi\). Factor inside: \(y = 2\cos\left(2\left(x + \frac{\pi}{6}\right)\right) - 1\). Amplitude \(2\), midline \(y = -1\), range \([-3, 1]\), period \(\frac{2\pi}{2} = \pi\), quarter-step \(\frac{\pi}{4}\), shifted \(\frac{\pi}{6}\) left. Cosine peak normally at \(x = 0\) shifts to \(-\frac{\pi}{6}\); stepping by \(\frac{\pi}{4}\) hits midline at \(\frac{\pi}{12}\), trough \((\frac{\pi}{3}, -3)\), midline \(\frac{7\pi}{12}\), and peak \((\frac{5\pi}{6}, 1)\). Endpoint at \(x = 0\) is \(2\cos\frac{\pi}{3} - 1 = 0\) (which is also at \(x = \pi\)), and solving \(\cos(2x + \frac{\pi}{3}) = \frac{1}{2}\) gives \(x\)-intercepts \(x = 0, \frac{2\pi}{3}, \pi\).
+- **[Formula] Combined Sinusoidal Form & Phase Identities:**
+  $$
+  \begin{aligned}
+  y &= k\sin(a(x - b)) + c \\
+  \sin\left(x + \frac{\pi}{2}\right) &= \cos x \\
+  \cos\left(x - \frac{\pi}{2}\right) &= \sin x
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Sketching a Phase-Shifted Wave With Intercepts:** Sketch \(y = 2\cos\left(2x + \frac{\pi}{3}\right) - 1\) for \(0 \le x \le \pi\).
+  1. Factor inside angle: \(y = 2\cos\left(2\left(x + \frac{\pi}{6}\right)\right) - 1\)
+  2. Read parameters: Amplitude \(2\), midline \(y = -1\), range \([-3, 1]\), period \(\pi\), quarter-step \(\frac{\pi}{4}\), shift \(\frac{\pi}{6}\) left
+  3. Shift quarter-cycle anchors from \(x = -\frac{\pi}{6}\):
+     Peak \(\left(-\frac{\pi}{6}, 1\right) \to\) midline \(\left(\frac{\pi}{12}, -1\right) \to\) trough \(\left(\frac{\pi}{3}, -3\right) \to\) midline \(\left(\frac{7\pi}{12}, -1\right) \to\) peak \(\left(\frac{5\pi}{6}, 1\right)\)
+  4. Endpoints & \(x\)-intercepts:
+     At \(x = 0\) and \(x = \pi\): \(y = 2\cos\frac{\pi}{3} - 1 = 0\)
+     Solve \(\cos\left(2x + \frac{\pi}{3}\right) = \frac{1}{2}\): \(x = 0,\; \frac{2\pi}{3},\; \pi\)
 
 ### Cases & Evidence
 - **Infinite Equivalent Equations for Any Sinusoidal Graph:** Every sinusoidal wave can be written validly with either \(\sin\) or \(\cos\) and positive or negative \(k\) by adjusting the phase shift \(b\); check all key points rather than matching one rigid phase angle.
@@ -156,8 +196,21 @@ Transforming y = tan x scales its fundamental period to pi/|a|, shifts inflectio
 | Quarter-period points | \(x = b \pm \frac{\pi}{4a}\), height \(y = c \pm k\) | Fixes vertical steepness so branches have accurate curvature |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Transformed Tangent Period & Asymptotes:** $$y = k\tan(a(x - b)) + c: \quad T = \frac{\pi}{|a|}, \qquad \text{Asymptotes: } a(x - b) = \frac{\pi}{2} + n\pi \; (n \in \mathbb{Z})$$
-- **[Worked Example] Worked Example: Sketching a Shifted & Vertically Translated Tangent:** Sketch \(y = \tan\left(2x - \frac{\pi}{2}\right) + 1\) for \(0 \le x \le \pi\). Factor inside: \(y = \tan\left(2\left(x - \frac{\pi}{4}\right)\right) + 1\). Period is \(T = \frac{\pi}{2}\), midline height is \(y = 1\), and principal inflection sits at \(\left(\frac{\pi}{4}, 1\right)\) and \(\left(\frac{3\pi}{4}, 1\right)\). Asymptotes solve \(2x - \frac{\pi}{2} = \frac{\pi}{2} + n\pi \implies x = \frac{\pi}{2} + \frac{n\pi}{2}\), which within \([0, \pi]\) gives asymptotes at \(x = 0, \frac{\pi}{2}, \pi\). Finally, \(x\)-intercepts solve \(\tan(2x - \frac{\pi}{2}) = -1\), giving \(2x - \frac{\pi}{2} = -\frac{\pi}{4}, \frac{3\pi}{4} \implies x = \frac{\pi}{8}, \frac{5\pi}{8}\).
+- **[Formula] Transformed Tangent Period & Asymptotes:**
+  $$
+  \begin{aligned}
+  y &= k\tan(a(x - b)) + c \\
+  T &= \frac{\pi}{|a|} \\
+  \text{Asymptotes:} &\quad a(x - b) = \frac{\pi}{2} + n\pi \quad (n \in \mathbb{Z})
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Sketching a Shifted & Vertically Translated Tangent:** Sketch \(y = \tan\left(2x - \frac{\pi}{2}\right) + 1\) for \(0 \le x \le \pi\).
+  1. Factor inside angle: \(y = \tan\left(2\left(x - \frac{\pi}{4}\right)\right) + 1\)
+  2. Period & inflection centres: Period \(T = \frac{\pi}{2}\); midline \(y = 1\); centres at \(\left(\frac{\pi}{4}, 1\right)\) and \(\left(\frac{3\pi}{4}, 1\right)\)
+  3. Vertical asymptotes on \([0, \pi]\):
+     \(2x - \frac{\pi}{2} = \frac{\pi}{2} + n\pi \implies x = \frac{\pi}{2} + \frac{n\pi}{2}\), giving \(x = 0,\; \frac{\pi}{2},\; \pi\)
+  4. \(x\)-intercepts (\(y = 0\)):
+     \(\tan\left(2x - \frac{\pi}{2}\right) = -1 \implies 2x - \frac{\pi}{2} = -\frac{\pi}{4},\; \frac{3\pi}{4} \implies x = \frac{\pi}{8},\; \frac{5\pi}{8}\)
 
 ### Cases & Evidence
 - **Co-Function Shift Converting Tangent Branches:** Note that \(\tan\left(x - \frac{\pi}{2}\right) = -\cot x\), demonstrating how shifting tangent by half a period turns zeros into asymptotes and reverses branch behaviour around \(x = 0\).
@@ -196,8 +249,20 @@ Overlaying a line or curve onto a trigonometric graph converts transcendental eq
 | \(0 < \|m\| < \|k\|\) | Two solutions per full cycle | Line cuts upward and downward slopes on each wave lobe |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Bounding Condition for Trig-Linear Intersections:** $$k\sin(ax) = mx + b \implies |mx + b| \le |k|, \qquad \text{test } y_{\text{line}}(\text{crest}) \text{ vs } \pm |k|$$
-- **[Worked Example] Worked Example: Counting Solutions to sin x = x/(3pi):** Find the exact number of solutions to \(\sin x = \frac{x}{3\pi}\) for all real \(x\). Because \(|\sin x| \le 1\), solutions can exist only where \(\left|\frac{x}{3\pi}\right| \le 1 \implies -3\pi \le x \le 3\pi\). Both curves are odd and pass through \((0, 0)\) (Note: at \(x = 0\), slope of \(\sin x\) is \(1\) while slope of \(\frac{x}{3\pi}\) is \(\frac{1}{3\pi} < 1\), so \(\sin x\) rises faster). For \(x > 0\): at the first crest \(x = \frac{\pi}{2}\), line height is \(\frac{1}{6} < 1\), so the line cuts the falling side once before \(\pi\). At the second crest \(x = \frac{5\pi}{2}\), line height is \(\frac{5}{6} < 1\), so the line cuts both rising and falling sides of the second positive lobe! Counting \(0\), three positive roots, and by odd symmetry three negative roots yields \(7\) total solutions.
+- **[Formula] Bounding Condition for Trig-Linear Intersections:**
+  $$
+  \begin{aligned}
+  k\sin(ax) &= mx + b \implies |mx + b| \le |k| \\
+  \text{Compare } &y_{\text{line}}(\text{crest}) \text{ against } \pm |k|
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Counting Solutions to sin x = x/(3pi):** Find the exact number of real solutions to \(\sin x = \frac{x}{3\pi}\).
+  1. Bound the \(x\)-interval: Since \(|\sin x| \le 1\), require \(\left|\frac{x}{3\pi}\right| \le 1 \implies -3\pi \le x \le 3\pi\)
+  2. Origin behaviour: Both curves are odd and pass through \((0, 0)\); at \(x = 0\), \(\sin x\) has slope \(1 > \frac{1}{3\pi}\)
+  3. Check positive crests on \((0, 3\pi]\):
+     - At \(x = \frac{\pi}{2}\): line height is \(\frac{1}{6} < 1\), cutting the falling side once before \(\pi\)
+     - At \(x = \frac{5\pi}{2}\): line height is \(\frac{5}{6} < 1\), cutting both rising and falling sides of the 2nd positive lobe
+  4. Total by odd symmetry: \(1\) (at \(0\)) \(+ 3\) (positive) \(+ 3\) (negative) \(= 7\) solutions
 
 ### Cases & Evidence
 - **Tangent Slope Check at the Origin (x = 0):** Near \(x = 0\), \(\sin x \approx x\) with gradient \(1\), so \(y = mx\) cuts \(y = \sin x\) in the first lobe \((0, \pi)\) only when \(0 < m < 1\); if \(m \ge 1\), the line stays strictly above \(\sin x\) for all \(x > 0\).
@@ -234,8 +299,17 @@ Adding two waves of identical frequency forms a single shifted sinusoid of alter
 | \(y = x + \sin x\) | Non-periodic, range \((-\infty, \infty)\) | Crosses \(y = x\) at \(n\pi\); horizontal stationary inflections where \(\cos x = -1\) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Harmonic Addition Identity (Equal Frequency):** $$\sin x + \cos x = \sqrt{2}\sin\left(x + \frac{\pi}{4}\right) = \sqrt{2}\cos\left(x - \frac{\pi}{4}\right)$$
-- **[Worked Example] Worked Example: Sketching y = sin x + cos x via Ordinates:** Sketch \(y = \sin x + \cos x\) on \([0, 2\pi]\). Evaluate at quarter-cycle anchors first: at \(x = 0\), \(0 + 1 = 1\); at \(x = \frac{\pi}{2}\), \(1 + 0 = 1\); at \(x = \pi\), \(0 - 1 = -1\); at \(x = \frac{3\pi}{2}\), \(-1 + 0 = -1\); at \(x = 2\pi\), \(1\). Locate roots where \(\sin x = -\cos x \implies x = \frac{3\pi}{4}, \frac{7\pi}{4}\). Midpoints between roots locate the peak at \((\frac{\pi}{4}, \frac{1}{\sqrt{2}} + \frac{1}{\sqrt{2}}) = (\frac{\pi}{4}, \sqrt{2})\) and trough at \((\frac{5\pi}{4}, -\sqrt{2})\).
+- **[Formula] Harmonic Addition Identity (Equal Frequency):**
+  $$\sin x + \cos x = \sqrt{2}\sin\left(x + \frac{\pi}{4}\right) = \sqrt{2}\cos\left(x - \frac{\pi}{4}\right)$$
+- **[Worked Example] Worked Example: Sketching y = sin x + cos x via Ordinates:** Sketch \(y = \sin x + \cos x\) on \([0, 2\pi]\) by adding ordinates.
+  1. Quarter-cycle sums:
+     \(x = 0\): \(0 + 1 = 1\)
+     \(x = \frac{\pi}{2}\): \(1 + 0 = 1\)
+     \(x = \pi\): \(0 - 1 = -1\)
+     \(x = \frac{3\pi}{2}\): \(-1 + 0 = -1\)
+     \(x = 2\pi\): \(0 + 1 = 1\)
+  2. Zeros (\(\sin x = -\cos x \implies \tan x = -1\)): \(x = \frac{3\pi}{4},\; \frac{7\pi}{4}\)
+  3. Peak & trough: Maximum \(\left(\frac{\pi}{4}, \sqrt{2}\right)\) and minimum \(\left(\frac{5\pi}{4}, -\sqrt{2}\right)\)
 
 ### Cases & Evidence
 - **Derivative Check on y = x + sin x:** Because \(\frac{d}{dx}(x + \sin x) = 1 + \cos x \ge 0\), the graph never decreases; instead it pauses momentarily with horizontal inflection tangents at \(x = \pi, 3\pi, \dots\) where \(\cos x = -1\).
@@ -273,8 +347,23 @@ Any uniform cyclical phenomenon maps directly onto a sinusoidal model by extract
 | Peak shifted to arbitrary time \(t = t_0\) | \(y = \|k\|\cos(a(t - t_0)) + c\) | Angle reaches \(0\) when \(t = t_0\), forcing a maximum |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Sinusoidal Parameter Extraction Formulas:** $$c = \frac{M + m}{2}, \qquad |k| = \frac{M - m}{2}, \qquad a = \frac{2\pi}{T}, \qquad T = 2(t_{\text{trough}} - t_{\text{peak}})$$
-- **[Worked Example] Worked Example: Modelling Harbour Tides & a Ferris Wheel:** 1) Harbour tides: Low tide of \(1.4\text{ m}\) occurs at \(3\text{:00 am}\) (\(t = 3\)) and the next high tide of \(5.0\text{ m}\) occurs at \(9\text{:30 am}\) (\(t = 9.5\)). Midline \(c = \frac{5.0 + 1.4}{2} = 3.2\text{ m}\); amplitude \(|k| = \frac{5.0 - 1.4}{2} = 1.8\text{ m}\). Half-period is \(9.5 - 3 = 6.5\text{ h}\), so full period \(T = 13\text{ h}\) and \(a = \frac{2\pi}{13}\). Using low tide at \(t = 3\) gives \(h(t) = -1.8\cos\left(\frac{2\pi}{13}(t - 3)\right) + 3.2\). 2) Ferris wheel: Diameter \(20\text{ m}\), bottom \(2\text{ m}\) above ground, \(1\) revolution every \(60\text{ s}\), boarding at bottom (\(t = 0\)): radius is \(10\text{ m}\), centre is \(12\text{ m}\), giving \(h(t) = 12 - 10\cos\left(\frac{\pi t}{30}\right)\).
+- **[Formula] Sinusoidal Parameter Extraction Formulas:**
+  $$
+  \begin{aligned}
+  c &= \frac{M + m}{2} \\
+  |k| &= \frac{M - m}{2} \\
+  T &= 2(t_{\text{trough}} - t_{\text{peak}}) \\
+  a &= \frac{2\pi}{T}
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Modelling Harbour Tides & a Ferris Wheel:** Form sinusoidal equations for (1) a harbour tide (low \(1.4\text{ m}\) at \(3\text{:00 am}\), next high \(5.0\text{ m}\) at \(9\text{:30 am}\)) and (2) a \(20\text{ m}\) diameter Ferris wheel \(2\text{ m}\) off the ground with a \(60\text{ s}\) period boarded at the bottom.
+  1. Part 1 (Harbour tides):
+     Midline \(c = \frac{5.0 + 1.4}{2} = 3.2\text{ m}\); amplitude \(|k| = \frac{5.0 - 1.4}{2} = 1.8\text{ m}\)
+     Period \(T = 2(9.5 - 3) = 13\text{ h} \implies a = \frac{2\pi}{13}\)
+     Model anchored at \(t = 3\) low tide: \(h(t) = -1.8\cos\left(\frac{2\pi}{13}(t - 3)\right) + 3.2\)
+  2. Part 2 (Ferris wheel):
+     Amplitude \(10\text{ m}\), centre \(c = 12\text{ m}\), \(a = \frac{2\pi}{60} = \frac{\pi}{30}\)
+     Anchored at bottom (\(t = 0\)): \(h(t) = 12 - 10\cos\left(\frac{\pi t}{30}\right)\)
 
 ### Cases & Evidence
 - **Radians vs Degrees in Real-World Periodic Models:** When \(a\) contains \(\pi\) (such as \(\frac{2\pi}{12} = \frac{\pi}{6}\)), the model input is in radians; always switch your calculator to Radian mode before substituting time \(t\).
@@ -311,8 +400,20 @@ Sinusoidal models allow exact calculation of when and how long a system clears a
 | Limitations of the model | Identify fixed amplitude, fixed period, and symmetrical rise/fall | Link directly to real context (e.g. storm surges, spring/neap tides) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Cycle-Symmetry Duration Identity:** $$\Delta t_{\text{above}} = t_2 - t_1 = 2\left|t_{\text{peak}} - t_1\right| \quad \text{(symmetric about every crest and trough)}$$
-- **[Worked Example] Worked Example: Harbour Clearance Window Across 24 Hours:** Using \(D(t) = 1.7\cos\left(\frac{\pi t}{6}\right) + 2.9\) (period \(12\text{ h}\), high tide at \(t = 0, 12, 24\)), a vessel requires water depth at least \(3.75\text{ m}\). Solve \(1.7\cos\left(\frac{\pi t}{6}\right) + 2.9 = 3.75 \implies \cos\left(\frac{\pi t}{6}\right) = 0.5\). On \([0, 12]\), \(\frac{\pi t}{6} = \frac{\pi}{3}\) or \(\frac{5\pi}{3}\), giving \(t = 2\text{ h}\) and \(t = 10\text{ h}\). In the first 12 hours, depth stays \(\ge 3.75\text{ m}\) on \([0, 2]\) and \([10, 12]\) (total \(4\text{ h}\)). Across the full 24-hour day (two 12-hour cycles), total safe entry time is \(2 \times 4 = 8\text{ h}\) (from 12–2 am, 10 am–2 pm, and 10 pm–midnight).
+- **[Formula] Cycle-Symmetry Duration Identity:**
+  $$\Delta t_{\text{above}} = t_2 - t_1 = 2\left|t_{\text{peak}} - t_1\right| \quad \text{(symmetric about every crest and trough)}$$
+- **[Worked Example] Worked Example: Harbour Clearance Window Across 24 Hours:** Using \(D(t) = 1.7\cos\left(\frac{\pi t}{6}\right) + 2.9\) (period \(12\text{ h}\)), find how long depth stays at least \(3.75\text{ m}\) across \(24\text{ hours}\).
+  1. Solve boundary equation on \([0, 12]\):
+     $$
+     \begin{aligned}
+     1.7\cos\left(\frac{\pi t}{6}\right) + 2.9 &= 3.75 \\
+     \cos\left(\frac{\pi t}{6}\right) &= 0.5 \\
+     \frac{\pi t}{6} &= \frac{\pi}{3} \text{ or } \frac{5\pi}{3} \\
+     t &= 2\text{ h} \text{ or } t = 10\text{ h}
+     \end{aligned}
+     $$
+  2. Clearance per \(12\text{-h}\) cycle: \([0, 2]\) and \([10, 12]\) give \(2 + 2 = 4\text{ h}\)
+  3. Total across \(24\text{ h}\) (\(2\) cycles): \(2 \times 4 = 8\text{ hours}\) (12–2 am, 10 am–2 pm, 10 pm–midnight)
 
 ### Cases & Evidence
 - **Converting Calculator Radian Outputs to Exact Clock Time:** Multiply the fractional hour remainder by \(60\) to obtain minutes (e.g. \(t = 4.35\text{ h} = 4\text{ h } + 0.35 \times 60\text{ min} = 4\text{ h } 21\text{ min}\)), rather than reading \(.35\) as 35 minutes.

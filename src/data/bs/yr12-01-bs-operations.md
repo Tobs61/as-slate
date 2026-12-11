@@ -1,5 +1,5 @@
 ---
-coursePart: "HSC Topic 1: Operations"
+coursePart: "Year 12 · Topic 1: Operations"
 weighting: "25% of indicative course time"
 principalFocus: "The focus of this topic is the strategies for effective operations management in large businesses."
 themesAndChallenges:

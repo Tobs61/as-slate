@@ -1,5 +1,5 @@
 ---
-coursePart: "HSC Module 5: Advanced Mechanics"
+coursePart: "Year 12 · Module 5: Advanced Mechanics"
 weighting: "25% of Year 12 Physics course (30 indicative hours)"
 principalFocus: "Students develop an understanding of how motion in two dimensions, circular motion, and gravitational fields govern trajectories, orbits, and planetary systems using Newton’s laws and energy conservation."
 themesAndChallenges:
@@ -52,8 +52,21 @@ Idealised projectile motion combines constant horizontal velocity with uniform d
 | Displacement | \(s_x = u_x t\). | \(s_y = u_y t - \tfrac{1}{2}gt^2\). |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Component Resolution & Rectilinear Equations:** \(u_x = u\cos\theta,\; u_y = u\sin\theta,\; s_x = u_x t,\; v_y = u_y + a_y t,\; s_y = u_y t + \tfrac{1}{2}a_y t^2,\; v_y^2 = u_y^2 + 2a_y s_y\) (with \(a_y = -9.8\text{ m s}^{-2}\))
-- **[Worked Example] Worked Example: Resolving Initial Launch Velocity:** Ball launched at \(u = 20.0\text{ m s}^{-1}\) at \(\theta = 30^\circ\) above horizontal: \(u_x = 20.0\cos 30^\circ = 17.3\text{ m s}^{-1}\) (constant); \(u_y = 20.0\sin 30^\circ = 10.0\text{ m s}^{-1}\) upward. At the apex, \(v_y = 0\) while speed is \(17.3\text{ m s}^{-1}\).
+- **[Formula] Component Resolution & Rectilinear Equations:**
+  $$
+  \begin{aligned}
+  u_x &= u\cos\theta \\
+  u_y &= u\sin\theta \\
+  s_x &= u_x t \\
+  v_y &= u_y + a_y t \qquad (a_y = -9.8\text{ m s}^{-2}) \\
+  s_y &= u_y t + \tfrac{1}{2}a_y t^2 \\
+  v_y^2 &= u_y^2 + 2a_y s_y
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Resolving Initial Launch Velocity:** A ball is launched at \(u = 20.0\text{ m s}^{-1}\) at \(\theta = 30^\circ\) above horizontal.
+  1. Horizontal component: \(u_x = 20.0\cos 30^\circ = 17.3\text{ m s}^{-1}\) (stays constant)
+  2. Vertical component: \(u_y = 20.0\sin 30^\circ = 10.0\text{ m s}^{-1}\) upward
+  3. Velocity at the apex: \(v_y = 0\text{ m s}^{-1}\), leaving purely horizontal speed \(17.3\text{ m s}^{-1}\)
 
 ### Cases & Evidence
 - **Galileo’s Drop-and-Launch Demonstration:** A ball dropped vertically and an identical ball fired horizontally from the same height hit level ground simultaneously because vertical acceleration is identical.
@@ -95,8 +108,20 @@ Setting vertical velocity or displacement conditions to zero yields closed-form 
 | \(\theta = 60^\circ\) | Longer flight time; higher apex than \(30^\circ\). | Identical range to \(30^\circ\): \(0.866\frac{u^2}{g}\). |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Symmetrical Projectile Formulas (Level Ground):** $$t_{\text{peak}} = \frac{u\sin\theta}{g}, \quad T = \frac{2u\sin\theta}{g}, \quad H = \frac{u^2\sin^2\theta}{2g}, \quad R = \frac{u^2\sin 2\theta}{g}$$
-- **[Worked Example] Worked Example: Flight Time, Height & Level Range:** Launched at \(u = 25.0\text{ m s}^{-1}\), \(\theta = 40^\circ\) from level ground (\(g = 9.8\text{ m s}^{-2}\)): \(u_y = 25.0\sin 40^\circ = 16.07\text{ m s}^{-1}\); \(T = \frac{2(16.07)}{9.8} = 3.28\text{ s}\); \(H = \frac{16.07^2}{2(9.8)} = 13.2\text{ m}\); \(R = (25.0\cos 40^\circ)\times 3.280 = 62.8\text{ m}\).
+- **[Formula] Symmetrical Projectile Formulas (Level Ground):**
+  $$
+  \begin{aligned}
+  t_{\text{peak}} &= \frac{u\sin\theta}{g} \\
+  T &= \frac{2u\sin\theta}{g} \\
+  H &= \frac{u^2\sin^2\theta}{2g} \\
+  R &= \frac{u^2\sin 2\theta}{g}
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Flight Time, Height & Level Range:** Launched at \(u = 25.0\text{ m s}^{-1}\), \(\theta = 40^\circ\) from level ground (\(g = 9.8\text{ m s}^{-2}\)).
+  1. Vertical component: \(u_y = 25.0\sin 40^\circ = 16.07\text{ m s}^{-1}\)
+  2. Total time of flight: \(T = \frac{2(16.07)}{9.8} = 3.28\text{ s}\)
+  3. Maximum height: \(H = \frac{16.07^2}{2(9.8)} = 13.2\text{ m}\)
+  4. Horizontal range: \(R = (25.0\cos 40^\circ) \times 3.280 = 62.8\text{ m}\)
 
 ### Cases & Evidence
 - **Olympic Shot Put & Long Jump Launch Mechanics:** Level-ground theory predicts \(45^\circ\) maximum range, while elevated release height lowers the true biomechanical optimum slightly below \(45^\circ\).
@@ -131,8 +156,27 @@ When launch and landing heights differ, flight duration comes from solving the v
 - Impact Bearing Angle: Calculate angle below horizontal via \(\phi = \tan^{-1}\!\left(\frac{|v_y|}{v_x}\right)\).
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Asymmetrical Time & Final Velocity Formulas:** $$s_y = u_y t - \tfrac{1}{2}gt^2 \implies t = \frac{u_y \pm \sqrt{u_y^2 - 2gs_y}}{g}, \quad v = \sqrt{v_x^2 + v_y^2}, \quad \phi = \tan^{-1}\!\left(\frac{|v_y|}{v_x}\right)$$
-- **[Worked Example] Worked Example: Elevated Cliff Launch & Impact Vector:** Stone thrown at \(u = 15.0\text{ m s}^{-1}\), \(\theta = 20^\circ\) above horizontal from a \(45.0\text{ m}\) cliff: \(u_x = 14.10\text{ m s}^{-1}\), \(u_y = 5.13\text{ m s}^{-1}\). Solving \(-45.0 = 5.13t - 4.9t^2\) gives \(t = 3.599\text{ s}\). Range \(= 14.095 \times 3.599 = 50.7\text{ m}\). \(v_y = 5.13 - 9.8(3.599) = -30.14\text{ m s}^{-1} \implies v = \sqrt{14.10^2 + 30.14^2} = 33.3\text{ m s}^{-1}\) at \(64.9^\circ\) below horizontal.
+- **[Formula] Asymmetrical Time & Final Velocity Formulas:**
+  $$
+  \begin{aligned}
+  s_y &= u_y t - \tfrac{1}{2}gt^2 \\
+  t &= \frac{u_y \pm \sqrt{u_y^2 - 2gs_y}}{g} \\
+  v &= \sqrt{v_x^2 + v_y^2} \\
+  \phi &= \tan^{-1}\!\left(\frac{|v_y|}{v_x}\right)
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Elevated Cliff Launch & Impact Vector:** Stone thrown at \(u = 15.0\text{ m s}^{-1}\), \(\theta = 20^\circ\) above horizontal from a \(45.0\text{ m}\) cliff.
+  1. Resolve launch components:
+     \(u_x = 15.0\cos 20^\circ = 14.10\text{ m s}^{-1}\)
+     \(u_y = 15.0\sin 20^\circ = 5.13\text{ m s}^{-1}\)
+  2. Solve vertical displacement quadratic (\(-45.0 = 5.13t - 4.9t^2\)):
+     \(t = 3.599\text{ s}\) (discard negative root)
+  3. Horizontal range:
+     \(R = 14.095 \times 3.599 = 50.7\text{ m}\)
+  4. Final vertical velocity:
+     \(v_y = 5.13 - 9.8(3.599) = -30.14\text{ m s}^{-1}\)
+  5. Recombine velocity vector:
+     \(v = \sqrt{14.10^2 + 30.14^2} = 33.3\text{ m s}^{-1}\) at \(64.9^\circ\) below horizontal
 
 ### Cases & Evidence
 - **Horizontal Drops vs Elevated Angled Launches:** Horizontal release from height \(h\) gives impact speed \(\sqrt{u^2 + 2gh}\), identical in magnitude to any launch angle \(\theta\) from the same height by energy conservation.
@@ -167,8 +211,17 @@ Practical projectile investigations measure initial speed independently and comp
 - Reliability Practice: Repeat each launch angle at least five times, discard clear outliers, and average measurements.
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Linearised Range Validation Equation:** $$R = \left(\frac{u^2}{g}\right)\sin(2\theta) \implies \text{plotting } R \text{ vs } \sin(2\theta) \text{ gives gradient } m = \frac{u^2}{g}$$
-- **[Worked Example] Worked Example: Photogate & Carbon Paper Validation:** A steel ball (diameter \(20\text{ mm}\)) blocks a photogate for \(0.0080\text{ s} \implies u = \frac{0.020}{0.0080} = 2.50\text{ m s}^{-1}\). At \(\theta = 30^\circ\), predicted \(R = \frac{2.50^2\sin 60^\circ}{9.8} = 0.552\text{ m}\); five trials average \(0.541\text{ m}\) (\(2.0\%\) lower due to slight drag and barrel friction).
+- **[Formula] Linearised Range Validation Equation:**
+  $$
+  \begin{aligned}
+  R &= \left(\frac{u^2}{g}\right)\sin(2\theta) \\
+  \text{Gradient } m &= \frac{u^2}{g} \quad \text{(when plotting } R \text{ against } \sin(2\theta)\text{)}
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Photogate & Carbon Paper Validation:** A steel ball of diameter \(20\text{ mm}\) blocks a photogate for \(0.0080\text{ s}\) before launching at \(\theta = 30^\circ\).
+  1. Launch speed: \(u = \frac{0.020}{0.0080} = 2.50\text{ m s}^{-1}\)
+  2. Predicted range: \(R = \frac{2.50^2\sin 60^\circ}{9.8} = 0.552\text{ m}\)
+  3. Comparison: Five primary trials average \(0.541\text{ m}\) (\(2.0\%\) below prediction due to air drag and barrel friction)
 
 ### Cases & Evidence
 - **Ramp-and-Marble Horizontal Drop Experiment:** Measuring horizontal displacement across varying table heights \(h\) validates \(s_x \propto \sqrt{h}\) and confirms constant \(g = 9.8\text{ m s}^{-2}\) independently of horizontal speed.
@@ -210,8 +263,17 @@ Multi-step projectile problems resolve clearances over obstacles or moving targe
 | Impact Speed (\(\Delta y = 0\)) | Equals launch speed \(u\). | Strictly less than launch speed \(u\). |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Trajectory Equation y(x) Without Time:** $$y(x) = x\tan\theta - \frac{g x^2}{2u^2\cos^2\theta}$$
-- **[Worked Example] Worked Example: Clearing a Stadium Fence:** Ball kicked at \(u = 24.0\text{ m s}^{-1}\), \(\theta = 42^\circ\) toward a \(3.0\text{ m}\) high wall \(45.0\text{ m}\) away: \(u_x = 17.84\text{ m s}^{-1}\), \(u_y = 16.06\text{ m s}^{-1}\). Arrival time \(t = \frac{45.0}{17.836} = 2.523\text{ s}\). Height \(y = 16.059(2.523) - 4.9(2.523)^2 = 9.33\text{ m} \implies\) clears the \(3.0\text{ m}\) wall by \(6.33\text{ m}\).
+- **[Formula] Trajectory Equation y(x) Without Time:**
+  $$y(x) = x\tan\theta - \frac{g x^2}{2u^2\cos^2\theta}$$
+- **[Worked Example] Worked Example: Clearing a Stadium Fence:** A ball is kicked at \(u = 24.0\text{ m s}^{-1}\), \(\theta = 42^\circ\) toward a \(3.0\text{ m}\) high wall \(45.0\text{ m}\) away.
+  1. Resolve initial velocity:
+     \(u_x = 24.0\cos 42^\circ = 17.84\text{ m s}^{-1}\)
+     \(u_y = 24.0\sin 42^\circ = 16.06\text{ m s}^{-1}\)
+  2. Time to reach wall:
+     \(t = \frac{45.0}{17.836} = 2.523\text{ s}\)
+  3. Height at wall:
+     \(y = 16.059(2.523) - 4.9(2.523)^2 = 9.33\text{ m}\)
+  4. Clearance: Clears the \(3.0\text{ m}\) wall by \(6.33\text{ m}\)
 
 ### Cases & Evidence
 - **Golf Ball Dimples & Shuttlecock Drag:** High-drag shuttlecocks decelerate horizontally into an almost vertical drop, whereas golf ball dimples trip turbulent boundary layers to cut drag and extend range.
@@ -255,8 +317,19 @@ Objects in uniform circular motion travel at constant scalar speed yet accelerat
 | Centripetal Acceleration | \(a_c\; (\text{m s}^{-2})\) | \(a_c = \frac{v^2}{r} = r\omega^2 = \frac{4\pi^2 r}{T^2}\) (inward). |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Uniform Circular Kinematics Formulas:** $$\omega = \frac{\Delta\theta}{t} = \frac{2\pi}{T}, \quad v = \frac{2\pi r}{T} = r\omega, \quad a_c = \frac{v^2}{r} = r\omega^2 = \frac{4\pi^2 r}{T^2}$$
-- **[Worked Example] Worked Example: Centrifuge Angular & Centripetal Calculation:** Sample spins at \(3000\text{ rpm}\) (\(50\text{ Hz} \implies T = 0.020\text{ s}\)) at radius \(r = 0.12\text{ m}\): \(\omega = \frac{2\pi}{0.020} = 314\text{ rad s}^{-1}\); \(v = r\omega = 0.12 \times 314.2 = 37.7\text{ m s}^{-1}\); \(a_c = \frac{37.70^2}{0.12} = 1.18 \times 10^4\text{ m s}^{-2}\) inward.
+- **[Formula] Uniform Circular Kinematics Formulas:**
+  $$
+  \begin{aligned}
+  \omega &= \frac{\Delta\theta}{t} = \frac{2\pi}{T} \\
+  v &= \frac{2\pi r}{T} = r\omega \\
+  a_c &= \frac{v^2}{r} = r\omega^2 = \frac{4\pi^2 r}{T^2}
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Centrifuge Angular & Centripetal Calculation:** A sample spins at \(3000\text{ rpm}\) (\(50\text{ Hz}\)) at radius \(r = 0.12\text{ m}\).
+  1. Period: \(T = \frac{1}{50} = 0.020\text{ s}\)
+  2. Angular velocity: \(\omega = \frac{2\pi}{0.020} = 314\text{ rad s}^{-1}\)
+  3. Tangential speed: \(v = r\omega = 0.12 \times 314.2 = 37.7\text{ m s}^{-1}\)
+  4. Centripetal acceleration: \(a_c = \frac{37.70^2}{0.12} = 1.18 \times 10^4\text{ m s}^{-2}\) inward
 
 ### Cases & Evidence
 - **Ultracentrifuge Separation & Merry-Go-Round Kinematics:** Points at twice the radius share the same angular velocity \(\omega\) yet experience double the tangential speed \(v\) and double the centripetal acceleration \(r\omega^2\).
@@ -291,8 +364,18 @@ Centripetal force \(F_c = \frac{mv^2}{r}\) is the net radial force required to s
 - Linearisation Validation: Plotting \(v^2\) against hanging force \(Mg\) yields a straight line of gradient \(\frac{r}{m}\).
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Centripetal Force & Whirling Bung Equations:** $$F_c = \frac{mv^2}{r} = mr\omega^2 = \frac{4\pi^2 mr}{T^2}, \qquad Mg = \frac{4\pi^2 mr}{T^2} \implies T^2 = \left(\frac{4\pi^2 m}{Mg}\right)r$$
-- **[Worked Example] Worked Example: Linearising Whirling Bung Data:** A \(0.050\text{ kg}\) bung spins at \(r = 0.60\text{ m}\) held by a \(0.20\text{ kg}\) hanging mass (\(Mg = 1.96\text{ N}\)): expected \(v = \sqrt{\frac{F_c r}{m}} = \sqrt{\frac{1.96\times 0.60}{0.050}} = 4.85\text{ m s}^{-1}\) and period \(T = \frac{2\pi(0.60)}{4.850} = 0.78\text{ s}\).
+- **[Formula] Centripetal Force & Whirling Bung Equations:**
+  $$
+  \begin{aligned}
+  F_c &= \frac{mv^2}{r} = mr\omega^2 = \frac{4\pi^2 mr}{T^2} \\
+  Mg &= \frac{4\pi^2 mr}{T^2} \\
+  T^2 &= \left(\frac{4\pi^2 m}{Mg}\right)r
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Linearising Whirling Bung Data:** A \(0.050\text{ kg}\) bung spins at \(r = 0.60\text{ m}\) held by a \(0.20\text{ kg}\) hanging mass.
+  1. Tension supplied: \(F_c = Mg = 0.20 \times 9.8 = 1.96\text{ N}\)
+  2. Expected speed: \(v = \sqrt{\frac{F_c r}{m}} = \sqrt{\frac{1.96 \times 0.60}{0.050}} = 4.85\text{ m s}^{-1}\)
+  3. Orbital period: \(T = \frac{2\pi(0.60)}{4.850} = 0.78\text{ s}\)
 
 ### Cases & Evidence
 - **Glass-Tube & String Centripetal Apparatus:** Marking a paperclip just below the glass tube maintains constant radius \(r\) while friction at the tube lip introduces slight systematic scatter.
@@ -334,8 +417,22 @@ Flat circular bends rely solely on static tyre friction for inward acceleration,
 | Vertical Loop (Bottom) | \(T - mg = \frac{mv^2}{r}\). | Net upward force: \(T = \frac{mv^2}{r} + mg\) (max tension). |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Flat Bend & Conical Pendulum Formulas:** $$v_{\max} = \sqrt{\mu_s g r}, \qquad T\cos\theta = mg, \quad T\sin\theta = \frac{mv^2}{r}, \quad v = \sqrt{rg\tan\theta}\; (r = L\sin\theta)$$
-- **[Worked Example] Worked Example: Flat Corner Limit & Conical Pendulum:** Car on flat \(r = 80\text{ m}\) bend with \(\mu_s = 0.65\): \(v_{\max} = \sqrt{0.65 \times 9.8 \times 80} = 22.6\text{ m s}^{-1}\) (\(81.3\text{ km h}^{-1}\)). Conical pendulum (\(m = 0.40\text{ kg}\), \(\theta = 30^\circ\) to vertical): \(T = \frac{mg}{\cos 30^\circ} = \frac{3.92}{0.866} = 4.53\text{ N}\); \(F_c = T\sin 30^\circ = 2.26\text{ N}\).
+- **[Formula] Flat Bend & Conical Pendulum Formulas:**
+  $$
+  \begin{aligned}
+  v_{\max} &= \sqrt{\mu_s g r} \\
+  T\cos\theta &= mg \\
+  T\sin\theta &= \frac{mv^2}{r} \\
+  v &= \sqrt{rg\tan\theta} \qquad (r = L\sin\theta)
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Flat Corner Limit & Conical Pendulum:** Find the cornering limit for a car on a flat \(r = 80\text{ m}\) bend (\(\mu_s = 0.65\)), and forces on a conical pendulum (\(m = 0.40\text{ kg}\), \(\theta = 30^\circ\)).
+  1. Flat bend maximum speed:
+     \(v_{\max} = \sqrt{0.65 \times 9.8 \times 80} = 22.6\text{ m s}^{-1} \quad (81.3\text{ km h}^{-1})\)
+  2. Conical pendulum tension:
+     \(T = \frac{mg}{\cos 30^\circ} = \frac{0.40 \times 9.8}{0.866} = 4.53\text{ N}\)
+  3. Centripetal force:
+     \(F_c = T\sin 30^\circ = 2.26\text{ N}\) inward
 
 ### Cases & Evidence
 - **Hammer Throw & Wet Roundabout Skid Dynamics:** If tyre static friction saturates on an icy bend or a hammer-thrower releases the wire, net radial force drops to zero and the mass continues tangentially.
@@ -376,8 +473,19 @@ Tilting a curved road inward rotates the normal reaction force so its horizontal
 | \(v < \sqrt{rg\tan\theta}\) | Acts up the incline (outward). | Prevents vehicle sliding down toward inner kerb. |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Banked Track Design Speed Equations:** $$N\cos\theta = mg, \quad N\sin\theta = \frac{mv^2}{r} \implies v_{\text{design}} = \sqrt{rg\tan\theta}, \quad N = \frac{mg}{\cos\theta} > mg$$
-- **[Worked Example] Worked Example: Velodrome Banking Angle:** Velodrome curve of radius \(r = 25.0\text{ m}\) designed for cyclists at \(v = 18.0\text{ m s}^{-1}\) without friction: \(\tan\theta = \frac{18.0^2}{25.0\times 9.8} = \frac{324}{245} = 1.322 \implies \theta = \tan^{-1}(1.322) = 52.9^\circ\).
+- **[Formula] Banked Track Design Speed Equations:**
+  $$
+  \begin{aligned}
+  N\cos\theta &= mg \\
+  N\sin\theta &= \frac{mv^2}{r} \\
+  v_{\text{design}} &= \sqrt{rg\tan\theta} \\
+  N &= \frac{mg}{\cos\theta} > mg
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Velodrome Banking Angle:** Find the frictionless banking angle for a velodrome curve of radius \(r = 25.0\text{ m}\) at \(v = 18.0\text{ m s}^{-1}\).
+  1. Rearrange design speed equation: \(\tan\theta = \frac{v^2}{rg}\)
+  2. Substitute values: \(\tan\theta = \frac{18.0^2}{25.0 \times 9.8} = \frac{324}{245} = 1.322\)
+  3. Solve for angle: \(\theta = \tan^{-1}(1.322) = 52.9^\circ\)
 
 ### Cases & Evidence
 - **Anna Meares Velodrome & Highway Superelevation:** Steeply banked timber cycling tracks (\(\sim 42^\circ\text{–}50^\circ\)) let riders corner above \(65\text{ km h}^{-1}\) relying primarily on normal force \(N\sin\theta\) rather than narrow tyre friction.
@@ -411,8 +519,18 @@ Because centripetal force always acts perpendicular to instantaneous tangential 
 - Elliptical Orbit Work: Non-perpendicular gravity speeds planets up toward perihelion while conserving total mechanical energy.
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Work & Kinetic Energy in Circular Motion:** $$W = F_\parallel s = F_c s\cos 90^\circ = 0\text{ J} \implies \Delta K = W_{\text{net}} = 0\text{ J}, \quad K = \tfrac{1}{2}mv^2 = \text{constant}$$
-- **[Worked Example] Worked Example: Satellite in Perfectly Circular Orbit:** A \(500\text{ kg}\) satellite orbits Earth at constant radius with \(F_g = 4100\text{ N}\) and \(v = 7600\text{ m s}^{-1}\). Over one \(4.0 \times 10^7\text{ m}\) orbit, \(\vec{F}_g \perp \vec{v}\) everywhere so \(W = 4100 \times 4.0\times 10^7 \times \cos 90^\circ = 0\text{ J}\) and \(K\) stays \(1.44 \times 10^{10}\text{ J}\).
+- **[Formula] Work & Kinetic Energy in Circular Motion:**
+  $$
+  \begin{aligned}
+  W &= F_\parallel s = F_c s\cos 90^\circ = 0\text{ J} \\
+  \Delta K &= W_{\text{net}} = 0\text{ J} \\
+  K &= \tfrac{1}{2}mv^2 = \text{constant}
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Satellite in Perfectly Circular Orbit:** A \(500\text{ kg}\) satellite orbits Earth at constant radius with \(F_g = 4100\text{ N}\), \(v = 7600\text{ m s}^{-1}\), and circumference \(4.0 \times 10^7\text{ m}\).
+  1. Force-displacement angle: \(\vec{F}_g \perp \vec{v}\) at every instant (\(\theta = 90^\circ\))
+  2. Work over one orbit: \(W = 4100 \times (4.0 \times 10^7) \times \cos 90^\circ = 0\text{ J}\)
+  3. Kinetic energy: Remains constant at \(K = \tfrac{1}{2}(500)(7600)^2 = 1.44 \times 10^{10}\text{ J}\)
 
 ### Cases & Evidence
 - **Circular Planetary Orbits vs Eccentric Comets:** A circular satellite maintains constant speed and zero gravitational work, whereas Halley’s Comet exchanges potential and kinetic energy as gravity has a tangential component.
@@ -453,8 +571,17 @@ Torque measures the turning effect of a force about a pivot axis, equalling the 
 | SI Unit Convention | Newton-metre (\(\text{N m}\)): never write Joules. | Joule (\(\text{J} = \text{N m}\)). |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Applied Torque & Static Equilibrium Formulas:** $$\tau = r_\perp F = rF\sin\theta\; (\text{N m}), \qquad \Sigma F_x = 0,\; \Sigma F_y = 0,\; \Sigma\tau_{\text{ACW}} = \Sigma\tau_{\text{CW}}$$
-- **[Worked Example] Worked Example: Angled Spanner & Balanced Beam:** A mechanic pulls a \(0.35\text{ m}\) spanner with \(120\text{ N}\) at \(\theta = 60^\circ\) to the handle: \(\tau = 0.35 \times 120 \times \sin 60^\circ = 36.4\text{ N m}\). To match \(36.4\text{ N m}\) at \(90^\circ\), required force drops to \(F = \frac{36.37}{0.35} = 104\text{ N}\).
+- **[Formula] Applied Torque & Static Equilibrium Formulas:**
+  $$
+  \begin{aligned}
+  \tau &= r_\perp F = rF\sin\theta \quad (\text{N m}) \\
+  \Sigma F_x &= 0, \quad \Sigma F_y = 0 \\
+  \Sigma\tau_{\text{ACW}} &= \Sigma\tau_{\text{CW}}
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Angled Spanner & Balanced Beam:** A mechanic pulls a \(0.35\text{ m}\) spanner with \(120\text{ N}\) at \(\theta = 60^\circ\) to the handle.
+  1. Applied torque: \(\tau = 0.35 \times 120 \times \sin 60^\circ = 36.4\text{ N m}\)
+  2. Minimum perpendicular force for equal torque (\(\theta = 90^\circ\)): \(F = \frac{36.37}{0.35} = 104\text{ N}\)
 
 ### Cases & Evidence
 - **Door Handles, Spanners & Electric Motor Armatures:** Door handles sit at the far edge to maximise \(r\), while DC motors orient coil currents perpendicular to magnetic fields (\(\theta = 90^\circ\)) for peak torque.
@@ -486,8 +613,23 @@ Every pair of masses in the universe attracts each other with equal and opposite
 - Action-Reaction Symmetry: By Newton’s Third Law, Earth pulls the Moon with the exact same force magnitude the Moon exerts on Earth.
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Newton’s Law of Universal Gravitation:** $$F = \frac{G M m}{r^2}, \qquad G = 6.67 \times 10^{-11}\text{ N m}^2\text{ kg}^{-2}, \qquad r = R_{\text{body}} + h$$
-- **[Worked Example] Worked Example: Earth–Satellite Gravitational Force:** A \(1200\text{ kg}\) satellite orbits \(600\text{ km}\) above Earth (\(M_E = 6.0 \times 10^{24}\text{ kg}\), \(R_E = 6.37 \times 10^6\text{ m}\)): \(r = 6.37\times 10^6 + 0.60\times 10^6 = 6.97 \times 10^6\text{ m}\). \(F = \frac{6.67\times 10^{-11} \times 6.0\times 10^{24} \times 1200}{(6.97\times 10^6)^2} = 9.89 \times 10^3\text{ N}\).
+- **[Formula] Newton’s Law of Universal Gravitation:**
+  $$
+  \begin{aligned}
+  F &= \frac{G M m}{r^2} \\
+  G &= 6.67 \times 10^{-11}\text{ N m}^2\text{ kg}^{-2} \\
+  r &= R_{\text{body}} + h
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Earth–Satellite Gravitational Force:** A \(1200\text{ kg}\) satellite orbits \(600\text{ km}\) above Earth (\(M_E = 6.0 \times 10^{24}\text{ kg}\), \(R_E = 6.37 \times 10^6\text{ m}\)).
+  1. Centre-to-centre separation: \(r = 6.37 \times 10^6 + 0.60 \times 10^6 = 6.97 \times 10^6\text{ m}\)
+  2. Universal gravitation force:
+     $$
+     \begin{aligned}
+     F &= \frac{6.67 \times 10^{-11} \times 6.0 \times 10^{24} \times 1200}{(6.97 \times 10^6)^2} \\
+     &= 9.89 \times 10^3\text{ N}
+     \end{aligned}
+     $$
 
 ### Cases & Evidence
 - **Cavendish Torsion Balance Experiment (1798):** Measured tiny horizontal gravitational twists between lead spheres in a lab to determine \(G\) and effectively weigh Earth for the first time.
@@ -528,8 +670,22 @@ Gravitational field strength \(g = \frac{GM}{r^2}\) equals the gravitational for
 | Jupiter | \(317.8\,M_E,\; 11.2\,R_E\). | \(24.8\text{ m s}^{-2}\) (\(\sim 2.53\times\) Earth gravity). |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Gravitational Field Strength Formulas:** $$g = \frac{F}{m} = \frac{GM}{r^2}\; (\text{N kg}^{-1}\text{ or m s}^{-2}), \qquad \frac{g_2}{g_1} = \left(\frac{r_1}{r_2}\right)^2 = \left(\frac{R}{R+h}\right)^2$$
-- **[Worked Example] Worked Example: Gravity Aboard the International Space Station:** At ISS altitude \(h = 408\text{ km}\) (\(R_E = 6371\text{ km}\), \(g_0 = 9.80\text{ m s}^{-2}\)): \(r = 6371 + 408 = 6779\text{ km}\). \(g_{\text{ISS}} = 9.80 \times \left(\frac{6371}{6779}\right)^2 = 8.66\text{ m s}^{-2}\) (\(\sim 88.3\%\) of surface gravity).
+- **[Formula] Gravitational Field Strength Formulas:**
+  $$
+  \begin{aligned}
+  g &= \frac{F}{m} = \frac{GM}{r^2} \quad (\text{N kg}^{-1}\text{ or m s}^{-2}) \\
+  \frac{g_2}{g_1} &= \left(\frac{r_1}{r_2}\right)^2 = \left(\frac{R}{R+h}\right)^2
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Gravity Aboard the International Space Station:** Find gravitational field strength at ISS altitude \(h = 408\text{ km}\) (\(R_E = 6371\text{ km}\), \(g_0 = 9.80\text{ m s}^{-2}\)).
+  1. Total orbital radius: \(r = 6371 + 408 = 6779\text{ km}\)
+  2. Inverse-square scaling:
+     $$
+     \begin{aligned}
+     g_{\text{ISS}} &= 9.80 \times \left(\frac{6371}{6779}\right)^2 \\
+     &= 8.66\text{ m s}^{-2} \quad (\sim 88.3\%\text{ of } g_0)
+     \end{aligned}
+     $$
 
 ### Cases & Evidence
 - **GRACE-FO Satellite Gravimetry & Apparent Weightlessness:** Twin satellites map Earth’s subtle crust and ice-mass gravity variations while experiencing continuous free fall around Earth.
@@ -559,8 +715,24 @@ In circular orbit, universal gravity provides the exact centripetal force needed
 - Central Mass Measurement: Measuring any moon’s radius \(r\) and period \(T\) lets astronomers weigh the host planet \(M\).
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Circular Orbital Velocity & Period Formulas:** $$v_{\text{orb}} = \sqrt{\frac{GM}{r}} = \frac{2\pi r}{T}, \qquad T = 2\pi\sqrt{\frac{r^3}{GM}}, \qquad a_c = g = \frac{GM}{r^2}$$
-- **[Worked Example] Worked Example: Weighing Jupiter Using Io’s Orbit:** Jupiter’s moon Io orbits at \(r = 4.22 \times 10^8\text{ m}\) with period \(T = 1.528 \times 10^5\text{ s}\) (\(1.77\text{ days}\)). Orbital speed \(v = \frac{2\pi(4.22\times 10^8)}{1.528\times 10^5} = 1.74 \times 10^4\text{ m s}^{-1}\). Jupiter mass \(M = \frac{4\pi^2 r^3}{GT^2} = 1.90 \times 10^{27}\text{ kg}\).
+- **[Formula] Circular Orbital Velocity & Period Formulas:**
+  $$
+  \begin{aligned}
+  v_{\text{orb}} &= \sqrt{\frac{GM}{r}} = \frac{2\pi r}{T} \\
+  T &= 2\pi\sqrt{\frac{r^3}{GM}} \\
+  a_c &= g = \frac{GM}{r^2}
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Weighing Jupiter Using Io’s Orbit:** Jupiter’s moon Io orbits at \(r = 4.22 \times 10^8\text{ m}\) with period \(T = 1.528 \times 10^5\text{ s}\) (\(1.77\text{ days}\)).
+  1. Orbital speed: \(v = \frac{2\pi(4.22 \times 10^8)}{1.528 \times 10^5} = 1.74 \times 10^4\text{ m s}^{-1}\)
+  2. Jupiter mass from Kepler/Newton relation:
+     $$
+     \begin{aligned}
+     M &= \frac{4\pi^2 r^3}{G T^2} \\
+     &= \frac{4\pi^2 (4.22 \times 10^8)^3}{(6.67 \times 10^{-11})(1.528 \times 10^5)^2} \\
+     &= 1.90 \times 10^{27}\text{ kg}
+     \end{aligned}
+     $$
 
 ### Cases & Evidence
 - **Galilean Moons Weighing Jupiter & Exoplanet Transits:** Tracking orbital radius and period of moons or exoplanets directly reveals central body mass \(M\) without ever visiting the object.
@@ -603,8 +775,29 @@ Low Earth orbits deliver high-resolution imaging and low-latency communications 
 | Primary Uses | ISS, Earth observation, Starlink. | Foxtel/NBN Sky Muster comms, Himawari weather. |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Geostationary Radius Calculation:** $$r_{\text{GEO}} = \sqrt[3]{\frac{GM_E T^2}{4\pi^2}} \approx 4.22 \times 10^7\text{ m}\; (T = 86,164\text{ s}), \quad h_{\text{GEO}} \approx 35,800\text{ km}, \quad v_{\text{GEO}} \approx 3.07\text{ km s}^{-1}$$
-- **[Worked Example] Worked Example: Verifying Geostationary Altitude:** Using \(M_E = 6.0 \times 10^{24}\text{ kg}\), \(R_E = 6.37 \times 10^6\text{ m}\), \(T = 86,164\text{ s}\): \(r = \sqrt[3]{\frac{6.67\times 10^{-11} \times 6.0\times 10^{24} \times 86164^2}{4\pi^2}} = 4.222 \times 10^7\text{ m}\). Altitude \(h = 4.222\times 10^7 - 6.37\times 10^6 = 3.59 \times 10^7\text{ m}\) (\(35,850\text{ km}\); \(35,786\text{ km}\) using exact \(M_E = 5.972\times 10^{24}\text{ kg}\)).
+- **[Formula] Geostationary Radius Calculation:**
+  $$
+  \begin{aligned}
+  r_{\text{GEO}} &= \sqrt[3]{\frac{GM_E T^2}{4\pi^2}} \approx 4.22 \times 10^7\text{ m} \quad (T = 86,164\text{ s}) \\
+  h_{\text{GEO}} &= r_{\text{GEO}} - R_E \approx 35,800\text{ km} \\
+  v_{\text{GEO}} &= \frac{2\pi r_{\text{GEO}}}{T} \approx 3.07\text{ km s}^{-1}
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Verifying Geostationary Altitude:** Using \(M_E = 6.0 \times 10^{24}\text{ kg}\), \(R_E = 6.37 \times 10^6\text{ m}\), and \(T = 86,164\text{ s}\):
+  1. Compute orbital radius:
+     $$
+     \begin{aligned}
+     r &= \sqrt[3]{\frac{6.67 \times 10^{-11} \times 6.0 \times 10^{24} \times 86164^2}{4\pi^2}} \\
+     &= 4.222 \times 10^7\text{ m}
+     \end{aligned}
+     $$
+  2. Subtract Earth’s radius for altitude:
+     $$
+     \begin{aligned}
+     h &= 4.222 \times 10^7 - 6.37 \times 10^6 \\
+     &= 3.59 \times 10^7\text{ m} \quad (35,850\text{ km};\; 35,786\text{ km using } M_E = 5.972 \times 10^{24}\text{ kg})
+     \end{aligned}
+     $$
 
 ### Cases & Evidence
 - **Himawari-9 Weather & Starlink LEO Constellations:** Japan/Australia’s Himawari-9 stays parked at \(140.7^\circ\text{ E}\) GEO for continuous cyclone tracking, whereas Starlink deploys thousands of LEO satellites for low-latency internet.
@@ -642,8 +835,23 @@ Kepler’s three laws describe elliptical orbital paths, equal area sweeping dri
 | Total Mechanical Energy | Constant \(E = K + U\) throughout orbit. | Identical constant \(E = K + U\). |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Kepler’s Third Law (Newtonian Form):** $$\frac{r^3}{T^2} = \frac{GM}{4\pi^2}, \qquad \frac{r_1^3}{T_1^2} = \frac{r_2^3}{T_2^2}\; (\text{same central mass } M)$$
-- **[Worked Example] Worked Example: Comparing Mars and Earth Using Kepler’s 3rd Law:** Earth orbits the Sun at \(1.00\text{ AU}\) with \(T = 1.00\text{ yr}\). Mars has semi-major axis \(r = 1.524\text{ AU} \implies T_{\text{Mars}} = \sqrt{1.524^3} = \sqrt{3.540} = 1.88\text{ Earth years}\).
+- **[Formula] Kepler’s Third Law (Newtonian Form):**
+  $$
+  \begin{aligned}
+  \frac{r^3}{T^2} &= \frac{GM}{4\pi^2} \\
+  \frac{r_1^3}{T_1^2} &= \frac{r_2^3}{T_2^2} \qquad (\text{same central mass } M)
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Comparing Mars and Earth Using Kepler’s 3rd Law:** Earth orbits the Sun at \(r_1 = 1.00\text{ AU}\) with \(T_1 = 1.00\text{ yr}\); Mars has semi-major axis \(r_2 = 1.524\text{ AU}\).
+  1. Equate orbital ratios: \(\frac{r_2^3}{T_{\text{Mars}}^2} = \frac{1.00^3}{1.00^2} = 1\)
+  2. Solve for Mars period:
+     $$
+     \begin{aligned}
+     T_{\text{Mars}} &= \sqrt{1.524^3} \\
+     &= \sqrt{3.540} \\
+     &= 1.88\text{ Earth years}
+     \end{aligned}
+     $$
 
 ### Cases & Evidence
 - **Halley’s Comet & Mars’s Elliptical Orbit:** Gravity pulls obliquely along Halley’s elongated ellipse, accelerating it dramatically toward perihelion while conserving angular momentum \(L = mvr\sin\theta\) and total energy.
@@ -684,8 +892,17 @@ Setting zero gravitational potential energy at infinite separation makes all bou
 | Validity Domain | Near surface where \(h \ll R_{\text{planet}}\). | All distances \(r \ge R_{\text{planet}}\) out to infinity. |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Radial Gravitational Potential Energy:** $$U = -\frac{GMm}{r}, \qquad W = \Delta U = U_f - U_i = GMm\left(\frac{1}{r_i} - \frac{1}{r_f}\right)$$
-- **[Worked Example] Worked Example: Lifting a Satellite Payload:** Work to lift \(m = 500\text{ kg}\) from Earth’s surface (\(r_i = 6.37\times 10^6\text{ m}\)) to \(r_f = 1.274\times 10^7\text{ m}\) (\(2R_E\)): \(U_i = -3.14\times 10^{10}\text{ J}\); \(U_f = -1.57\times 10^{10}\text{ J}\); \(\Delta U = U_f - U_i = +1.57 \times 10^{10}\text{ J}\).
+- **[Formula] Radial Gravitational Potential Energy:**
+  $$
+  \begin{aligned}
+  U &= -\frac{GMm}{r} \\
+  W &= \Delta U = U_f - U_i = GMm\left(\frac{1}{r_i} - \frac{1}{r_f}\right)
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Lifting a Satellite Payload:** Find the work required to lift \(m = 500\text{ kg}\) from Earth’s surface (\(r_i = 6.37 \times 10^6\text{ m}\)) to \(r_f = 1.274 \times 10^7\text{ m}\) (\(2R_E\)).
+  1. Initial potential energy: \(U_i = -\frac{GMm}{r_i} = -3.14 \times 10^{10}\text{ J}\)
+  2. Final potential energy: \(U_f = -\frac{GMm}{2R_E} = -1.57 \times 10^{10}\text{ J}\)
+  3. Work added: \(\Delta U = U_f - U_i = (-1.57 \times 10^{10}) - (-3.14 \times 10^{10}) = +1.57 \times 10^{10}\text{ J}\)
 
 ### Cases & Evidence
 - **Rocket Staging & Gravity Well Diagrams:** Planetary gravity acts like an inverted potential funnel; climbing halfway out in radius (\(R_E\) to \(2R_E\)) already climbs half the total energy needed to reach infinity.
@@ -726,8 +943,29 @@ Escape velocity is the minimum unpowered launch speed required at radius \(r\) s
 | Earth Surface Value | \(\sim 7.9\text{ km s}^{-1}\) (ignoring air drag). | \(\sim 11.2\text{ km s}^{-1}\) (ignoring air drag). |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Escape Velocity Derivation & Ratio:** $$K_i + U_i = 0 \implies \tfrac{1}{2}mv_{\text{esc}}^2 - \frac{GMm}{r} = 0 \implies v_{\text{esc}} = \sqrt{\frac{2GM}{r}} = \sqrt{2gr} = \sqrt{2}\,v_{\text{orb}}$$
-- **[Worked Example] Worked Example: Earth & Moon Escape Speeds:** Earth (\(M = 6.0\times 10^{24}\text{ kg}\), \(R = 6.37\times 10^6\text{ m}\)): \(v_{\text{esc}} = \sqrt{\frac{2\times 6.67\times 10^{-11}\times 6.0\times 10^{24}}{6.37\times 10^6}} = 1.12\times 10^4\text{ m s}^{-1}\) (\(11.2\text{ km s}^{-1}\)). Moon (\(M = 7.35\times 10^{22}\text{ kg}\), \(R = 1.74\times 10^6\text{ m}\)): \(v_{\text{esc}} = 2.37\text{ km s}^{-1}\).
+- **[Formula] Escape Velocity Derivation & Ratio:**
+  $$
+  \begin{aligned}
+  K_i + U_i &= 0 \\
+  \tfrac{1}{2}mv_{\text{esc}}^2 - \frac{GMm}{r} &= 0 \\
+  v_{\text{esc}} &= \sqrt{\frac{2GM}{r}} = \sqrt{2gr} = \sqrt{2}\,v_{\text{orb}}
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Earth & Moon Escape Speeds:** Calculate escape velocity for Earth (\(M = 6.0\times 10^{24}\text{ kg}\), \(R = 6.37\times 10^6\text{ m}\)) and the Moon (\(M = 7.35\times 10^{22}\text{ kg}\), \(R = 1.74\times 10^6\text{ m}\)).
+  1. Earth escape speed:
+     $$
+     \begin{aligned}
+     v_{\text{esc, Earth}} &= \sqrt{\frac{2 \times 6.67 \times 10^{-11} \times 6.0 \times 10^{24}}{6.37 \times 10^6}} \\
+     &= 1.12 \times 10^4\text{ m s}^{-1} \quad (11.2\text{ km s}^{-1})
+     \end{aligned}
+     $$
+  2. Moon escape speed:
+     $$
+     \begin{aligned}
+     v_{\text{esc, Moon}} &= \sqrt{\frac{2 \times 6.67 \times 10^{-11} \times 7.35 \times 10^{22}}{1.74 \times 10^6}} \\
+     &= 2.37 \times 10^3\text{ m s}^{-1} \quad (2.37\text{ km s}^{-1})
+     \end{aligned}
+     $$
 
 ### Cases & Evidence
 - **Apollo 11 Lunar Module Liftoff vs Saturn V:** Because lunar escape speed is only \(2.37\text{ km s}^{-1}\) without air drag, the tiny Apollo ascent engine could lift astronauts directly back to lunar orbit.
@@ -769,8 +1007,20 @@ Total mechanical energy of a circular orbit equals \(E = -\frac{GMm}{2r}\), so c
 | Total Energy (\(E = K + U\)) | \(-\frac{GMm}{2r}\) | Increases (\(W_{\text{thrusters}} = \Delta E = +\tfrac{1}{2}\Delta U > 0\)). |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Circular Orbital Energy & Transfer Work Formulas:** $$K = \frac{GMm}{2r}, \quad U = -\frac{GMm}{r}, \quad E = -\frac{GMm}{2r} = -K = \tfrac{1}{2}U, \quad W = \Delta E = GMm\left(\frac{1}{2r_1} - \frac{1}{2r_2}\right)$$
-- **[Worked Example] Worked Example: Raising a 400 kg Satellite Orbit:** Shifting \(m = 400\text{ kg}\) from \(r_1 = 7.0\times 10^6\text{ m}\) to \(r_2 = 1.4\times 10^7\text{ m}\) around Earth (\(GM_E = 4.00\times 10^{14}\)): \(E_1 = -1.14\times 10^{10}\text{ J}\); \(E_2 = -5.71\times 10^9\text{ J}\). Thruster work \(W = \Delta E = +5.71 \times 10^9\text{ J}\), while \(K\) falls by \(5.71\times 10^9\text{ J}\) and \(U\) rises by \(1.14\times 10^{10}\text{ J}\).
+- **[Formula] Circular Orbital Energy & Transfer Work Formulas:**
+  $$
+  \begin{aligned}
+  K &= \frac{GMm}{2r} \\
+  U &= -\frac{GMm}{r} \\
+  E &= -\frac{GMm}{2r} = -K = \tfrac{1}{2}U \\
+  W &= \Delta E = GMm\left(\frac{1}{2r_1} - \frac{1}{2r_2}\right)
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Raising a 400 kg Satellite Orbit:** Shift \(m = 400\text{ kg}\) from \(r_1 = 7.0\times 10^6\text{ m}\) to \(r_2 = 1.4\times 10^7\text{ m}\) around Earth (\(GM_E = 4.00\times 10^{14}\)).
+  1. Initial total energy: \(E_1 = -\frac{4.00\times 10^{14} \times 400}{2(7.0\times 10^6)} = -1.14 \times 10^{10}\text{ J}\)
+  2. Final total energy: \(E_2 = -\frac{4.00\times 10^{14} \times 400}{2(1.4\times 10^7)} = -5.71 \times 10^9\text{ J}\)
+  3. Thruster work required: \(W = \Delta E = E_2 - E_1 = +5.71 \times 10^9\text{ J}\)
+  4. Energy trade-off: Kinetic energy \(K\) falls by \(5.71 \times 10^9\text{ J}\) while potential energy \(U\) rises by \(1.14 \times 10^{10}\text{ J}\)
 
 ### Cases & Evidence
 - **ISS Periodic Reboost Burns & Hohmann Transfers:** Progress and Cygnus spacecraft fire prograde thrusters periodically to inject positive \(\Delta E\) and counteract upper-atmosphere orbital decay.

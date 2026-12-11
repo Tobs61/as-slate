@@ -98,3 +98,8 @@
 .katex-display {
   margin: 0.35em 0;
 }
+
+.katex-left .katex-display,
+.katex-left .katex-display > .katex {
+  text-align: left;
+}

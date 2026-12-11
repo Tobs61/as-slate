@@ -42,11 +42,32 @@ An arithmetic sequence progresses by adding a fixed common difference \(d\) at e
 | First term \(a\), difference \(d\), target sum \(S_n\) | \(S_n = \frac{n}{2}[2a + (n - 1)d]\) | Leads to a quadratic in \(n\) when solving for number of terms |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Arithmetic Sequence & Series Identities:** $$T_n = a + (n - 1)d, \qquad S_n = \frac{n}{2}(a + l) = \frac{n}{2}\left[2a + (n - 1)d\right]$$
-- **[Worked Example] Worked Example: Solving a Quadratic Threshold for Arithmetic Sum:** An auditorium has \(18\) seats in the first row, \(21\) in the second, \(24\) in the third, and so on. Find the minimum number of rows needed to hold at least \(900\) seats. With \(a = 18\) and \(d = 3\), set \(S_n = \frac{n}{2}[36 + 3(n - 1)] \ge 900 \implies \frac{n(3n + 33)}{2} \ge 900 \implies n^2 + 11n - 600 \ge 0\). Solving \(n^2 + 11n - 600 = 0\) by the quadratic formula gives positive root \(n = \frac{-11 + \sqrt{2521}}{2} \approx 19.6\). Checking integers gives \(S_{19} = 855 < 900\) and \(S_{20} = 930 \ge 900\), so \(20\) rows are required.
+- **[Formula] Arithmetic Sequence & Series Identities:**
+  $$
+  \begin{aligned}
+  T_n &= a + (n - 1)d \\
+  S_n &= \frac{n}{2}(a + l) \\
+  &= \frac{n}{2}\left[2a + (n - 1)d\right]
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Solving a Quadratic Threshold for Arithmetic Sum:** An auditorium has \(18\) seats in the first row, \(21\) in the second, \(24\) in the third, and so on. Find the minimum number of rows needed to hold at least \(900\) seats.
+  1. Identify parameters: \(a = 18\), \(d = 3\), and require \(S_n \ge 900\).
+  2. Expand and rearrange the sum inequality:
+     $$
+     \begin{aligned}
+     \frac{n}{2}\left[36 + 3(n - 1)\right] &\ge 900 \\
+     \frac{n(3n + 33)}{2} &\ge 900 \\
+     n^2 + 11n - 600 &\ge 0
+     \end{aligned}
+     $$
+  3. Solve \(n^2 + 11n - 600 = 0\) by the quadratic formula for the positive root:
+     $$
+     n = \frac{-11 + \sqrt{2521}}{2} \approx 19.6
+     $$
+  4. Verify consecutive integer bounds: \(S_{19} = 855 < 900\) and \(S_{20} = 930 \ge 900\), so \(20\) rows are required.
 
 ### Cases & Evidence
-- **Inclusive Term Count \(n\):** When summing an arithmetic sequence from say \(12\) to \(96\) going up by \(4\), always solve \(12 + (n - 1)(4) = 96 \implies n = 22\) terms rather than guessing \(\frac{96 - 12}{4} = 21\)!
+- **Inclusive Term Count \(n\):** When summing an arithmetic sequence from \(12\) to \(96\) going up by \(4\), solve \(12 + (n - 1)(4) = 96 \implies n = 22\) terms rather than guessing \(\frac{96 - 12}{4} = 21\)!
 
 ### Non-Legal & Stakeholder Context
 - **[Framework] NESA HSC Reference Sheet Coverage:** Prints both \(T_n = a + (n - 1)d\) and the two forms of \(S_n\), while testing applied word contexts such as linear salary increments, straight-line depreciation, and seating tiers.
@@ -79,8 +100,37 @@ A geometric sequence scales each consecutive term by a constant common ratio \(r
 | \(\|r\| < 1\) (e.g. decay or negative \(r\)) | \(S_n = \frac{a(1 - r^n)}{1 - r}\) | Avoids double-negative cancellation slips cleanly |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Geometric Sequence & Finite Sum Identities:** $$T_n = a r^{n-1}, \qquad S_n = \frac{a(r^n - 1)}{r - 1} = \frac{a(1 - r^n)}{1 - r} \quad (r \neq 1)$$
-- **[Worked Example] Worked Example: Bouncing Ball Threshold and Finite Total Distance:** A ball reaches \(120\text{ cm}\) on its first upward bounce and rebounds to \(75\%\) of its previous height on every bounce. Find which bounce is first under \(10\text{ cm}\), and find the sum of its first \(8\) upward bounce heights. Solve \(T_n = 120(0.75)^{n-1} < 10 \implies (0.75)^{n-1} < \frac{1}{12}\). Taking logs and dividing by \(\ln(0.75) < 0\) reverses the sign: \(n - 1 > \frac{\ln(1/12)}{\ln(0.75)} \approx 8.64 \implies n > 9.64\), so the \(10\text{th}\) bounce is first under \(10\text{ cm}\). The first \(8\) upward bounce heights total \(S_8 = \frac{120(1 - 0.75^8)}{1 - 0.75} = 480(1 - 0.75^8) \approx 431.95\text{ cm}\).
+- **[Formula] Geometric Sequence & Finite Sum Identities:**
+  $$
+  \begin{aligned}
+  T_n &= a r^{n-1} \\
+  S_n &= \frac{a(r^n - 1)}{r - 1} \\
+  &= \frac{a(1 - r^n)}{1 - r} \quad (r \neq 1)
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Bouncing Ball Threshold and Finite Total Distance:** A ball reaches \(120\text{ cm}\) on its first upward bounce and rebounds to \(75\%\) of its previous height on every bounce. Find which bounce is first under \(10\text{ cm}\), and find the sum of its first \(8\) upward bounce heights.
+  1. Set up the threshold inequality with \(a = 120\) and \(r = 0.75\):
+     $$
+     \begin{aligned}
+     T_n = 120(0.75)^{n-1} &< 10 \\
+     (0.75)^{n-1} &< \frac{1}{12}
+     \end{aligned}
+     $$
+  2. Take logs and flip the inequality when dividing by \(\ln(0.75) < 0\):
+     $$
+     \begin{aligned}
+     n - 1 &> \frac{\ln(1/12)}{\ln(0.75)} \approx 8.64 \\
+     n &> 9.64
+     \end{aligned}
+     $$
+     So the \(10\text{th}\) bounce is first under \(10\text{ cm}\).
+  3. Sum the first \(8\) upward bounce heights:
+     $$
+     \begin{aligned}
+     S_8 &= \frac{120(1 - 0.75^8)}{1 - 0.75} \\
+     &= 480(1 - 0.75^8) \approx 431.95\text{ cm}
+     \end{aligned}
+     $$
 
 ### Cases & Evidence
 - **Arithmetic Mean vs Geometric Mean:** Given consecutive terms \(x, y, z\): arithmetic requires \(y - x = z - y \implies y = \frac{x + z}{2}\), whereas geometric requires \(\frac{y}{x} = \frac{z}{y} \implies y^2 = xz\).
@@ -117,8 +167,20 @@ When a geometric series shrinks in magnitude by a ratio strictly between \(-1\) 
 | \(\|r\| > 1\) (e.g. \(r = 1.05, \; -2\)) | \(\|r^n\| \to \infty\) | Diverges to \(\pm\infty\) (no limiting sum) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Infinite Geometric Limiting Sum:** $$S_\infty = \frac{a}{1 - r} \quad \text{provided } -1 < r < 1 \; (|r| < 1)$$
-- **[Worked Example] Worked Example: Expressing a Mixed Recurring Decimal as a Fraction:** Convert \(0.4\dot{2}\dot{7}\) into a simplified fraction using an infinite geometric series. Separate the non-repeating tenths digit from the repeating `27` blocks: \(0.4\dot{2}\dot{7} = 0.4 + \left(0.027 + 0.00027 + 0.0000027 + \dots\right)\). The bracketed tail is a GP with \(a = 0.027 = \frac{27}{1000}\) and \(r = 0.01 = \frac{1}{100}\) (\(|r| < 1\)), giving \(S_\infty = \frac{27/1000}{1 - 1/100} = \frac{27}{990} = \frac{3}{110}\). Adding \(\frac{4}{10} = \frac{44}{110}\) yields \(\frac{47}{110}\).
+- **[Formula] Infinite Geometric Limiting Sum:**
+  $$S_\infty = \frac{a}{1 - r} \quad \text{provided } -1 < r < 1 \; (|r| < 1)$$
+- **[Worked Example] Worked Example: Expressing a Mixed Recurring Decimal as a Fraction:** Convert \(0.4\dot{2}\dot{7}\) into a simplified fraction using an infinite geometric series.
+  1. Separate the non-repeating tenths digit from the repeating \(27\) blocks:
+     $$0.4\dot{2}\dot{7} = 0.4 + \left(0.027 + 0.00027 + 0.0000027 + \dots\right)$$
+  2. Evaluate the bracketed tail with \(a = 0.027 = \frac{27}{1000}\) and \(r = 0.01 = \frac{1}{100}\) (\(|r| < 1\)):
+     $$
+     \begin{aligned}
+     S_\infty &= \frac{27/1000}{1 - 1/100} \\
+     &= \frac{27}{990} = \frac{3}{110}
+     \end{aligned}
+     $$
+  3. Add the non-repeating prefix:
+     $$0.4\dot{2}\dot{7} = \frac{4}{10} + \frac{3}{110} = \frac{44 + 3}{110} = \frac{47}{110}$$
 
 ### Cases & Evidence
 - **Total Vertical Distance of an Infinitely Bouncing Ball:** When dropped from height \(H\) and rebounding to \(rH\), remember the *initial drop \(H\)* happens **once**, whereas every subsequent rebound travels **twice** (up and down): \(D = H + 2 \cdot \frac{rH}{1 - r}\).
@@ -157,8 +219,21 @@ Compound interest and declining-balance depreciation are geometric progressions 
 | Straight-Line Depreciation | \(S = V_0 - Dn\) | Loses identical dollar amount \(D\) annually; hits \(0\) at \(n = \frac{V_0}{D}\) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Compound Growth & Declining-Balance Decay:** $$FV = PV(1 + r)^n, \qquad S = V_0(1 - r)^n, \qquad r_{\text{eff}} = \left(1 + \frac{r_{\text{nom}}}{k}\right)^k - 1$$
-- **[Worked Example] Worked Example: Effect of Compounding Frequency on Returns:** Calculate the future value of \(\$10\,000\) invested for \(3\) years at \(6\%\text{ p.a.}\) compounded (a) annually, (b) monthly, and (c) daily. Annually (\(n = 3, r = 0.06\)): \(10\,000(1.06)^3 = \$11\,910.16\). Monthly (\(n = 36, r = 0.005\)): \(10\,000(1.005)^{36} \approx \$11\,966.81\). Daily (\(n = 1095, r = \frac{0.06}{365}\)): \(10\,000\left(1 + \frac{0.06}{365}\right)^{1095} \approx \$11\,972.00\).
+- **[Formula] Compound Growth & Declining-Balance Decay:**
+  $$
+  \begin{aligned}
+  FV &= PV(1 + r)^n \\
+  S &= V_0(1 - r)^n \\
+  r_{\text{eff}} &= \left(1 + \frac{r_{\text{nom}}}{k}\right)^k - 1
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Effect of Compounding Frequency on Returns:** Calculate the future value of \(\$10\,000\) invested for \(3\) years at \(6\%\text{ p.a.}\) compounded (a) annually, (b) monthly, and (c) daily.
+  1. Annually (\(n = 3\), \(r = 0.06\)):
+     $$FV = 10\,000(1.06)^3 = \$11\,910.16$$
+  2. Monthly (\(n = 36\), \(r = 0.005\)):
+     $$FV = 10\,000(1.005)^{36} \approx \$11\,966.81$$
+  3. Daily (\(n = 1095\), \(r = \frac{0.06}{365}\)):
+     $$FV = 10\,000\left(1 + \frac{0.06}{365}\right)^{1095} \approx \$11\,972.00$$
 
 ### Cases & Evidence
 - **Mid-Term Interest Rate Changes:** When an interest rate changes after \(3\) years inside a \(7\)-year investment, compute the intermediate balance at Year \(3\) first, then compound that *new principal* for the remaining \(4\) years: \(PV(1 + r_1)^{n_1}(1 + r_2)^{n_2}\).
@@ -194,8 +269,25 @@ Annuities accumulate by compounding every regular deposit separately according t
 | End of each period (Ordinary Annuity) | \(n-1, \, n-2, \, \dots, \, 1, \, 0\) | \(a = M\) | \(M\left[\frac{(1 + r)^n - 1}{r}\right]\) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Superannuation Series Expansion (Start-of-Period):** $$A_n = M(1+r)\left[1 + (1+r) + \dots + (1+r)^{n-1}\right] = M(1+r)\left[\frac{(1+r)^n - 1}{r}\right]$$
-- **[Worked Example] Worked Example: Quarterly Superannuation Fund From First Principles:** Clara deposits \(\$2500\) at the *start* of every quarter into a superannuation account earning \(8\%\text{ p.a.}\) compounded quarterly for \(10\) years. With \(r = \frac{0.08}{4} = 0.02\) and \(n = 40\) quarters, her first deposit grows to \(2500(1.02)^{40}\) and her \(40\text{th}\) deposit grows to \(2500(1.02)^1\). Summing in reverse order as a GP with \(a = 2500(1.02)\), ratio \(1.02\), and \(40\) terms gives \(A_{40} = \frac{2500(1.02)(1.02^{40} - 1)}{0.02} = 127\,500(1.02^{40} - 1) \approx \$154\,025.06\).
+- **[Formula] Superannuation Series Expansion (Start-of-Period):**
+  $$
+  \begin{aligned}
+  A_n &= M(1+r)\left[1 + (1+r) + \dots + (1+r)^{n-1}\right] \\
+  &= M(1+r)\left[\frac{(1+r)^n - 1}{r}\right]
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Quarterly Superannuation Fund From First Principles:** Clara deposits \(\$2500\) at the *start* of every quarter into a superannuation account earning \(8\%\text{ p.a.}\) compounded quarterly for \(10\) years.
+  1. Convert to quarterly parameters: \(r = \frac{0.08}{4} = 0.02\) and \(n = 10 \times 4 = 40\) quarters.
+  2. Track deposit balances from first principles (first deposit grows \(40\) times, \(40\text{th}\) grows once):
+     $$A_{40} = 2500(1.02)^{40} + 2500(1.02)^{39} + \dots + 2500(1.02)^1$$
+  3. Sum in reverse order as a GP with \(a = 2500(1.02)\), ratio \(1.02\), and \(40\) terms:
+     $$
+     \begin{aligned}
+     A_{40} &= \frac{2500(1.02)\left(1.02^{40} - 1\right)}{0.02} \\
+     &= 127\,500\left(1.02^{40} - 1\right) \\
+     &\approx \$154\,025.06
+     \end{aligned}
+     $$
 
 ### Cases & Evidence
 - **Mid-Stream Contribution Increases or Pauses:** If contributions double after year \(5\) or pause entirely for the final \(3\) years, evaluate the annuity series at the change point and compound that balance onward while starting a new series (or zero series) for Phase 2.
@@ -232,8 +324,31 @@ In a reducing-balance loan, interest compounds on the *remaining* unpaid princip
 | Final fractional payment | Find integer \(n\) with \(A_n > 0\) then compute \(A_n(1 + r)\) | Exact dollar figure needed to clear the final sub-instalment balance |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Reducing-Balance Recurrence & Closed Form:** $$A_n = A_{n-1}(1 + r) - M, \qquad A_n = P(1 + r)^n - M\left[\frac{(1 + r)^n - 1}{r}\right]$$
-- **[Worked Example] Worked Example: Deriving Loan Repayment and Interest Paid:** A \(\$20\,000\) car loan at \(12\%\text{ p.a.}\) compounded monthly (\(r = 0.01\)) is repaid in equal monthly instalments \(M\) over \(36\) months. Setting \(A_{36} = 0\) gives \(20\,000(1.01)^{36} = M\left(\frac{1.01^{36} - 1}{0.01}\right)\). Solving yields \(M = \frac{200(1.01)^{36}}{1.01^{36} - 1} \approx \frac{286.1538}{0.430769} \approx \$664.29\) per month. Total repaid is \(36 \times 664.29 = \$23\,914.44\), giving \(\$3\,914.44\) in total interest.
+- **[Formula] Reducing-Balance Recurrence & Closed Form:**
+  $$
+  \begin{aligned}
+  A_n &= A_{n-1}(1 + r) - M \\
+  A_n &= P(1 + r)^n - M\left[\frac{(1 + r)^n - 1}{r}\right]
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Deriving Loan Repayment and Interest Paid:** A \(\$20\,000\) car loan at \(12\%\text{ p.a.}\) compounded monthly (\(r = 0.01\)) is repaid in equal monthly instalments \(M\) over \(36\) months.
+  1. Set the balance after \(36\) months to zero:
+     $$A_{36} = 20\,000(1.01)^{36} - M\left(\frac{1.01^{36} - 1}{0.01}\right) = 0$$
+  2. Isolate and evaluate the monthly repayment \(M\):
+     $$
+     \begin{aligned}
+     20\,000(1.01)^{36} &= M\left(\frac{1.01^{36} - 1}{0.01}\right) \\
+     M &= \frac{200(1.01)^{36}}{1.01^{36} - 1} \\
+     &\approx \frac{286.1538}{0.430769} \approx \$664.29\text{ per month}
+     \end{aligned}
+     $$
+  3. Compute total repaid and total interest:
+     $$
+     \begin{aligned}
+     \text{Total Repaid} &= 36 \times 664.29 = \$23\,914.44 \\
+     \text{Total Interest} &= 23\,914.44 - 20\,000 = \$3\,914.44
+     \end{aligned}
+     $$
 
 ### Cases & Evidence
 - **Mid-Loan Rate Rise or Extra Lump Sum:** If the interest rate jumps or a borrower drops an extra lump sum into the loan at month \(k\), compute \(A_k\) first and treat \(A_k\) as the brand-new starting principal \(P_{\text{new}}\) from month \(k\) onward!
@@ -271,8 +386,18 @@ Annuity tables pre-compute the geometric series factors \(\frac{(1+r)^n - 1}{r}\
 | Find loan repayment \(M\) for principal \(P\) | Present Value (`PV`) | Divide loan by table factor | \(M = \frac{P}{\text{Factor}_{PV}(r, n)}\) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Underlying Mathematical Factors for \(\$1\) End-of-Period Annuity:** $$\text{Factor}_{FV}(r, n) = \frac{(1 + r)^n - 1}{r}, \qquad \text{Factor}_{PV}(r, n) = \frac{1 - (1 + r)^{-n}}{r}$$
-- **[Worked Example] Worked Example: Applying Table Factors to Both a Loan and a Savings Plan:** Suppose a financial table lists \(\text{Factor}_{PV}(0.5\%, 60) = 51.7256\) and \(\text{Factor}_{FV}(1.5\%, 20) = 23.1237\). (a) For a \(\$40\,000\) \(5\)-year loan at \(6\%\text{ p.a.}\) compounded monthly (\(r = 0.5\%\), \(n = 60\)), the monthly repayment is \(M = \frac{40\,000}{51.7256} \approx \$773.31\). (b) For \(\$1500\) deposited at the end of each quarter for \(5\) years at \(6\%\text{ p.a.}\) compounded quarterly (\(r = 1.5\%\), \(n = 20\)), the future balance is \(FV = 1500 \times 23.1237 = \$34\,685.55\).
+- **[Formula] Underlying Mathematical Factors for \(\$1\) End-of-Period Annuity:**
+  $$
+  \begin{aligned}
+  \text{Factor}_{FV}(r, n) &= \frac{(1 + r)^n - 1}{r} \\
+  \text{Factor}_{PV}(r, n) &= \frac{1 - (1 + r)^{-n}}{r}
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Applying Table Factors to Both a Loan and a Savings Plan:** Suppose a financial table lists \(\text{Factor}_{PV}(0.5\%, 60) = 51.7256\) and \(\text{Factor}_{FV}(1.5\%, 20) = 23.1237\).
+  1. Part (a) \(\$40\,000\) \(5\)-year loan at \(6\%\text{ p.a.}\) monthly (\(r = 0.5\%\), \(n = 60\)): divide principal by the `PV` factor:
+     $$M = \frac{40\,000}{51.7256} \approx \$773.31\text{ per month}$$
+  2. Part (b) \(\$1500\) deposited at the end of each quarter for \(5\) years at \(6\%\text{ p.a.}\) quarterly (\(r = 1.5\%\), \(n = 20\)): multiply deposit by the `FV` factor:
+     $$FV = 1500 \times 23.1237 = \$34\,685.55$$
 
 ### Cases & Evidence
 - **Converting an Ordinary Table to Start-of-Period (Annuity Due):** Because every deposit in a start-of-period annuity earns one extra period of interest, multiply the standard end-of-period table result by \((1 + r)\): \(FV_{\text{start}} = M \times \text{Factor}_{FV}(r, n) \times (1 + r)\).

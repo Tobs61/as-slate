@@ -42,8 +42,19 @@ Translations shift every point on a curve by a constant vector without altering 
 | \(y = f(x - b) + c\) | Combined translation vector \(\binom{b}{c}\) | Shape congruent to \(y = f(x)\); vertex or centre shifts from \((0,0)\) to \((b, c)\) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] General Translation Mapping:** $$y = f(x - b) + c \iff y - c = f(x - b), \qquad (x, y) \mapsto (x + b, y + c)$$
-- **[Worked Example] Worked Example: Shifting Domain, Range & Intercepts:** Given \(f(x) = \sqrt{x}\) with domain \([0, \infty)\) and range \([0, \infty)\), sketch \(g(x) = \sqrt{x + 4} - 3\). Rewriting as \(y + 3 = f(x - (-4))\) shows a translation \(4\) units left and \(3\) units down. The endpoint moves from \((0, 0)\) to \((-4, -3)\), domain becomes \([-4, \infty)\), range becomes \([-3, \infty)\), \(y\)-intercept is \(\sqrt{4} - 3 = -1\), and \(x\)-intercept solves \(\sqrt{x + 4} = 3 \implies x = 5\).
+- **[Formula] General Translation Mapping:**
+  $$
+  \begin{aligned}
+  y &= f(x - b) + c \iff y - c = f(x - b) \\
+  (x, y) &\mapsto (x + b,\; y + c)
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Shifting Domain, Range & Intercepts:** Given \(f(x) = \sqrt{x}\) with domain \([0, \infty)\) and range \([0, \infty)\), find the features of \(g(x) = \sqrt{x + 4} - 3\).
+  1. Identify translation vector: \(y + 3 = f(x - (-4)) \implies 4\) units left, \(3\) units down
+  2. Shifted endpoint & intervals: \((0, 0) \mapsto (-4, -3)\); domain \([-4, \infty)\); range \([-3, \infty)\)
+  3. Recalculate intercepts:
+     \(y\)-intercept: \(g(0) = \sqrt{4} - 3 = -1 \implies (0, -1)\)
+     \(x\)-intercept: \(\sqrt{x + 4} = 3 \implies x + 4 = 9 \implies x = 5 \implies (5, 0)\)
 
 ### Cases & Evidence
 - **Finding Intercepts After Translation:** After shifting \(y = f(x)\) to \(y = f(x - b) + c\), always recalculate the \(y\)-intercept as \(f(-b) + c\) and solve \(f(x - b) = -c\) for new \(x\)-intercepts rather than translating old intercepts directly.
@@ -81,8 +92,19 @@ Reflections flip a curve across a coordinate axis, the origin, or the diagonal y
 | \(x = f(y)\) (across \(y = x\)) | \((x, y) \mapsto (y, x)\) | Any point on the line \(y = x\) where \(f(x) = x\) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Reflection & Symmetry Identities:** $$\text{Even: } f(-x) = f(x) \quad \text{Odd: } -f(-x) = f(x) \quad \text{Inverse relation: } (a, b) \in f \iff (b, a) \in x = f(y)$$
-- **[Worked Example] Worked Example: Domain & Intercepts Under Axis Reflections:** Let \(f(x) = \sqrt{4 - x}\) with domain \((-\infty, 4]\) and range \([0, \infty)\). Then \(y = f(-x) = \sqrt{4 + x}\) reflects across the \(y\)-axis, giving domain \([-4, \infty)\), range \([0, \infty)\), and \(x\)-intercept \((-4, 0)\). Meanwhile \(y = -f(x) = -\sqrt{4 - x}\) reflects across the \(x\)-axis, keeping domain \((-\infty, 4]\) and flipping range to \((-\infty, 0]\).
+- **[Formula] Reflection & Symmetry Identities:**
+  $$
+  \begin{aligned}
+  \text{Even:} &\quad f(-x) = f(x) \\
+  \text{Odd:} &\quad -f(-x) = f(x) \\
+  \text{Inverse relation:} &\quad (a, b) \in f \iff (b, a) \in x = f(y)
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Domain & Intercepts Under Axis Reflections:** Let \(f(x) = \sqrt{4 - x}\) (domain \((-\infty, 4]\), range \([0, \infty)\)). Find domain, range, and \(x\)-intercept for \(y = f(-x)\) and \(y = -f(x)\).
+  1. Reflection across \(y\)-axis (\(y = f(-x) = \sqrt{4 + x}\)):
+     Domain flips to \([-4, \infty)\), range stays \([0, \infty)\), \(x\)-intercept \((-4, 0)\)
+  2. Reflection across \(x\)-axis (\(y = -f(x) = -\sqrt{4 - x}\)):
+     Domain stays \((-\infty, 4]\), range flips to \((-\infty, 0]\), \(x\)-intercept \((4, 0)\)
 
 ### Cases & Evidence
 - **Maxima, Minima & Concavity Under -f(x):** Reflecting \(y = f(x)\) in the \(x\)-axis turns every local maximum \((a, M)\) into a local minimum \((a, -M)\) and reverses concavity, whereas reflecting in the \(y\)-axis preserves local maximum/minimum classification while negating \(x\)-coordinates.
@@ -119,8 +141,17 @@ Dilations stretch or compress a curve perpendicular to an axis, multiplying y-va
 | Negative \(k\) or \(a\) | Dilation factor \(\|k\|\) or \(\frac{1}{\|a\|}\) plus reflection | Split into positive dilation followed by reflection in the relevant axis |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Dilation Equations & Point Mapping:** $$y = k f(ax) \iff \frac{y}{k} = f(ax), \qquad (x, y) \mapsto \left(\frac{x}{a}, k y\right) \quad (a, k \neq 0)$$
-- **[Worked Example] Worked Example: Resolving Dilations on Parabolas & Semicircles:** Consider the upper semicircle \(f(x) = \sqrt{9 - x^2}\) with domain \([-3, 3]\) and range \([0, 3]\). Sketching \(y = 2 f(3x) = 2\sqrt{9 - 9x^2}\) dilates horizontally by factor \(\frac{1}{3}\) and vertically by factor \(2\), transforming the semicircle into the upper half of an ellipse with domain \([-1, 1]\), range \([0, 6]\), \(x\)-intercepts \((\pm 1, 0)\), and maximum at \((0, 6)\).
+- **[Formula] Dilation Equations & Point Mapping:**
+  $$
+  \begin{aligned}
+  y &= k f(ax) \iff \frac{y}{k} = f(ax) \\
+  (x, y) &\mapsto \left(\frac{x}{a},\; k y\right) \quad (a, k \neq 0)
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Resolving Dilations on Parabolas & Semicircles:** Start with the upper semicircle \(f(x) = \sqrt{9 - x^2}\) (domain \([-3, 3]\), range \([0, 3]\)) and determine the features of \(y = 2f(3x) = 2\sqrt{9 - 9x^2}\).
+  1. Identify dilations: Horizontal scale factor \(\frac{1}{3}\); vertical scale factor \(2\)
+  2. Transformed domain & range: Domain scales to \([-1, 1]\); range scales to \([0, 6]\)
+  3. Key landmarks: Semi-ellipse with \(x\)-intercepts \((\pm 1, 0)\) and maximum at \((0, 6)\)
 
 ### Cases & Evidence
 - **Visual Equivalence for Polynomials vs General Curves:** For \(f(x) = x^2\), \(f(2x) = 4x^2 = 4 f(x)\), so a horizontal compression by factor \(\frac{1}{2}\) produces the identical curve as a vertical stretch by factor \(4\); on general bounded graphs such as circles or periodic waves, horizontal and vertical dilations are geometrically distinct.
@@ -157,8 +188,20 @@ Combined transformations require factoring out the horizontal scale factor first
 | Shift right by \(6\), then dilate horizontally by \(\frac{1}{2}\) | \(f(x) \to f(x - 6) \to f(2x - 6)\) | Also algebraically valid because \(\frac{6}{2} = 3\), though factoring first avoids mental slips |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Factored Transformation Mapping Rule:** $$y = k f(a(x - b)) + c \implies (x, y) \mapsto \left(\frac{x}{a} + b,\; k y + c\right)$$
-- **[Worked Example] Worked Example: Decomposing a Four-Step Transformation:** Describe the transformations mapping \(y = f(x)\) to \(y = 5 - 2f(6 - 3x)\). Factor inside and rearrange: \(y = -2f(-3(x - 2)) + 5\), or \(\frac{y - 5}{-2} = f(-3(x - 2))\). Step 1: Dilate horizontally by factor \(\frac{1}{3}\) and reflect in the \(y\)-axis (\(a = -3\)). Step 2: Dilate vertically by factor \(2\) and reflect in the \(x\)-axis (\(k = -2\)). Step 3: Translate \(2\) units right (\(b = 2\)) and \(5\) units up (\(c = 5\)). Check: point \((3, 1)\) maps to \(\left(\frac{3}{-3} + 2, -2(1) + 5\right) = (1, 3)\), and indeed \(5 - 2f(6 - 3(1)) = 5 - 2f(3) = 3\).
+- **[Formula] Factored Transformation Mapping Rule:**
+  $$y = k f(a(x - b)) + c \implies (x, y) \mapsto \left(\frac{x}{a} + b,\; k y + c\right)$$
+- **[Worked Example] Worked Example: Decomposing a Four-Step Transformation:** Describe the transformations mapping \(y = f(x)\) to \(y = 5 - 2f(6 - 3x)\).
+  1. Factor inside and isolate standard form:
+     $$
+     \begin{aligned}
+     y &= -2f(-3(x - 2)) + 5 \\
+     \frac{y - 5}{-2} &= f(-3(x - 2))
+     \end{aligned}
+     $$
+  2. Horizontal scaling & reflection (\(a = -3\)): Dilate horizontally by factor \(\frac{1}{3}\) and reflect in \(y\)-axis
+  3. Vertical scaling & reflection (\(k = -2\)): Dilate vertically by factor \(2\) and reflect in \(x\)-axis
+  4. Translations (\(b = 2, c = 5\)): Shift \(2\) units right and \(5\) units up
+  5. Anchor verification: \((3, 1) \mapsto \left(\frac{3}{-3} + 2,\; -2(1) + 5\right) = (1, 3)\), matching \(5 - 2f(6 - 3(1)) = 3\)
 
 ### Cases & Evidence
 - **Order Independence Between Horizontal & Vertical Operations:** Horizontal transformations (acting on \(x\)) and vertical transformations (acting on \(y\)) commute with each other, whereas two horizontal or two vertical steps do not commute unless shifts are scaled appropriately.
@@ -196,8 +239,24 @@ Rewriting standard equations into shifted structural forms exposes vertices, poi
 | Circle | \((x - h)^2 + (y - k)^2 = r^2\) | Centre \((h, k)\), radius \(r > 0\) (domain \([h-r, h+r]\)) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Hyperbola Division Identity:** $$y = \frac{cx + d}{x - h} = c + \frac{ch + d}{x - h} \quad (x \neq h, \; ch + d \neq 0)$$
-- **[Worked Example] Worked Example: Rewriting a Hyperbola & a Circle:** 1) Hyperbola: rewrite \(y = \frac{3x - 1}{x - 2} = \frac{3(x - 2) + 5}{x - 2} = 3 + \frac{5}{x - 2}\). This is \(y = \frac{5}{x}\) shifted \(2\) right and \(3\) up, with asymptotes \(x = 2\) and \(y = 3\), \(y\)-intercept \(\left(0, \frac{1}{2}\right)\), and \(x\)-intercept \(\left(\frac{1}{3}, 0\right)\). 2) Circle: \(x^2 - 6x + y^2 + 4y = 12 \implies (x - 3)^2 + (y + 2)^2 = 12 + 9 + 4 = 25\), a circle of radius \(5\) translated to centre \((3, -2)\).
+- **[Formula] Hyperbola Division Identity:**
+  $$y = \frac{cx + d}{x - h} = c + \frac{ch + d}{x - h} \quad (x \neq h, \; ch + d \neq 0)$$
+- **[Worked Example] Worked Example: Rewriting a Hyperbola & a Circle:** Rewrite (1) \(y = \frac{3x - 1}{x - 2}\) and (2) \(x^2 - 6x + y^2 + 4y = 12\) into standard translated forms.
+  1. Part 1 (Hyperbola via division):
+     $$
+     \begin{aligned}
+     y &= \frac{3(x - 2) + 5}{x - 2} = 3 + \frac{5}{x - 2}
+     \end{aligned}
+     $$
+     Asymptotes \(x = 2, y = 3\); \(y\)-intercept \(\left(0, \frac{1}{2}\right)\); \(x\)-intercept \(\left(\frac{1}{3}, 0\right)\)
+  2. Part 2 (Circle via double completing square):
+     $$
+     \begin{aligned}
+     (x^2 - 6x + 9) + (y^2 + 4y + 4) &= 12 + 9 + 4 \\
+     (x - 3)^2 + (y + 2)^2 &= 25
+     \end{aligned}
+     $$
+     Centre \((3, -2)\) and radius \(r = 5\)
 
 ### Cases & Evidence
 - **Ellipses via Dilated Circles:** Dilating the unit circle \(x^2 + y^2 = 1\) horizontally by \(a\) and vertically by \(b\) yields the ellipse \(\left(\frac{x}{a}\right)^2 + \left(\frac{y}{b}\right)^2 = 1\) with \(x\)-intercepts \((\pm a, 0)\) and \(y\)-intercepts \((0, \pm b)\).
@@ -236,8 +295,18 @@ Applying absolute value outside a function reflects negative portions above the 
 | \(\|y\| = f(x)\) | Where \(f(x) \ge 0\) (above \(x\)-axis only) | Erase where \(f(x) < 0\), then mirror remaining upper branches across \(y = 0\) (relation) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Piecewise Definitions for |f(x)| & f(|x|):** $$|f(x)| = \begin{cases} f(x), & f(x) \ge 0 \\ -f(x), & f(x) < 0 \end{cases} \qquad f(|x|) = \begin{cases} f(x), & x \ge 0 \\ f(-x), & x < 0 \end{cases}$$
-- **[Worked Example] Worked Example: Contrasting |f(x)| and f(|x|) on a Shifted Parabola:** Let \(f(x) = (x - 1)^2 - 4 = (x + 1)(x - 3)\), which has vertex \((1, -4)\), \(x\)-intercepts \((-1, 0), (3, 0)\), and \(y\)-intercept \((0, -3)\). 1) For \(y = |f(x)|\), the arc below the \(x\)-axis on \((-1, 3)\) flips upward so the vertex becomes a local maximum at \((1, 4)\), with sharp corners at \((-1, 0)\) and \((3, 0)\). 2) For \(y = f(|x|)\), discard \(x < 0\); the right branch keeps \((0, -3)\), minimum \((1, -4)\), and root \((3, 0)\), then mirrors across the \(y\)-axis to gain a second minimum \((-1, -4)\), root \((-3, 0)\), and cusp at \((0, -3)\).
+- **[Formula] Piecewise Definitions for |f(x)| & f(|x|):**
+  $$
+  \begin{aligned}
+  |f(x)| &= \begin{cases} f(x), & f(x) \ge 0 \\ -f(x), & f(x) < 0 \end{cases} \\
+  f(|x|) &= \begin{cases} f(x), & x \ge 0 \\ f(-x), & x < 0 \end{cases}
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Contrasting |f(x)| and f(|x|) on a Shifted Parabola:** Let \(f(x) = (x - 1)^2 - 4 = (x + 1)(x - 3)\), with vertex \((1, -4)\), \(x\)-intercepts \((-1, 0), (3, 0)\), and \(y\)-intercept \((0, -3)\).
+  1. For \(y = |f(x)|\):
+     The negative arc on \((-1, 3)\) reflects above the \(x\)-axis, creating a local maximum at \((1, 4)\) and sharp corners at \((-1, 0)\) and \((3, 0)\).
+  2. For \(y = f(|x|)\):
+     Discard \(x < 0\), retain the right branch with \((0, -3)\), minimum \((1, -4)\), and root \((3, 0)\), then mirror across the \(y\)-axis to add \((-1, -4)\), \((-3, 0)\), and a cusp at \((0, -3)\).
 
 ### Cases & Evidence
 - **Sharp Points vs Smooth Joins at Intercepts:** At a repeated root such as \(f(x) = x^2(x - 2)\) at \(x = 0\), \(|f(x)|\) stays smooth if \(f(x)\) does not cross the axis or meets tangent horizontally; at \(x = 0\) in \(f(|x|)\), the join is smooth only if \(f'(0) = 0\).
@@ -275,8 +344,18 @@ Taking the reciprocal preserves sign, turns roots into vertical asymptotes, fixe
 | Horizontal asymptote \(y = c\) | Asymptote \(y = 1/c\) (if \(c \neq 0\)) or \(\|1/f\| \to \infty\) (if \(c = 0\)) | Approaches \(y = 0\) when \(\|f(x)\| \to \infty\) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Reciprocal Derivative & Sign Identity:** $$\frac{d}{dx}\left(\frac{1}{f(x)}\right) = -\frac{f'(x)}{[f(x)]^2}, \qquad \operatorname{sgn}\left(\frac{1}{f(x)}\right) = \operatorname{sgn}(f(x))$$
-- **[Worked Example] Worked Example: Reciprocal of a Quadratic With Two Roots:** Sketch \(y = \frac{1}{x^2 - 4}\) from \(f(x) = x^2 - 4\). Zeros at \(x = \pm 2\) produce vertical asymptotes \(x = -2\) and \(x = 2\). On \((-2, 2)\), \(f(x) < 0\) with minimum \((0, -4)\), so \(1/f(x) < 0\) has a local maximum at \((0, -\frac{1}{4})\) and plunges to \(-\infty\) near \(x = \pm 2\). For \(|x| > 2\), \(f(x) > 0\) increases without bound, so \(1/f(x) > 0\) drops from \(+\infty\) down toward the horizontal asymptote \(y = 0\), passing through invariant points \((\pm\sqrt{5}, 1)\) and \((\pm\sqrt{3}, -1)\).
+- **[Formula] Reciprocal Derivative & Sign Identity:**
+  $$
+  \begin{aligned}
+  \frac{d}{dx}\left(\frac{1}{f(x)}\right) &= -\frac{f'(x)}{[f(x)]^2} \\
+  \operatorname{sgn}\left(\frac{1}{f(x)}\right) &= \operatorname{sgn}(f(x))
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Reciprocal of a Quadratic With Two Roots:** Sketch \(y = \frac{1}{x^2 - 4}\) from \(f(x) = x^2 - 4\).
+  1. Vertical asymptotes: Roots \(x = \pm 2\) become asymptotes \(x = -2\) and \(x = 2\)
+  2. Central branch on \((-2, 2)\): \(f\) has minimum \((0, -4) < 0\), so \(1/f\) has a local maximum at \(\left(0, -\frac{1}{4}\right)\) and plunges to \(-\infty\) near \(x = \pm 2\)
+  3. Outer branches (\(|x| > 2\)): \(f > 0\) grows toward \(+\infty\), so \(1/f\) falls from \(+\infty\) down toward horizontal asymptote \(y = 0\)
+  4. Invariant points (\(f(x) = \pm 1\)): \((\pm\sqrt{5}, 1)\) and \((\pm\sqrt{3}, -1)\)
 
 ### Cases & Evidence
 - **Monotonicity Reversal Rule:** Because \((1/f)'(x) = -f'(x)/[f(x)]^2\) has opposite sign to \(f'(x)\) everywhere \(f(x) \neq 0\), \(y = 1/f(x)\) is strictly decreasing wherever \(f\) increases and strictly increasing wherever \(f\) decreases.
@@ -314,8 +393,18 @@ Squaring keeps the full domain and creates non-negative smooth touches at zeros,
 | Height relative to \(f(x)\) on \(0 < f < 1\) | Lies below \(y = f(x)\) | Lies above \(y = f(x)\) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Derivatives of Squared & Root Functions:** $$\frac{d}{dx}[f(x)]^2 = 2f(x)f'(x), \qquad \frac{d}{dx}\sqrt{f(x)} = \frac{f'(x)}{2\sqrt{f(x)}} \quad (f(x) > 0)$$
-- **[Worked Example] Worked Example: Sketching [f(x)]^2 and sqrt(f(x)) From a Line:** Let \(f(x) = x - 1\). 1) \(y = [f(x)]^2 = (x - 1)^2\): tangent vertex at \((1, 0)\), passes through \((2, 1)\) and \((0, 1)\), with \(0 < [f(x)]^2 < |f(x)|\) on \((0, 2)\) and steeper outside. 2) \(y = \sqrt{x - 1}\): undefined for \(x < 1\), vertical tangent starting at \((1, 0)\), invariant crossover at \((2, 1)\), staying above \(y = x - 1\) on \((1, 2)\) and below it for \(x > 2\).
+- **[Formula] Derivatives of Squared & Root Functions:**
+  $$
+  \begin{aligned}
+  \frac{d}{dx}[f(x)]^2 &= 2f(x)f'(x) \\
+  \frac{d}{dx}\sqrt{f(x)} &= \frac{f'(x)}{2\sqrt{f(x)}} \quad (f(x) > 0)
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Sketching [f(x)]^2 and sqrt(f(x)) From a Line:** Sketch \(y = [f(x)]^2\) and \(y = \sqrt{f(x)}\) from \(f(x) = x - 1\).
+  1. For \(y = [f(x)]^2 = (x - 1)^2\):
+     Tangent vertex at \((1, 0)\); crosses \((0, 1)\) and \((2, 1)\); sits below \(|x - 1|\) on \((0, 2)\) and steeper outside.
+  2. For \(y = \sqrt{x - 1}\):
+     Undefined for \(x < 1\); vertical tangent at \((1, 0)\); invariant crossover at \((2, 1)\); sits above \(x - 1\) on \((1, 2)\) and below it for \(x > 2\).
 
 ### Cases & Evidence
 - **Turning Points of [f(x)]^2 at Extrema of f(x):** When \(f(a) < 0\) is a local minimum of \(f\), squaring flips it to a positive peak \((a, [f(a)]^2)\), creating a local maximum; a local maximum where \(f(a) < 0\) becomes a positive local minimum above zero.
@@ -352,8 +441,17 @@ Combining two curves operates point-by-point on their common domain, adding vert
 | \(y = f(x)g(x)\) | \(f(x) = 0\) or \(g(x) = 0\) | Crosses \(y = f(x)\) where \(g(x) = 1\); reflects across \(x\)-axis where \(g(x) = -1\) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Domain & Ordinate Combination Rules:** $$D_{f\pm g} = D_{fg} = D_f \cap D_g, \qquad (f + g)(x) = 0 \iff f(x) = -g(x)$$
-- **[Worked Example] Worked Example: Sketching y = x + 1/x via Addition of Ordinates:** Combine \(f(x) = x\) and \(g(x) = \frac{1}{x}\) on \(D_f \cap D_g = \mathbb{R} \setminus \{0\}\). Near \(x = 0\), \(\frac{1}{x}\) dominates, producing a vertical asymptote at \(x = 0\). As \(|x| \to \infty\), \(\frac{1}{x} \to 0\), so \(y = x + \frac{1}{x}\) approaches the oblique asymptote \(y = x\) (slightly above for \(x > 0\), slightly below for \(x < 0\)). Since \(x + \frac{1}{x}\) is odd and \(x + \frac{1}{x} \ge 2\) for \(x > 0\) (minimum at \((1, 2)\)), there is a local maximum at \((-1, -2)\) and no \(x\)-intercepts.
+- **[Formula] Domain & Ordinate Combination Rules:**
+  $$
+  \begin{aligned}
+  D_{f\pm g} &= D_{fg} = D_f \cap D_g \\
+  (f + g)(x) &= 0 \iff f(x) = -g(x)
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Sketching y = x + 1/x via Addition of Ordinates:** Combine \(f(x) = x\) and \(g(x) = \frac{1}{x}\) on \(D_f \cap D_g = \mathbb{R} \setminus \{0\}\).
+  1. Vertical asymptote (\(x \to 0\)): \(\frac{1}{x}\) dominates, sending \(y \to \pm\infty\)
+  2. Oblique asymptote (\(|x| \to \infty\)): \(\frac{1}{x} \to 0\), so curve approaches \(y = x\) (above for \(x > 0\), below for \(x < 0\))
+  3. Turning points & symmetry: Odd function with local minimum \((1, 2)\), local maximum \((-1, -2)\), and no \(x\)-intercepts
 
 ### Cases & Evidence
 - **Oblique Asymptotes From Sum Decomposition:** Writing an improper rational curve such as \(y = \frac{x^2 + 1}{x}\) as \(y = x + \frac{1}{x}\) reveals the slant asymptote \(y = x\) immediately via addition of ordinates.
@@ -390,8 +488,23 @@ Graphical reasoning turns solution counting into counting intersection points an
 | Zero-and-Asymptote Sign Chart | Rewrite as \(\frac{N(x)}{Q(x)} > 0\), plot roots of \(N\) and \(Q\), and test interval signs | Prevents including denominator zeros \(Q(x) = 0\) in non-strict inequalities |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Safe Rational Inequation Principle:** $$\frac{P(x)}{Q(x)} \ge c \iff P(x)Q(x) \ge c[Q(x)]^2 \;\text{ and }\; Q(x) \neq 0$$
-- **[Worked Example] Worked Example: Rational Inequation & Parameter Solution Count:** 1) Solve \(\frac{4}{x - 1} \ge 2\): exclude \(x = 1\) and multiply by \((x - 1)^2 > 0\) to get \(4(x - 1) \ge 2(x - 1)^2\), or \(2(x - 1)[2 - (x - 1)] \ge 0 \implies 2(x - 1)(3 - x) \ge 0\). Critical points \(x = 1\) (open, asymptote) and \(x = 3\) (closed) yield \(1 < x \le 3\). 2) For \(||x^2 - 4|| = k\) (or \(|x^2 - 4| = k\)), the graph of \(y = |x^2 - 4|\) has corners at \((\pm 2, 0)\) and peak \((0, 4)\), so \(|x^2 - 4| = k\) has \(4\) distinct solutions strictly when \(0 < k < 4\), \(3\) solutions at \(k = 4\), \(2\) solutions for \(k = 0\) or \(k > 4\), and \(0\) for \(k < 0\).
+- **[Formula] Safe Rational Inequation Principle:**
+  $$\frac{P(x)}{Q(x)} \ge c \iff P(x)Q(x) \ge c[Q(x)]^2 \;\text{ and }\; Q(x) \neq 0$$
+- **[Worked Example] Worked Example: Rational Inequation & Parameter Solution Count:** Solve (1) \(\frac{4}{x - 1} \ge 2\), and (2) count solutions to \(|x^2 - 4| = k\).
+  1. Part 1 (Multiply by \((x - 1)^2 > 0\) with \(x \neq 1\)):
+     $$
+     \begin{aligned}
+     4(x - 1) &\ge 2(x - 1)^2 \\
+     2(x - 1)\left[2 - (x - 1)\right] &\ge 0 \\
+     2(x - 1)(3 - x) &\ge 0
+     \end{aligned}
+     $$
+     Testing \(x = 1\) (open asymptote) and \(x = 3\) (closed) gives \(1 < x \le 3\)
+  2. Part 2 (Horizontal line sweep across \(y = |x^2 - 4|\), corners \((\pm 2, 0)\), peak \((0, 4)\)):
+     - \(k < 0\): \(0\) solutions
+     - \(k = 0\) or \(k > 4\): \(2\) solutions
+     - \(k = 4\): \(3\) solutions
+     - \(0 < k < 4\): \(4\) distinct solutions
 
 ### Cases & Evidence
 - **Strict vs Non-Strict Endpoints at Vertical Asymptotes:** Even in non-strict inequations such as \(\frac{P(x)}{Q(x)} \le 0\), values where \(Q(x) = 0\) must always remain excluded (open circle / round bracket) because division by zero is undefined.

@@ -25,13 +25,13 @@ interface SidebarProps {
 }
 
 const PART_DROPDOWN_LABELS: Record<CoursePartId, string> = {
-  operations: 'Topic 1 · Operations',
-  marketing: 'Topic 2 · Marketing',
-  finance: 'Topic 3 · Finance',
-  'human-resources': 'Topic 4 · Human Resources',
-  crime: 'Part I · Crime',
-  'human-rights': 'Part II · Human Rights',
-  'module-5-advanced-mechanics': 'Module 5 · Advanced Mechanics',
+  operations: 'Year 12 · Topic 1 · Operations',
+  marketing: 'Year 12 · Topic 2 · Marketing',
+  finance: 'Year 12 · Topic 3 · Finance',
+  'human-resources': 'Year 12 · Topic 4 · Human Resources',
+  crime: 'Year 12 · Part I · Crime',
+  'human-rights': 'Year 12 · Part II · Human Rights',
+  'module-5-advanced-mechanics': 'Year 12 · Module 5 · Advanced Mechanics',
   'ma-f1-functions': 'Year 11 · Functions',
   'ma-t1-t2-trig': 'Year 11 · Trigonometry',
   'ma-c1-calculus': 'Year 11 · Calculus',

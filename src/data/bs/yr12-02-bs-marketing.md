@@ -1,5 +1,5 @@
 ---
-coursePart: "HSC Topic 2: Marketing"
+coursePart: "Year 12 · Topic 2: Marketing"
 weighting: "25% of indicative course time"
 principalFocus: "The focus of this topic is the main elements involved in the development and implementation of successful marketing strategies."
 themesAndChallenges:

@@ -1,5 +1,5 @@
 ---
-coursePart: "HSC Topic 3: Finance"
+coursePart: "Year 12 · Topic 3: Finance"
 weighting: "25% of indicative course time"
 principalFocus: "The focus of this topic is the role of interpreting financial information in the planning and management of a business."
 themesAndChallenges:

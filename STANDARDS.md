@@ -1,109 +1,102 @@
 # Slate: Content, Architecture & Quality Standards
 
-This document defines the exact standards used across **Slate** so any new NSW HSC subject or topic can be built to the same Band 6 depth, UI integration, and technical quality.
-
-When asked to *"Look at STANDARDS.md and complete [SUBJECT] [TOPIC] to the same standard"*, follow every rule below without skipping steps.
+This document defines the standards used across **Slate** so every NSW HSC subject, topic, and dot point stays cleanly organised, accurate to NESA syllabi, and readable without unnecessary rigidity or UI bloat.
 
 ---
 
-## 1. Curriculum Scope & Pedagogical Standard
+## 1. Non-Negotiable Syllabus Alignment & Navigation Contract
 
-1. **Sole Source of Truth**: Use the official **NSW NESA Stage 6 Syllabus** for the requested subject and module/topic as the strict curriculum boundary.
-2. **Zero Omissions or Merging**: Never skip, merge, or summarise away any syllabus heading, inquiry question, dot-point, or indented sub-point. Every syllabus item must appear in **exact sequential order**.
-3. **Australian English**: Use Australian English throughout all notes, tables, scaffolds, flashcards, and MCQs (e.g. *analyse, organisation, customisation, standardise, labour, behaviour, maximisation*).
-4. **NESA Key Word Framing**: Align explanations and exam prompts explicitly with NESA’s *Glossary of Key Words* (`Calculate`, `Describe`, `Distinguish`, `Outline`, `Identify`, `Investigate`, `Examine`, `Explain`, `Discuss`, `Analyse`, `Compare`, `Justify`, `Assess`, `Evaluate`).
-5. **Evidence & Quantitative Rigour**:
-   - **Business Studies / Quantitative Subjects**: Include exact formulas, worked numerical examples, and real-world Australian/global business case studies (e.g. Qantas, Woolworths, Coles, Bunnings, Apple, Afterpay, Atlassian, ACCC rulings, Fair Work cases).
-   - **Legal Studies / Humanities**: Include exact NSW/Commonwealth legislation (with section numbers), international treaties/instruments, landmark cases with citations, media/NGO responses, and explicit legal tension analysis (e.g. community interests vs individual rights; state sovereignty vs universal rights).
+While the internal layout of each dot-point page is flexible, **where content sits in the syllabus must always be explicit and consistent**:
+
+1. **Topic -> Sub-topic (Optional) -> Bullet Point Mapping**:
+   - Every piece of study content must clearly belong to a **Topic** (`CoursePartId`), an optional **Sub-topic / Chapter** (`groups`), and a numbered **Syllabus Bullet Point** (`code` + `syllabusTitle`).
+   - Navbars (the vertical sidebar pill bar + topic dropdown + chapter tree, and the Syllabus Overview directory) must stay strictly aligned with this hierarchy in chronological order (e.g., all Year 11 modules before Year 12 modules, Topic 1 -> Topic 4).
+2. **Official NESA Curriculum Boundary**:
+   - Use the official **NSW NESA Stage 6 Syllabus** as the strict boundary so no syllabus dot points are skipped, silently merged, or invented off-syllabus.
+   - Break oversized syllabus bullets into sequential numbered dot points when needed so each article stays focused and easy to navigate.
+3. **Canonical Subject Codes**:
+   - `ma adv` = Mathematics Advanced
+   - `ls` = Legal Studies
+   - `bs` = Business Studies
+   - `py` = Physics
+   - `ec` = Enterprise Computing
+   - `en` = EN
+4. **Australian English & Zero Em Dashes**:
+   - Use Australian English throughout (*analyse, organisation, customisation, standardise, labour, behaviour, maximisation*).
+   - Never use em dashes (U+2014) anywhere in headings, prose, tables, or UI copy.
 
 ---
 
-## 2. How Topics Are Broken Up
+## 2. Flexible Page Content Standard
 
-### A. Chapters (`groups: SyllabusGroupMeta[]`)
-Map the syllabus’s top-level numbered sections 1:1 to `groups`:
-```ts
-export const TOPIC_GROUPS: SyllabusGroupMeta[] = [
-  { id: 'role', index: '01', title: 'Role of ...' },
-  { id: 'influences', index: '02', title: 'Influences on ...' },
-  // ...
-];
+Inside the reading view (`DotPointArticle.tsx`), **there is no single forced content recipe**. Present each syllabus bullet point using whichever structure makes that specific concept clearest:
+
+- **Prose Paragraphs**: Natural explanatory prose when narrative flow works better than fragmented bullets.
+- **Structured Bullet Lists**: `"Term: Explanation"` bullets (prefixes before `:` auto-bold when `<= 52` chars) or plain bullets.
+- **Numbered Step-by-Step Sequences**: Ideal for multi-step mathematical proofs, physics derivations, legal processes, or accounting procedures (`1. ...`, `2. ...`).
+- **Callout Notes**: Subtle highlighted notes (`> ...`) for key exam traps, assumptions, or definitions.
+- **Comparison Tables**: Clean markdown tables whenever contrasting two or more methods, laws, structures, or cases.
+- **Formulas & Worked Examples**: Dedicated visual blocks for key equations (`[Formula]`) and worked calculations (`[Worked Example]`), separate from statutes and cases.
+- **Visual Diagrams & Purposeful Dynamic Tools**: Inline SVG diagrams (`src/components/SyllabusDiagram.tsx`) or targeted interactive visualizers/inputs when they genuinely clarify a dynamic concept (such as graph transformations, wave parameters, normal distributions, or financial compounding). **Avoid UI bloat**: only add interactive widgets where interaction actually teaches something static text or SVG cannot.
+- **Optional Metadata**: Fields such as `learnTo`, `nesaKeywords`, `comparisonTable`, `tensionAnalysis`, `legislationAndInstruments`, `cases`, `nonLegalResponses`, and `nesaFraming` are optional and should only be authored when genuinely useful for that syllabus item.
+
+---
+
+## 3. Markdown Content Format (`src/data/<subject-code>/yr<11|12>-<order>-<subject-code>-<topic>.md`)
+
+Each topic file starts with YAML frontmatter mapping its Topic and optional Sub-topics:
+
+```yaml
+---
+coursePart: "Year 11 · Functions (MA-F1)"
+weighting: "Syllabus weighting or hours (optional)"
+principalFocus: "1-2 sentence overview shown in Syllabus Overview."
+groups:
+  - id: "f1-algebraic"
+    index: "01"
+    title: "Algebraic Techniques (F1.1)"
+---
 ```
 
-### B. Dot-Points (`dotPoints: SyllabusDotPoint[]`)
-- Target **18–40 dot-points** per full 25% HSC topic.
-- Use sequential dot-point codes matching chapter order (`1.1`, `1.2`, ..., `2.1`, ..., or `1.2a` where the syllabus lists parallel named sub-topics).
-- **Splitting Rule**: Never merge two distinct syllabus dot-points. Conversely, if a single syllabus bullet contains 5+ heavy sub-topics (e.g. *Financial ratios* covering liquidity, gearing, 3 profitability ratios, 2 efficiency ratios, and comparative analysis; or *Legal framework* covering contracts, NES, awards, EAs, WHS, workers comp, and EEO), split it cleanly into sequential dot-points so each article stays focused and scannable.
-- **ID Convention**: Prefix every dot-point ID with a short topic slug (`ops-`, `mkt-`, `fin-`, `hr-`, `crime-`) in lowercase kebab-case, e.g. `fin-ratios-liquidity-gearing`.
+Body sections map directly to Sub-topics (`# 01. Title {#group-id}`) and Syllabus Bullet Points (`## 1.1 Bullet Title {#dot-point-id}`):
+
+- Summary text directly below `## ...` renders as the lead explanation.
+- `### Notes` or `### Key Concepts` (with optional `#### Subheading` blocks) supports:
+  - Plain prose paragraphs
+  - `- Bullet item` or `- Term: Explanation`
+  - `1. Numbered step`
+  - `> Callout note`
+  - `$$Display Math$$` and inline `\(Math\)`
+- `### Comparison: Table Title` parses standard Markdown pipe tables (escape literal pipes inside cells as `\|`).
+- `### Key Examples, Laws & Formulas` supports:
+  - `- **[Formula] Name:** detail` (renders as formula reference block)
+  - `- **[Worked Example] Title:** step-by-step detail` (renders as worked example block)
+  - `- **[Commonwealth | NSW | International | Regulation | Framework | Comparative] Name:** detail`
+- `### Cases & Evidence` supports `- **Citation / Experiment:** detail`.
 
 ---
 
-## 3. Where Content Goes (`SyllabusDotPoint` Contract)
+## 4. Wiring Checklist for Adding a Subject or Topic
 
-Every dot-point lives inside `src/data/<subject>/<topic>.md` and is parsed cleanly via `src/lib/markdownNotes.ts` into **Notes** (`DotPointArticle.tsx`) and the global **Syllabus Overview Popup**.
-
-### Required Fields & Formatting Rules
-
-| Field | Standard & Constraints | Where It Renders |
-| :--- | :--- | :--- |
-| `id`, `code`, `groupId`, `groupTitle` | Unique kebab-case ID, sequential `code`, matching `groupId`. | Sidebar navigation, Syllabus Overview popup, scroll anchors. |
-| `syllabusTitle` | Exact (or clean sequential) NESA syllabus dot-point title. | Article `<h2>`, Sidebar item, Syllabus Overview popup. |
-| `learnTo` | Matching syllabus "Learn to" / inquiry outcome. | Metadata / curriculum alignment. |
-| `nesaKeywords` | 1–3 NESA verbs from `NesaDirective` in `src/types/syllabus.ts`. *(Add new official NESA verbs to `NesaDirective` if needed.)* | Curriculum alignment. |
-| `summary` | **1 concise sentence (15–28 words)** stating the core Band 6 definition or thesis. | Top paragraph of Notes. |
-| `keyConcepts` | **1–2 blocks** (`heading` + **3–6 single-line bullets**). Use `"Term: concise explanation"` formatting (see critical rule below). | Main Notes bullet lists. |
-| `comparisonTable` *(optional)* | Include whenever a dot-point compares 2+ types, stages, methods, or structures (`title`, 3 `columns`, crisp `rows`). | Scannable comparison table inside Notes. |
-| `tensionAnalysis` *(optional)* | 1 crisp sentence capturing the central trade-off, conflict, or tension. | Curriculum depth metadata. |
-| `legislationAndInstruments` | Array of `{ name, jurisdiction, detail }`. Use exact `jurisdiction` values: `'Formula'`, `'Worked Example'`, `'Commonwealth'`, `'NSW'`, `'International'`, `'Regulation'`, `'Framework'`, `'Comparative'`. | *"Key Examples, Laws & Formulas"* table (`Formula` renders monospace). |
-| `cases` | Array of `{ citation, principle }`. Use real, syllabus-relevant cases, experiments, problem archetypes, or business studies evidence. | *"Key Examples, Laws & Formulas"* table. |
-| `nonLegalResponses` | Array of `{ actor, type, impact }` covering NGOs, regulators, media, unions, or stakeholders. | Curriculum completeness. |
-| `nesaFraming` | `{ directive, judgement }`: 1-sentence Band 6 evaluative takeaway. | Curriculum alignment metadata. |
-
-### Critical Bullet Formatting Rule (`"Term: body"`)
-`DotPointArticle.tsx` bolds the prefix before `:` automatically for single-line bullets in `"Term: Explanation"` format (keep `Term` `<= 52` chars with balanced parentheses and keep `*italics*` restricted to statute/case titles such as `*Crimes Act 1900*`). Use `\(...\)` for inline KaTeX and `$$...$$` for display KaTeX math in `.md` files (single backslashes, no double-escaping needed).
+1. **Create Markdown File**: Add `src/data/<subject-code>/yr<11|12>-<order>-<subject-code>-<topic>.md` (using `bs`, `ls`, `py`, `ma-adv`, `ec`, `en`) in chronological syllabus order with aligned Topic/Sub-topic/Bullet Point structure.
+2. **Update Types (`src/types/syllabus.ts`)**: Add any new `SubjectId` or `CoursePartId`.
+3. **Register Bundle (`src/data/syllabusIndex.ts`)**: Import the `.md?raw` file and place its `CoursePartBundle` in exact chronological order inside `COURSE_PARTS`, including `Year 11 · ...` or `Year 12 · ...` in `shortLabel` and `coursePart`.
+4. **Update Sidebar (`src/components/Sidebar.tsx`)**: Add the clean `Year 11 · ...` / `Year 12 · ...` topic label (without parenthetical codes like `(MA-F1)`) to `PART_DROPDOWN_LABELS` in matching chronological order.
+5. **Update Meta Tags (`index.html`)**: Keep page description aligned with covered subjects.
 
 ---
 
-## 4. Adding a New Subject or Topic (Wiring Checklist)
+## 5. UI & Workspace Rules
 
-When adding a new module (e.g. `src/data/<subject>/<topic>.md`):
-
-1. **Create Markdown File**: `src/data/<subject>/<topic>.md` with YAML frontmatter (`coursePart`, `weighting`, `principalFocus`, `themesAndChallenges`, `groups`) and structured Markdown sections (`# 01. Chapter {#id}`, `## 1.1 Title {#dp-id}`, `### Key Concepts`, etc.).
-2. **Update Types (`src/types/syllabus.ts`)**:
-   - Add new `SubjectId` if introducing a new subject (e.g. `'economics'`).
-   - Add new `CoursePartId` slug (e.g. `'global-economy'`).
-   - Extend `NesaDirective`, `LegalInstrument['jurisdiction']`, or `NonLegalResponse['type']` only if strictly needed.
-3. **Register Bundle (`src/data/syllabusIndex.ts`)**:
-   - Import the `.md?raw` file and spread `parseMarkdownTopic(raw)` into `COURSE_PARTS`.
-   - If a new subject, add `{ id, label, defaultPartId }` to `SUBJECTS`.
-   - Add the `CoursePartBundle` entry to `COURSE_PARTS` with subject-appropriate headings (`authorityTabLabel`, `instrumentsHeading`, `casesHeading`, `nonLegalHeading`, `tensionHeading`).
-4. **Update Sidebar (`src/components/Sidebar.tsx`)**:
-   - Add the new `CoursePartId` label (without parenthetical syllabus codes) to `PART_DROPDOWN_LABELS`.
-   - Subject selection uses a code-only pill bar (`BS`, `LS`, `PY`, `MA ADV`) and Topic selection uses a `<select>` dropdown.
-5. **Update Meta Tags (`index.html`)**:
-   - Update `<meta name="description">` and `<meta property="og:description">` to reflect the newly supported subject/topic.
+- **Theme**: **Slate** is dark-mode only (`:root` variables in `src/index.css`). Never add light mode toggles or `dark:` classes.
+- **No Browser Dialogs**: Use `<Modal>` (`src/components/Modal.tsx`) for dialogs; never use `window.alert`, `window.confirm`, or `window.open`.
+- **Clean Workspace**: Keep the workspace focused on notes without Sample Exam Questions, Short Answer tabs, MCQ quizzes, search clutter, keyboard shortcut buttons, or telemetry badges.
+- **Initial State & Navigation**: Starts blank until a subject pill or Syllabus Overview item is selected; clicking an active subject pill unselects back to blank. Subject selection is a code-only pill bar (`BS`, `LS`, `PY`, `MA ADV`), Syllabus Overview is a single vertical-rectangle popup button in the top bar, and parenthetical syllabus codes appear only inside Syllabus Overview.
 
 ---
 
-## 5. UI, Styling & Interaction Standards
+## 6. Verification Before Finishing
 
-- **App Name & Theme**: Always keep the brand name **Slate** and **dark-mode only** (`<html lang="en" class="dark">`, `:root` dark CSS variables in `src/index.css`). Never re-introduce light mode, theme toggles, or `dark:` utility variants.
-- **No Browser Dialogs**: Never use `window.alert`, `window.confirm`, or `window.open`. Use the reusable `<Modal>` component (`src/components/Modal.tsx`) for the unified Syllabus Overview popup (accessible via the single icon button in the horizontal navbar) and keyboard shortcuts.
-- **Canonical Subject Codes**: `ma adv` (Mathematics Advanced), `ls` (Legal Studies), `bs` (Business Studies), `py` (Physics), `ec` (Enterprise Computing), `en` (EN).
-- **Sidebar**: Must remain toggleable on desktop (`desktopOpen` persisted to `localStorage`) and mobile (`mobileOpen` drawer), with Subject as a code-only pill bar and Topic as a dropdown.
-- **Clean Notes Workspace**: Focused study notes experience without Sample Exam Questions, Short Answers tabs, MCQ quizzes, AI chatbots, or telemetry clutter. Inline SVG diagrams in `src/components/SyllabusDiagram.tsx` visually support key Physics and Mathematics Advanced dot points.
-
----
-
-## 6. Mandatory Verification Before Finishing
-
-Before reporting any new topic as complete, run and pass all of the following checks:
-
-1. **Build & Type Check** (run in parallel):
-   - `compile_applet` (Vite production build succeeds)
-   - `lint_applet` (`tsc --noEmit` exits `0` with zero TypeScript errors)
-2. **Data & KaTeX Integrity Audit** (via Vite SSR check):
-   - Every dot-point has valid `id`, `groupId`, `keyConcepts`, and non-empty fields.
-   - All KaTeX expressions (`\\(...\\)` and `$$...$$`) parse cleanly with zero errors and zero stray single `$` math delimiters.
-3. **Live Server Check**:
-   - Restart dev server (`restart_dev_server`) and verify `http://localhost:3000/` returns `HTTP 200`.
+1. Run `compile_applet` and `lint_applet` (`tsc --noEmit`) with zero errors.
+2. Run a Vite SSR + KaTeX audit verifying valid group/dot-point ordering, zero em dashes, and zero KaTeX syntax errors.
+3. Restart the dev server (`restart_dev_server`) and confirm `http://localhost:3000/` returns `HTTP 200`.

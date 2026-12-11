@@ -828,54 +828,6 @@ const SIGNED_AREA_DIAGRAM: DiagramSpec = {
   },
 };
 
-const TRAPEZOIDAL_RULE_DIAGRAM: DiagramSpec = {
-  title: 'Trapezoidal Rule Subintervals of Width h',
-  caption:
-    'Area is approximated by trapeziums of uniform width h = (b - a)/n; endpoints count once while interior ordinates count twice.',
-  render: () => {
-    const toX = (x: number) => 84 + x * 92;
-    const toY = (y: number) => 196 - y * 40;
-    const fn = (x: number) => 0.28 * (x - 1.2) * (x - 1.2) + 1.1;
-    const xs = [0.6, 1.6, 2.6, 3.6];
-    const curve = plotPath(fn, 0.3, 4.1, toX, toY);
-    return (
-      <svg viewBox="0 0 560 240" className="w-full h-auto" role="img" aria-label="Trapezoidal rule subintervals approximating area under a curve">
-        <SvgGrid xAxisY={196} yAxisX={84} />
-        {xs.slice(0, -1).map((x0, i) => {
-          const x1 = xs[i + 1];
-          const pts = `${toX(x0)},196 ${toX(x0)},${toY(fn(x0))} ${toX(x1)},${toY(fn(x1))} ${toX(x1)},196`;
-          return (
-            <polygon
-              key={x0}
-              points={pts}
-              fill="rgba(56, 189, 248, 0.14)"
-              stroke="#38bdf8"
-              strokeWidth={1.3}
-            />
-          );
-        })}
-        <path d={curve} fill="none" stroke="#ffffff" strokeWidth={2.2} />
-        {xs.map((x, idx) => (
-          <g key={x}>
-            <circle cx={toX(x)} cy={toY(fn(x))} r={3.2} fill="#ffffff" />
-            <text x={toX(x) - 6} y={214} fill="#a3a3a3" fontSize="10" fontFamily="JetBrains Mono, monospace">
-              y{idx}
-            </text>
-          </g>
-        ))}
-        <text x={toX(1.05)} y={176} fill="#38bdf8" fontSize="11" fontFamily="JetBrains Mono, monospace">
-          h
-        </text>
-        <text x={toX(2.05)} y={176} fill="#38bdf8" fontSize="11" fontFamily="JetBrains Mono, monospace">
-          h
-        </text>
-        <text x={toX(3.05)} y={176} fill="#38bdf8" fontSize="11" fontFamily="JetBrains Mono, monospace">
-          h
-        </text>
-      </svg>
-    );
-  },
-};
 
 const SCATTER_REGRESSION_DIAGRAM: DiagramSpec = {
   title: 'Bivariate Scatter Plot & Least-Squares Line',
@@ -982,12 +934,163 @@ const NORMAL_DISTRIBUTION_DIAGRAM: DiagramSpec = {
   },
 };
 
+const COURT_HIERARCHY_DIAGRAM: DiagramSpec = {
+  title: 'NSW & Federal Criminal Court Hierarchy',
+  caption:
+    'Criminal matters enter at original jurisdiction (Local, Children\'s, District, or Supreme Court) and escalate upward via appeal to the CCA and High Court.',
+  render: () => (
+    <svg viewBox="0 0 560 250" className="w-full h-auto" role="img" aria-label="NSW and Federal criminal court hierarchy diagram">
+      {/* High Court */}
+      <rect x={180} y={14} width={200} height={32} rx={6} fill="#1f1f1f" stroke="#38bdf8" strokeWidth={1.6} />
+      <text x={280} y={34} textAnchor="middle" fill="#ffffff" fontSize="11" fontFamily="JetBrains Mono, monospace">
+        High Court of Australia
+      </text>
+
+      {/* Arrow up to High Court */}
+      <line x1={280} y1={64} x2={280} y2={48} stroke="#525252" strokeWidth={1.5} />
+      <polygon points="280,45 276.5,52 283.5,52" fill="#525252" />
+
+      {/* Court of Criminal Appeal */}
+      <rect x={165} y={64} width={230} height={32} rx={6} fill="#181818" stroke="#404040" strokeWidth={1.4} />
+      <text x={280} y={84} textAnchor="middle" fill="#d4d4d4" fontSize="11" fontFamily="JetBrains Mono, monospace">
+        NSW Court of Criminal Appeal
+      </text>
+
+      {/* Arrow up to CCA */}
+      <line x1={280} y1={114} x2={280} y2={98} stroke="#525252" strokeWidth={1.5} />
+      <polygon points="280,95 276.5,102 283.5,102" fill="#525252" />
+
+      {/* Supreme Court */}
+      <rect x={180} y={114} width={200} height={30} rx={6} fill="#181818" stroke="#404040" strokeWidth={1.4} />
+      <text x={280} y={133} textAnchor="middle" fill="#d4d4d4" fontSize="11" fontFamily="JetBrains Mono, monospace">
+        Supreme Court (Serious Indictable)
+      </text>
+
+      {/* Arrow up to Supreme */}
+      <line x1={280} y1={162} x2={280} y2={146} stroke="#525252" strokeWidth={1.5} />
+      <polygon points="280,143 276.5,150 283.5,150" fill="#525252" />
+
+      {/* District Court */}
+      <rect x={180} y={162} width={200} height={30} rx={6} fill="#181818" stroke="#404040" strokeWidth={1.4} />
+      <text x={280} y={181} textAnchor="middle" fill="#d4d4d4" fontSize="11" fontFamily="JetBrains Mono, monospace">
+        District Court (Indictable + Jury)
+      </text>
+
+      {/* Arrow up to District */}
+      <line x1={280} y1={210} x2={280} y2={194} stroke="#525252" strokeWidth={1.5} />
+      <polygon points="280,191 276.5,198 283.5,198" fill="#525252" />
+
+      {/* Lower Courts */}
+      <rect x={28} y={210} width={145} height={30} rx={6} fill="#181818" stroke="#404040" strokeWidth={1.4} />
+      <text x={100.5} y={229} textAnchor="middle" fill="#a3a3a3" fontSize="10.5" fontFamily="JetBrains Mono, monospace">
+        Children&apos;s Court
+      </text>
+
+      <rect x={188} y={210} width={184} height={30} rx={6} fill="#181818" stroke="#34d399" strokeWidth={1.5} />
+      <text x={280} y={229} textAnchor="middle" fill="#ffffff" fontSize="10.5" fontFamily="JetBrains Mono, monospace">
+        Local Court (Summary / Committal)
+      </text>
+
+      <rect x={387} y={210} width={145} height={30} rx={6} fill="#181818" stroke="#404040" strokeWidth={1.4} />
+      <text x={459.5} y={229} textAnchor="middle" fill="#a3a3a3" fontSize="10.5" fontFamily="JetBrains Mono, monospace">
+        Coroner&apos;s Court
+      </text>
+
+      <text x={410} y={120} fill="#38bdf8" fontSize="10" fontFamily="JetBrains Mono, monospace">
+        Appellate Escalation
+      </text>
+    </svg>
+  ),
+};
+
+const CPA_NETWORK_DIAGRAM: DiagramSpec = {
+  title: 'Critical Path Analysis (CPA) Network Example',
+  caption:
+    'Critical path (highlighted) takes the longest duration (3 + 5 + 2 = 10 days) and determines minimum completion time; non-critical task C has 2 days of float.',
+  render: () => (
+    <svg viewBox="0 0 560 200" className="w-full h-auto" role="img" aria-label="Critical path analysis network diagram">
+      {/* Critical edges: Start -> A -> B -> Finish */}
+      <line x1={74} y1={100} x2={176} y2={62} stroke="#38bdf8" strokeWidth={2.2} />
+      <line x1={214} y1={62} x2={346} y2={62} stroke="#38bdf8" strokeWidth={2.2} />
+      <line x1={384} y1={62} x2={484} y2={100} stroke="#38bdf8" strokeWidth={2.2} />
+
+      {/* Non-critical edge: Start -> C -> Finish */}
+      <line x1={74} y1={100} x2={262} y2={152} stroke="#525252" strokeDasharray="4 3" strokeWidth={1.6} />
+      <line x1={300} y1={152} x2={484} y2={100} stroke="#525252" strokeDasharray="4 3" strokeWidth={1.6} />
+
+      {/* Nodes */}
+      <circle cx={56} cy={100} r={18} fill="#181818" stroke="#ffffff" strokeWidth={1.8} />
+      <text x={56} y={104} textAnchor="middle" fill="#ffffff" fontSize="10" fontFamily="JetBrains Mono, monospace">Start</text>
+
+      <circle cx={195} cy={62} r={18} fill="#181818" stroke="#38bdf8" strokeWidth={1.8} />
+      <text x={195} y={66} textAnchor="middle" fill="#38bdf8" fontSize="11" fontFamily="JetBrains Mono, monospace">A</text>
+
+      <circle cx={365} cy={62} r={18} fill="#181818" stroke="#38bdf8" strokeWidth={1.8} />
+      <text x={365} y={66} textAnchor="middle" fill="#38bdf8" fontSize="11" fontFamily="JetBrains Mono, monospace">B</text>
+
+      <circle cx={281} cy={152} r={18} fill="#181818" stroke="#737373" strokeWidth={1.5} />
+      <text x={281} y={156} textAnchor="middle" fill="#d4d4d4" fontSize="11" fontFamily="JetBrains Mono, monospace">C</text>
+
+      <circle cx={504} cy={100} r={18} fill="#181818" stroke="#ffffff" strokeWidth={1.8} />
+      <text x={504} y={104} textAnchor="middle" fill="#ffffff" fontSize="10" fontFamily="JetBrains Mono, monospace">End</text>
+
+      {/* Durations */}
+      <text x={122} y={68} fill="#38bdf8" fontSize="10.5" fontFamily="JetBrains Mono, monospace">3d</text>
+      <text x={274} y={52} fill="#38bdf8" fontSize="10.5" fontFamily="JetBrains Mono, monospace">5d</text>
+      <text x={436} y={68} fill="#38bdf8" fontSize="10.5" fontFamily="JetBrains Mono, monospace">2d</text>
+      <text x={156} y={142} fill="#a3a3a3" fontSize="10.5" fontFamily="JetBrains Mono, monospace">4d</text>
+      <text x={392} y={142} fill="#a3a3a3" fontSize="10.5" fontFamily="JetBrains Mono, monospace">4d</text>
+
+      <text x={280} y={24} textAnchor="middle" fill="#38bdf8" fontSize="11" fontFamily="JetBrains Mono, monospace">
+        Critical Path = 10 days (0 float)
+      </text>
+      <text x={281} y={188} textAnchor="middle" fill="#a3a3a3" fontSize="10.5" fontFamily="JetBrains Mono, monospace">
+        Non-critical path = 8 days (2 days float)
+      </text>
+    </svg>
+  ),
+};
+
+const PRODUCT_LIFE_CYCLE_DIAGRAM: DiagramSpec = {
+  title: 'Product Life Cycle (PLC) Sales & Profit Curve',
+  caption:
+    'Sales peak during Maturity while profit peaks earlier at late Growth/early Maturity before price competition erodes margins in Decline.',
+  render: () => {
+    const salesCurve = 'M 64 190 C 120 185, 165 110, 235 66 C 305 32, 365 44, 415 80 C 455 110, 488 152, 515 178';
+    const profitCurve = 'M 64 206 C 125 208, 175 154, 240 112 C 300 84, 348 92, 392 128 C 435 162, 478 190, 515 202';
+    return (
+      <svg viewBox="0 0 560 240" className="w-full h-auto" role="img" aria-label="Product life cycle stages showing sales and profit curves">
+        <SvgGrid xAxisY={194} yAxisX={64} />
+        {[155, 275, 395].map((x) => (
+          <line key={x} x1={x} y1={24} x2={x} y2={194} stroke="#333333" strokeDasharray="4 4" strokeWidth={1.2} />
+        ))}
+        <path d={salesCurve} fill="none" stroke="#ffffff" strokeWidth={2.2} />
+        <path d={profitCurve} fill="none" stroke="#34d399" strokeWidth={2} />
+
+        <text x={110} y={36} textAnchor="middle" fill="#a3a3a3" fontSize="10" fontFamily="JetBrains Mono, monospace">Intro</text>
+        <text x={215} y={36} textAnchor="middle" fill="#a3a3a3" fontSize="10" fontFamily="JetBrains Mono, monospace">Growth</text>
+        <text x={335} y={36} textAnchor="middle" fill="#a3a3a3" fontSize="10" fontFamily="JetBrains Mono, monospace">Maturity</text>
+        <text x={460} y={36} textAnchor="middle" fill="#a3a3a3" fontSize="10" fontFamily="JetBrains Mono, monospace">Decline</text>
+
+        <text x={450} y={90} fill="#ffffff" fontSize="11" fontFamily="JetBrains Mono, monospace">Sales</text>
+        <text x={450} y={142} fill="#34d399" fontSize="11" fontFamily="JetBrains Mono, monospace">Profit</text>
+        <text x={522} y={208} fill="#a3a3a3" fontSize="10" fontFamily="JetBrains Mono, monospace">Time</text>
+      </svg>
+    );
+  },
+};
+
 const DIAGRAM_BY_DOT_POINT: Record<string, DiagramSpec> = {
+  // Legal Studies
+  'trial-court-jurisdiction': COURT_HIERARCHY_DIAGRAM,
+
+  // Business Studies
+  'ops-processes-sequencing-scheduling': CPA_NETWORK_DIAGRAM,
+  'mkt-situational-analysis': PRODUCT_LIFE_CYCLE_DIAGRAM,
+
   // Physics Module 5
-  'phys-m5-projectile-components': PROJECTILE_DIAGRAM,
   'phys-m5-projectile-deriving-symmetrical': PROJECTILE_DIAGRAM,
   'phys-m5-ucm-banked-tracks': BANKED_TRACK_DIAGRAM,
-  'phys-m5-orbital-velocity-period': ORBITAL_POTENTIAL_DIAGRAM,
   'phys-m5-gravitational-potential-energy': ORBITAL_POTENTIAL_DIAGRAM,
 
   // Mathematics Advanced
@@ -995,7 +1098,6 @@ const DIAGRAM_BY_DOT_POINT: Record<string, DiagramSpec> = {
   'ma-f1-hyperbolas-inverse-variation': HYPERBOLA_DIAGRAM,
   'ma-f1-absolute-value': ABS_VALUE_DIAGRAM,
   'ma-f2-translations': TRANSFORMATIONS_DIAGRAM,
-  'ma-f2-combined-transformations': TRANSFORMATIONS_DIAGRAM,
   'ma-f2-reciprocal-graphs': RECIPROCAL_GRAPH_DIAGRAM,
   'ma-t1-radians-exact-values': EXACT_TRIANGLES_DIAGRAM,
   'ma-t2-unit-circle-astc': UNIT_CIRCLE_DIAGRAM,
@@ -1003,15 +1105,12 @@ const DIAGRAM_BY_DOT_POINT: Record<string, DiagramSpec> = {
   'ma-t3-period-frequency': TRIG_WAVE_DIAGRAM,
   'ma-t3-tan-transformations': TAN_GRAPH_DIAGRAM,
   'ma-c1-secant-tangent-continuity': SECANT_TANGENT_DIAGRAM,
-  'ma-c1-first-principles': SECANT_TANGENT_DIAGRAM,
   'ma-e1-euler-number-graphs': EXP_LOG_INVERSE_DIAGRAM,
   'ma-e1-log-definition-graphs': EXP_LOG_INVERSE_DIAGRAM,
   'ma-c3-concavity-inflection': CURVE_SKETCHING_DIAGRAM,
   'ma-c3-curve-sketching': CURVE_SKETCHING_DIAGRAM,
   'ma-c4-signed-area-axis': SIGNED_AREA_DIAGRAM,
-  'ma-c4-trapezoidal-rule': TRAPEZOIDAL_RULE_DIAGRAM,
   'ma-s2-correlation-least-squares': SCATTER_REGRESSION_DIAGRAM,
-  'ma-s3-normal-empirical-zscores': NORMAL_DISTRIBUTION_DIAGRAM,
   'ma-s3-standard-normal-tables-inverse': NORMAL_DISTRIBUTION_DIAGRAM,
 };
 

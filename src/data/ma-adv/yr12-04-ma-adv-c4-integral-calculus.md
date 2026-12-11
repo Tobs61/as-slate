@@ -42,8 +42,31 @@ Integration reverses differentiation: raising each power by one and dividing by 
 | \(f(x) = (ax + b)^n \quad (n \neq -1)\) | Linear inside power \(n\) | \(\frac{(ax + b)^{n+1}}{a(n + 1)} + C\) (never expand high powers!) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Power & Linear Composite Integration Laws:** $$\int x^n\,dx = \frac{x^{n+1}}{n+1} + C \; (n \neq -1), \qquad \int (ax + b)^n\,dx = \frac{(ax + b)^{n+1}}{a(n + 1)} + C \; (n \neq -1)$$
-- **[Worked Example] Worked Example: Finding a Curve From Its Gradient and a Point:** Given \(f'(x) = 3\sqrt{x} - \frac{4}{x^2}\) for \(x > 0\) and \(f(1) = 7\), find \(f(x)\). Rewrite in index form: \(f'(x) = 3x^{1/2} - 4x^{-2}\). Integrating term by term gives \(f(x) = 3\cdot\frac{x^{3/2}}{3/2} - 4\cdot\frac{x^{-1}}{-1} + C = 2x^{3/2} + \frac{4}{x} + C\). Substituting \(f(1) = 7\) yields \(2(1) + \frac{4}{1} + C = 7 \implies C = 1\), so \(f(x) = 2x\sqrt{x} + \frac{4}{x} + 1\).
+- **[Formula] Power & Linear Composite Integration Laws:**
+  $$
+  \begin{aligned}
+  \int x^n\,dx &= \frac{x^{n+1}}{n+1} + C \quad (n \neq -1) \\
+  \int (ax + b)^n\,dx &= \frac{(ax + b)^{n+1}}{a(n + 1)} + C \quad (n \neq -1)
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Finding a Curve From Its Gradient and a Point:** Given \(f'(x) = 3\sqrt{x} - \frac{4}{x^2}\) for \(x > 0\) and \(f(1) = 7\), find \(f(x)\).
+  1. Rewrite \(f'(x)\) in index form and integrate term by term:
+     $$
+     \begin{aligned}
+     f'(x) &= 3x^{1/2} - 4x^{-2} \\
+     f(x) &= 3\cdot\frac{x^{3/2}}{3/2} - 4\cdot\frac{x^{-1}}{-1} + C \\
+     &= 2x^{3/2} + \frac{4}{x} + C
+     \end{aligned}
+     $$
+  2. Use \(f(1) = 7\) to solve for \(C\):
+     $$
+     \begin{aligned}
+     2(1) + \frac{4}{1} + C &= 7 \\
+     C &= 1
+     \end{aligned}
+     $$
+  3. State the exact curve equation:
+     $$f(x) = 2x\sqrt{x} + \frac{4}{x} + 1$$
 
 ### Cases & Evidence
 - **Pre-Integration Expansion & Division:** Just like differentiation, there is no product or quotient rule for basic integrals, expand `(x + 1)(x - 3)` or split `\frac{x^3 + 2}{\sqrt{x}}` into single power terms *before* integrating.
@@ -80,8 +103,29 @@ Integrating an exponential function divides by the inner exponent's slope withou
 | \(\int \frac{f'(x)}{f(x)}\,dx\) | \(\ln\|f(x)\| + C\) | Can drop absolute value bars when \(f(x) > 0\) everywhere (e.g. \(x^2 + 3\)) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Exponential & Reciprocal Integration Rules:** $$\int e^{ax+b}\,dx = \frac{1}{a}e^{ax+b} + C, \qquad \int a^{kx}\,dx = \frac{a^{kx}}{k\ln a} + C, \qquad \int \frac{f'(x)}{f(x)}\,dx = \ln|f(x)| + C$$
-- **[Worked Example] Worked Example: Adjusting Numerators for \(\frac{f'(x)}{f(x)}\) Integrals:** Evaluate (a) \(\int \left(4e^{-2x} + \frac{3}{2x + 5}\right)dx\) and (b) \(\int \frac{x}{x^2 + 3}\,dx\). For (a), integrating term by term gives \(\frac{4}{-2}e^{-2x} + \frac{3}{2}\ln|2x + 5| + C = -2e^{-2x} + \frac{3}{2}\ln|2x + 5| + C\). For (b), note the derivative of \(x^2 + 3\) is \(2x\): multiply inside by \(2\) and outside by \(\frac{1}{2}\) to obtain \(\frac{1}{2}\int \frac{2x}{x^2 + 3}\,dx = \frac{1}{2}\ln(x^2 + 3) + C\).
+- **[Formula] Exponential & Reciprocal Integration Rules:**
+  $$
+  \begin{aligned}
+  \int e^{ax+b}\,dx &= \frac{1}{a}e^{ax+b} + C \\
+  \int a^{kx}\,dx &= \frac{a^{kx}}{k\ln a} + C \\
+  \int \frac{f'(x)}{f(x)}\,dx &= \ln|f(x)| + C
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Adjusting Numerators for \(\frac{f'(x)}{f(x)}\) Integrals:** Evaluate (a) \(\int \left(4e^{-2x} + \frac{3}{2x + 5}\right)dx\) and (b) \(\int \frac{x}{x^2 + 3}\,dx\).
+  1. Part (a) integrate term by term, dividing by inner linear slopes \(-2\) and \(2\):
+     $$
+     \begin{aligned}
+     \int \left(4e^{-2x} + \frac{3}{2x + 5}\right)dx &= \frac{4}{-2}e^{-2x} + \frac{3}{2}\ln|2x + 5| + C \\
+     &= -2e^{-2x} + \frac{3}{2}\ln|2x + 5| + C
+     \end{aligned}
+     $$
+  2. Part (b) match \(\frac{d}{dx}(x^2 + 3) = 2x\) by inserting \(\frac{1}{2} \cdot 2\):
+     $$
+     \begin{aligned}
+     \int \frac{x}{x^2 + 3}\,dx &= \frac{1}{2}\int \frac{2x}{x^2 + 3}\,dx \\
+     &= \frac{1}{2}\ln(x^2 + 3) + C
+     \end{aligned}
+     $$
 
 ### Cases & Evidence
 - **Why \(\frac{1}{(2x+5)^2}\) Is NOT a Logarithm:** Only power \(-1\) integrates to a logarithm; \(\int \frac{1}{(2x+5)^2}\,dx = \int (2x + 5)^{-2}\,dx = -\frac{1}{2(2x + 5)} + C\) follows the power rule!
@@ -119,8 +163,29 @@ Trigonometric integration reverses the derivative cycle, so \(\cos\) integrates 
 | \(\sec^2(ax + b)\) | \(2a\sec^2(ax + b)\tan(ax + b)\) | \(+\frac{1}{a}\tan(ax + b) + C\) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Trigonometric & Reverse-Chain Integrals:** $$\int \cos(ax+b)\,dx = \frac{1}{a}\sin(ax+b) + C, \qquad \int \sin(ax+b)\,dx = -\frac{1}{a}\cos(ax+b) + C, \qquad \int f'(x)[f(x)]^n\,dx = \frac{[f(x)]^{n+1}}{n+1} + C$$
-- **[Worked Example] Worked Example: Trigonometric & Exponential Reverse-Chain Integrals:** Find (a) \(\int \left[3\sin(2x) - \sec^2\left(\frac{x}{2}\right)\right]dx\) and (b) \(\int x e^{x^2}\,dx\). For (a), integrate term by term dividing by inner slopes \(2\) and \(\frac{1}{2}\): \(-\frac{3}{2}\cos(2x) - 2\tan\left(\frac{x}{2}\right) + C\). For (b), rewrite as \(\frac{1}{2}\int 2x e^{x^2}\,dx\) to match \(\int f'(x)e^{f(x)}\,dx\), giving \(\frac{1}{2}e^{x^2} + C\).
+- **[Formula] Trigonometric & Reverse-Chain Integrals:**
+  $$
+  \begin{aligned}
+  \int \cos(ax+b)\,dx &= \frac{1}{a}\sin(ax+b) + C \\
+  \int \sin(ax+b)\,dx &= -\frac{1}{a}\cos(ax+b) + C \\
+  \int f'(x)[f(x)]^n\,dx &= \frac{[f(x)]^{n+1}}{n+1} + C
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Trigonometric & Exponential Reverse-Chain Integrals:** Find (a) \(\int \left[3\sin(2x) - \sec^2\left(\frac{x}{2}\right)\right]dx\) and (b) \(\int x e^{x^2}\,dx\).
+  1. Part (a) integrate each trig term and divide by inner coefficients \(2\) and \(\frac{1}{2}\):
+     $$
+     \begin{aligned}
+     \int \left[3\sin(2x) - \sec^2\left(\frac{x}{2}\right)\right]dx &= -\frac{3}{2}\cos(2x) - \frac{1}{1/2}\tan\left(\frac{x}{2}\right) + C \\
+     &= -\frac{3}{2}\cos(2x) - 2\tan\left(\frac{x}{2}\right) + C
+     \end{aligned}
+     $$
+  2. Part (b) match \(\int f'(x)e^{f(x)}\,dx\) by introducing \(\frac{1}{2} \cdot 2\):
+     $$
+     \begin{aligned}
+     \int x e^{x^2}\,dx &= \frac{1}{2}\int 2x e^{x^2}\,dx \\
+     &= \frac{1}{2}e^{x^2} + C
+     \end{aligned}
+     $$
 
 ### Cases & Evidence
 - **Pythagorean Rewrites Before Integration:** When asked for \(\int \tan^2 x\,dx\) or \(\int (1 + \tan^2 x)\,dx\), substitute \(\tan^2 x = \sec^2 x - 1\) using \(\sin^2 x + \cos^2 x = 1\) so every term matches a standard table integral.
@@ -159,8 +224,30 @@ Summing thin rectangular strips under a curve leads as strip width shrinks to ze
 | Even Symmetry | \(f(-x) = f(x) \implies \int_{-a}^a f(x)\,dx = 2\int_0^a f(x)\,dx\) | Replaces messy negative lower bound with \(x = 0\) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Fundamental Theorem of Calculus & Parity Rules:** $$\int_a^b f(x)\,dx = \Big[F(x)\Big]_a^b = F(b) - F(a), \qquad \int_{-a}^a f_{\text{odd}}(x)\,dx = 0, \qquad \int_{-a}^a f_{\text{even}}(x)\,dx = 2\int_0^a f_{\text{even}}(x)\,dx$$
-- **[Worked Example] Worked Example: Combining Exact Bounds and Even/Odd Symmetry:** Evaluate \(\int_0^{\pi/4} \sec^2 x\,dx + \int_{-2}^2 (x^5 - 3x^3 + 4)\,dx\). By FTC, \(\int_0^{\pi/4} \sec^2 x\,dx = [\tan x]_0^{\pi/4} = \tan\left(\frac{\pi}{4}\right) - \tan 0 = 1\). Because \(x^5 - 3x^3\) is odd over the symmetric interval \([-2, 2]\), its integral vanishes, while the even constant \(4\) integrates to \(2\int_0^2 4\,dx = 16\). Summing both parts yields \(1 + 16 = 17\).
+- **[Formula] Fundamental Theorem of Calculus & Parity Rules:**
+  $$
+  \begin{aligned}
+  \int_a^b f(x)\,dx &= \Big[F(x)\Big]_a^b = F(b) - F(a) \\
+  \int_{-a}^a f_{\text{odd}}(x)\,dx &= 0 \\
+  \int_{-a}^a f_{\text{even}}(x)\,dx &= 2\int_0^a f_{\text{even}}(x)\,dx
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Combining Exact Bounds and Even/Odd Symmetry:** Evaluate \(\int_0^{\pi/4} \sec^2 x\,dx + \int_{-2}^2 (x^5 - 3x^3 + 4)\,dx\).
+  1. Evaluate the first definite integral via FTC:
+     $$
+     \begin{aligned}
+     \int_0^{\pi/4} \sec^2 x\,dx &= \Big[\tan x\Big]_0^{\pi/4} \\
+     &= \tan\left(\frac{\pi}{4}\right) - \tan 0 = 1
+     \end{aligned}
+     $$
+  2. Split the symmetric interval \([-2, 2]\) into odd and even parts:
+     $$
+     \begin{aligned}
+     \int_{-2}^2 (x^5 - 3x^3)\,dx &= 0 \quad (\text{odd function}) \\
+     \int_{-2}^2 4\,dx &= 2\int_0^2 4\,dx = 16 \quad (\text{even constant})
+     \end{aligned}
+     $$
+  3. Sum both components: \(1 + 0 + 16 = 17\).
 
 ### Cases & Evidence
 - **Lower-Bound Zero Myth:** Unlike polynomials where \(F(0) = 0\), terms such as \(e^0 = 1\) and \(\cos 0 = 1\) do *not* disappear at the lower bound \(x = 0\); always compute \(F(0)\) explicitly.
@@ -197,8 +284,32 @@ While a definite integral counts regions below the \(x\)-axis as negative, physi
 | Bounded against \(y\)-axis from \(y = c\) to \(y = d\) | \(A = \int_c^d x\,dy\) (when \(x \ge 0\)) | Rearrange curve equation cleanly into \(x = g(y)\) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Total Bounded Area & y-Axis Area:** $$\text{Total Area} = \int_a^b |f(x)|\,dx, \qquad \text{Area to } y\text{-axis} = \int_c^d |x|\,dy$$
-- **[Worked Example] Worked Example: Avoiding Cancellation Across an x-Intercept:** Find the total area enclosed between \(y = x^2 - 4\) and the \(x\)-axis from \(x = 0\) to \(x = 3\). Solving \(x^2 - 4 = 0\) locates an \(x\)-intercept at \(x = 2 \in (0, 3)\), with the curve below the axis on \([0, 2]\) and above on \([2, 3]\). Below-axis area is \(A_1 = \int_0^2 (4 - x^2)\,dx = \left[4x - \frac{x^3}{3}\right]_0^2 = \frac{16}{3}\); above-axis area is \(A_2 = \int_2^3 (x^2 - 4)\,dx = \left[\frac{x^3}{3} - 4x\right]_2^3 = -3 - \left(-\frac{16}{3}\right) = \frac{7}{3}\). Total area is \(\frac{16}{3} + \frac{7}{3} = \frac{23}{3}\text{ units}^2\).
+- **[Formula] Total Bounded Area & y-Axis Area:**
+  $$
+  \begin{aligned}
+  \text{Total Area} &= \int_a^b |f(x)|\,dx \\
+  \text{Area to } y\text{-axis} &= \int_c^d |x|\,dy
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Avoiding Cancellation Across an x-Intercept:** Find the total area enclosed between \(y = x^2 - 4\) and the \(x\)-axis from \(x = 0\) to \(x = 3\).
+  1. Locate the \(x\)-intercept inside \((0, 3)\): \(x^2 - 4 = 0 \implies x = 2\) (curve is below on \([0, 2]\), above on \([2, 3]\)).
+  2. Integrate the below-axis region \([0, 2]\) negated as \(4 - x^2\):
+     $$
+     \begin{aligned}
+     A_1 &= \int_0^2 (4 - x^2)\,dx \\
+     &= \left[4x - \frac{x^3}{3}\right]_0^2 = \frac{16}{3}
+     \end{aligned}
+     $$
+  3. Integrate the above-axis region \([2, 3]\):
+     $$
+     \begin{aligned}
+     A_2 &= \int_2^3 (x^2 - 4)\,dx \\
+     &= \left[\frac{x^3}{3} - 4x\right]_2^3 \\
+     &= -3 - \left(-\frac{16}{3}\right) = \frac{7}{3}
+     \end{aligned}
+     $$
+  4. Sum both positive areas:
+     $$A = \frac{16}{3} + \frac{7}{3} = \frac{23}{3}\text{ units}^2$$
 
 ### Cases & Evidence
 - **Indirect \(\int \ln x\,dx\) Via the y-Axis:** Because \(\int \ln x\,dx\) is outside standard Mathematics Advanced tables, HSC questions routinely ask for the area between \(y = \ln x\) and the \(y\)-axis so you rearrange \(x = e^y\) and integrate \(\int e^y\,dy\) instead!
@@ -235,8 +346,27 @@ Integrating the vertical height difference between the upper curve and the lower
 | Area bounded between \(x = f(y)\) and \(x = g(y)\) | \(\int_c^d [f_{\text{right}}(y) - g_{\text{left}}(y)]\,dy\) | Choose horizontal strips whenever a curve bends back on \(x\) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Area Between Two Curves:** $$A = \int_a^b \left[y_{\text{upper}}(x) - y_{\text{lower}}(x)\right]dx$$
-- **[Worked Example] Worked Example: Area Between a Parabola and a Line:** Find the area enclosed between \(y = 6 - x^2\) and \(y = x\). Solve \(6 - x^2 = x \implies x^2 + x - 6 = 0 \implies (x + 3)(x - 2) = 0\), giving intersections at \(x = -3\) and \(x = 2\). At \(x = 0\), \(6 - 0^2 > 0\), confirming \(y = 6 - x^2\) is the upper curve on \([-3, 2]\). Integrate \(A = \int_{-3}^2 (6 - x^2 - x)\,dx = \left[6x - \frac{x^3}{3} - \frac{x^2}{2}\right]_{-3}^2 = \left(12 - \frac{8}{3} - 2\right) - \left(-18 + 9 - \frac{9}{2}\right) = \frac{22}{3} + \frac{27}{2} = \frac{125}{6}\text{ units}^2\).
+- **[Formula] Area Between Two Curves:**
+  $$A = \int_a^b \left[y_{\text{upper}}(x) - y_{\text{lower}}(x)\right]dx$$
+- **[Worked Example] Worked Example: Area Between a Parabola and a Line:** Find the area enclosed between \(y = 6 - x^2\) and \(y = x\).
+  1. Solve intersection points:
+     $$
+     \begin{aligned}
+     6 - x^2 &= x \\
+     x^2 + x - 6 &= 0 \\
+     (x + 3)(x - 2) &= 0 \implies x = -3, \; x = 2
+     \end{aligned}
+     $$
+  2. Check upper vs lower at midpoint \(x = 0\): \(6 - 0^2 > 0\), so \(y = 6 - x^2\) sits above \(y = x\) on \([-3, 2]\).
+  3. Set up and evaluate the upper-minus-lower integral:
+     $$
+     \begin{aligned}
+     A &= \int_{-3}^2 \left(6 - x^2 - x\right)dx \\
+     &= \left[6x - \frac{x^3}{3} - \frac{x^2}{2}\right]_{-3}^2 \\
+     &= \left(12 - \frac{8}{3} - 2\right) - \left(-18 + 9 - \frac{9}{2}\right) \\
+     &= \frac{22}{3} + \frac{27}{2} = \frac{125}{6}\text{ units}^2
+     \end{aligned}
+     $$
 
 ### Cases & Evidence
 - **Subtracting Polynomials Before Integrating:** Always simplify \(f(x) - g(x)\) into one combined expression *before* integrating rather than evaluating \(\int_a^b f\) and \(\int_a^b g\) separately; it halves the arithmetic and prevents bound errors.
@@ -273,8 +403,32 @@ When a continuous integrand lacks an elementary closed-form primitive, or data a
 | Linear (\(f''(x) = 0\)) | Top chord coincides identically with line | Exact (\(0\) error) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] NESA Composite Trapezoidal Formula:** $$\int_a^b f(x)\,dx \approx \frac{b - a}{2n}\Big[f(a) + f(b) + 2\big(f(x_1) + \dots + f(x_{n-1})\big)\Big], \qquad h = \frac{b - a}{n}$$
-- **[Worked Example] Worked Example: Approximating \(\int_0^2 \frac{1}{1 + x^2}\,dx\) With Four Sub-Intervals:** Approximate \(\int_0^2 \frac{1}{1 + x^2}\,dx\) using \(n = 4\) sub-intervals (\(5\) function values) to \(3\) decimal places. Here \(h = \frac{2 - 0}{4} = 0.5\), giving nodes \(0, 0.5, 1, 1.5, 2\) with heights \(1\), \(0.8\), \(0.5\), \(\frac{4}{13} \approx 0.30769\), and \(0.2\). Multiplying by \(\frac{h}{2} = 0.25\) gives \(0.25\left[1 + 0.2 + 2\left(0.8 + 0.5 + \frac{4}{13}\right)\right] \approx 0.25(4.41538) \approx 1.104\).
+- **[Formula] NESA Composite Trapezoidal Formula:**
+  $$
+  \begin{aligned}
+  h &= \frac{b - a}{n} \\
+  \int_a^b f(x)\,dx &\approx \frac{h}{2}\Big[f(a) + f(b) + 2\big(f(x_1) + \dots + f(x_{n-1})\big)\Big]
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Approximating \(\int_0^2 \frac{1}{1 + x^2}\,dx\) With Four Sub-Intervals:** Approximate \(\int_0^2 \frac{1}{1 + x^2}\,dx\) using \(n = 4\) sub-intervals (\(5\) function values) to \(3\) decimal places.
+  1. Compute step width and table nodes: \(h = \frac{2 - 0}{4} = 0.5\), giving nodes \(x_i \in \{0, \, 0.5, \, 1, \, 1.5, \, 2\}\).
+  2. Evaluate integrand heights \(f(x) = \frac{1}{1 + x^2}\):
+     $$
+     \begin{aligned}
+     f(0) &= 1 \\
+     f(0.5) &= 0.8 \\
+     f(1) &= 0.5 \\
+     f(1.5) &= \frac{4}{13} \approx 0.30769 \\
+     f(2) &= 0.2
+     \end{aligned}
+     $$
+  3. Substitute into the composite trapezoidal rule with \(\frac{h}{2} = 0.25\):
+     $$
+     \begin{aligned}
+     \int_0^2 \frac{1}{1 + x^2}\,dx &\approx 0.25\left[1 + 0.2 + 2\left(0.8 + 0.5 + \frac{4}{13}\right)\right] \\
+     &\approx 0.25(4.41538) \approx 1.104
+     \end{aligned}
+     $$
 
 ### Cases & Evidence
 - **"n Sub-Intervals" vs "k Function Values" Wording Trap:** Exam prompts alternate between stating "\(4\) sub-intervals" (\(n = 4\)) and "\(4\) function values" (meaning \(n = 3\) intervals!); always count the gaps \(h = \frac{b-a}{n}\) between points carefully.

@@ -1,5 +1,5 @@
 ---
-coursePart: "Part I of the Core: Crime"
+coursePart: "Year 12 · Part I of the Core: Crime"
 weighting: "30% of HSC course time"
 principalFocus: "Through the use of a range of contemporary examples, students investigate criminal law, processes and institutions and the tension between community interests and individual rights and freedoms."
 themesAndChallenges:

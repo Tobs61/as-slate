@@ -1,5 +1,5 @@
 ---
-coursePart: "Part II of the Core: Human Rights"
+coursePart: "Year 12 · Part II of the Core: Human Rights"
 weighting: "20% of HSC course time"
 principalFocus: "Through the use of a range of contemporary examples, students investigate the notion of human rights and assess the extent to which legal systems embody such human rights and promote them in practice."
 themesAndChallenges:

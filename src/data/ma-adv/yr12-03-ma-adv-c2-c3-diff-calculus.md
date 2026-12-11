@@ -42,8 +42,29 @@ Measuring angles in radians yields clean trigonometric derivatives where \(\sin 
 | \(\tan x \to \sec^2 x\) | \(y = \tan[f(x)]\) | \(\frac{dy}{dx} = f'(x)\sec^2[f(x)] = \frac{f'(x)}{\cos^2[f(x)]}\) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Trigonometric Derivative Rules (Radian Measure):** $$\frac{d}{dx}[\sin f(x)] = f'(x)\cos f(x), \qquad \frac{d}{dx}[\cos f(x)] = -f'(x)\sin f(x), \qquad \frac{d}{dx}[\tan f(x)] = f'(x)\sec^2 f(x)$$
-- **[Worked Example] Worked Example: Trig Chain Rule and Tangent Gradient:** Differentiate \(y = 2\sin(3x)\) and find the tangent gradient at \(x = \frac{\pi}{9}\); also differentiate \(y = \cos^3(2x)\). For \(y = 2\sin(3x)\), the chain rule yields \(\frac{dy}{dx} = 6\cos(3x)\), so at \(x = \frac{\pi}{9}\), \(m_T = 6\cos\left(\frac{\pi}{3}\right) = 6\left(\frac{1}{2}\right) = 3\). For \(y = [\cos(2x)]^3\), differentiating the outer cube and inner cosine gives \(\frac{dy}{dx} = 3[\cos(2x)]^2 \cdot [-2\sin(2x)] = -6\cos^2(2x)\sin(2x)\).
+- **[Formula] Trigonometric Derivative Rules (Radian Measure):**
+  $$
+  \begin{aligned}
+  \frac{d}{dx}[\sin f(x)] &= f'(x)\cos f(x) \\
+  \frac{d}{dx}[\cos f(x)] &= -f'(x)\sin f(x) \\
+  \frac{d}{dx}[\tan f(x)] &= f'(x)\sec^2 f(x)
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Trig Chain Rule and Tangent Gradient:** Differentiate \(y = 2\sin(3x)\) and find the tangent gradient at \(x = \frac{\pi}{9}\); also differentiate \(y = \cos^3(2x)\).
+  1. Differentiate \(y = 2\sin(3x)\) and substitute \(x = \frac{\pi}{9}\):
+     $$
+     \begin{aligned}
+     \frac{dy}{dx} &= 6\cos(3x) \\
+     m_T &= 6\cos\left(\frac{\pi}{3}\right) = 6\left(\frac{1}{2}\right) = 3
+     \end{aligned}
+     $$
+  2. Rewrite \(y = [\cos(2x)]^3\) and apply the chain rule from outer power to inner cosine:
+     $$
+     \begin{aligned}
+     \frac{dy}{dx} &= 3[\cos(2x)]^2 \cdot \left[-2\sin(2x)\right] \\
+     &= -6\cos^2(2x)\sin(2x)
+     \end{aligned}
+     $$
 
 ### Cases & Evidence
 - **Why Radians Are Mandatory:** Because \(\lim_{h \to 0}\frac{\sin h}{h} = 1\) holds *only* when \(h\) is in radians, differentiating \(\sin(x^\circ)\) in degrees would introduce an unwanted factor of \(\frac{\pi}{180}\).
@@ -80,8 +101,24 @@ Differentiating a natural logarithm divides the inner derivative by the inner fu
 | \(y = \log_{10}(3x + 2)\) | Must convert base first | \(y = \frac{\ln(3x + 2)}{\ln 10} \implies y' = \frac{3}{(3x + 2)\ln 10}\) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Logarithmic Differentiation Formulas:** $$\frac{d}{dx}(\ln x) = \frac{1}{x}, \qquad \frac{d}{dx}\ln[f(x)] = \frac{f'(x)}{f(x)}, \qquad \frac{d}{dx}\log_a[f(x)] = \frac{f'(x)}{f(x)\ln a}$$
-- **[Worked Example] Worked Example: Splitting Before Differentiating a Complex Logarithm:** Differentiate \(y = \ln\left(\frac{x^2 e^{3x}}{\sqrt{x + 1}}\right)\) for \(x > 0\). Apply the product, quotient, and power log laws first: \(y = 2\ln x + \ln(e^{3x}) - \frac{1}{2}\ln(x + 1) = 2\ln x + 3x - \frac{1}{2}\ln(x + 1)\). Now differentiate term by term: \(\frac{dy}{dx} = \frac{2}{x} + 3 - \frac{1}{2(x + 1)}\).
+- **[Formula] Logarithmic Differentiation Formulas:**
+  $$
+  \begin{aligned}
+  \frac{d}{dx}(\ln x) &= \frac{1}{x} \\
+  \frac{d}{dx}\ln[f(x)] &= \frac{f'(x)}{f(x)} \\
+  \frac{d}{dx}\log_a[f(x)] &= \frac{f'(x)}{f(x)\ln a}
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Splitting Before Differentiating a Complex Logarithm:** Differentiate \(y = \ln\left(\frac{x^2 e^{3x}}{\sqrt{x + 1}}\right)\) for \(x > 0\).
+  1. Expand using the product, quotient, and power log laws before differentiating:
+     $$
+     \begin{aligned}
+     y &= 2\ln x + \ln(e^{3x}) - \frac{1}{2}\ln(x + 1) \\
+     &= 2\ln x + 3x - \frac{1}{2}\ln(x + 1)
+     \end{aligned}
+     $$
+  2. Differentiate cleanly term by term:
+     $$\frac{dy}{dx} = \frac{2}{x} + 3 - \frac{1}{2(x + 1)}$$
 
 ### Cases & Evidence
 - **Distinguishing \(\ln(x^n)\) From \((\ln x)^n\):** For \(\ln(x^3) = 3\ln x\), the derivative is \(\frac{3}{x}\); by contrast, for \((\ln x)^3\) the outer power chain rule applies first, yielding \(\frac{3(\ln x)^2}{x}\).
@@ -118,8 +155,24 @@ HSC examination questions routinely pair exponential, logarithmic, and trigonome
 | \(y = \ln(\sec x + \tan x)\) | \(\frac{\sec x\tan x + \sec^2 x}{\sec x + \tan x}\) | \(\frac{\sec x(\tan x + \sec x)}{\sec x + \tan x} = \sec x\) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Mixed Product Identity With \(e^{kx}\):** $$\frac{d}{dx}\left[e^{kx}g(x)\right] = e^{kx}\left[g'(x) + k\,g(x)\right]$$
-- **[Worked Example] Worked Example: Instantaneous Rate on a Damped Harmonic Wave:** Find \(\frac{dy}{dx}\) for \(y = e^{-2x}\sin(3x)\) and evaluate the tangent gradient at \(x = 0\). With \(u = e^{-2x}\) (\(u' = -2e^{-2x}\)) and \(v = \sin(3x)\) (\(v' = 3\cos(3x)\)), the product rule gives \(\frac{dy}{dx} = -2e^{-2x}\sin(3x) + 3e^{-2x}\cos(3x) = e^{-2x}[3\cos(3x) - 2\sin(3x)]\). Substituting \(x = 0\) gives \(e^0[3\cos 0 - 2\sin 0] = 3\).
+- **[Formula] Mixed Product Identity With \(e^{kx}\):**
+  $$\frac{d}{dx}\left[e^{kx}g(x)\right] = e^{kx}\left[g'(x) + k\,g(x)\right]$$
+- **[Worked Example] Worked Example: Instantaneous Rate on a Damped Harmonic Wave:** Find \(\frac{dy}{dx}\) for \(y = e^{-2x}\sin(3x)\) and evaluate the tangent gradient at \(x = 0\).
+  1. Identify product factors \(u = e^{-2x}\) (\(u' = -2e^{-2x}\)) and \(v = \sin(3x)\) (\(v' = 3\cos(3x)\)).
+  2. Apply the product rule and factor out \(e^{-2x}\):
+     $$
+     \begin{aligned}
+     \frac{dy}{dx} &= -2e^{-2x}\sin(3x) + 3e^{-2x}\cos(3x) \\
+     &= e^{-2x}\left[3\cos(3x) - 2\sin(3x)\right]
+     \end{aligned}
+     $$
+  3. Substitute \(x = 0\):
+     $$
+     \begin{aligned}
+     \left.\frac{dy}{dx}\right|_{x=0} &= e^0\left[3\cos 0 - 2\sin 0\right] \\
+     &= 3
+     \end{aligned}
+     $$
 
 ### Cases & Evidence
 - **Solving \(A\sin x + B\cos x = 0\) Without Squaring:** When setting \(-2\sin(3x) + 3\cos(3x) = 0\) for stationary points, divide by \(\cos(3x)\) (after checking \(\cos(3x) = 0\) is not a solution) to convert immediately to \(\tan(3x) = \frac{3}{2}\) rather than squaring and introducing false quadrant roots.
@@ -158,8 +211,38 @@ Solving \(f'(x) = 0\) identifies candidate turning and terrace points, while a s
 | Same sign (\(+\) and \(+\), or \(-\) and \(-\)) | \(f'(c) = 0\) | Unchanged sign | Horizontal point of inflection |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Monotonicity & Critical Inequalities:** $$f'(x) > 0 \implies \text{increasing}, \qquad f'(x) < 0 \implies \text{decreasing}, \qquad f'(x) = 0 \implies \text{stationary}$$
-- **[Worked Example] Worked Example: Separating a Horizontal Inflection From a Minimum:** Find and classify all stationary points of \(f(x) = x^4 - 4x^3\). Differentiating gives \(f'(x) = 4x^3 - 12x^2 = 4x^2(x - 3)\). Setting \(f'(x) = 0\) yields \(x = 0\) and \(x = 3\). Testing signs around \(x = 0\): \(f'(-1) = -16 < 0\) and \(f'(1) = -8 < 0\) (no sign change), so \((0, 0)\) is a horizontal point of inflection. Around \(x = 3\): \(f'(2) = -16 < 0\) and \(f'(4) = 64 > 0\), so \((3, -27)\) is a local minimum.
+- **[Formula] Monotonicity & Critical Inequalities:**
+  $$
+  \begin{aligned}
+  f'(x) > 0 &\implies \text{increasing} \\
+  f'(x) < 0 &\implies \text{decreasing} \\
+  f'(x) = 0 &\implies \text{stationary}
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Separating a Horizontal Inflection From a Minimum:** Find and classify all stationary points of \(f(x) = x^4 - 4x^3\).
+  1. Differentiate and factorise \(f'(x) = 0\):
+     $$
+     \begin{aligned}
+     f'(x) &= 4x^3 - 12x^2 \\
+     &= 4x^2(x - 3) = 0 \implies x = 0 \text{ or } x = 3
+     \end{aligned}
+     $$
+  2. Test gradient signs around \(x = 0\):
+     $$
+     \begin{aligned}
+     f'(-1) &= -16 < 0 \\
+     f'(1) &= -8 < 0
+     \end{aligned}
+     $$
+     No sign change occurs, so \((0, 0)\) is a horizontal point of inflection.
+  3. Test gradient signs around \(x = 3\):
+     $$
+     \begin{aligned}
+     f'(2) &= -16 < 0 \\
+     f'(4) &= 64 > 0
+     \end{aligned}
+     $$
+     Gradient shifts from negative to positive, so \((3, -27)\) is a local minimum.
 
 ### Cases & Evidence
 - **Critical Values Where f' Is Undefined:** Always check domain exclusions (such as vertical asymptotes or cusps like \(x = 0\) on \(x^{2/3}\)) when splitting the number line for sign testing, because slope signs can jump across discontinuities too.
@@ -197,8 +280,31 @@ The second derivative \(f''(x)\) measures the rate at which the gradient itself 
 | \(f''(c) = 0\) AND \(f''\) changes sign | Confirmed point of inflection | Stationary only if \(f'(c) = 0\) as well |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Concavity & Second-Derivative Tests:** $$f''(x) > 0 \implies \text{concave up}, \qquad f''(x) < 0 \implies \text{concave down}, \qquad \Delta\operatorname{sgn}(f'') \neq 0 \implies \text{inflection}$$
-- **[Worked Example] Worked Example: Contrast Between y = x^4 and a True Cubic Inflection:** For \(g(x) = x^4\), \(g'(0) = 0\) and \(g''(0) = 0\), yet \(g''(x) = 12x^2 > 0\) for both \(x = -1\) and \(x = 1\); concavity never flips sign, so \((0, 0)\) is a local minimum rather than an inflection. By contrast, for \(f(x) = x^3 - 6x^2 + 9x + 1\), \(f''(x) = 6x - 12 = 0\) at \(x = 2\), with \(f''(1) = -6 < 0\) and \(f''(3) = 6 > 0\); because concavity changes from down to up, \((2, 3)\) is a point of inflection.
+- **[Formula] Concavity & Second-Derivative Tests:**
+  $$
+  \begin{aligned}
+  f''(x) > 0 &\implies \text{concave up} \\
+  f''(x) < 0 &\implies \text{concave down} \\
+  \Delta\operatorname{sgn}(f'') \neq 0 &\implies \text{point of inflection}
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Contrast Between y = x^4 and a True Cubic Inflection:** Compare \(g(x) = x^4\) at \(x = 0\) against \(f(x) = x^3 - 6x^2 + 9x + 1\) at \(x = 2\).
+  1. For \(g(x) = x^4\): \(g'(0) = 0\) and \(g''(0) = 0\), yet checking signs on \(g''(x) = 12x^2\) gives:
+     $$
+     \begin{aligned}
+     g''(-1) &= 12 > 0 \\
+     g''(1) &= 12 > 0
+     \end{aligned}
+     $$
+     Concavity never changes sign, so \((0, 0)\) is a local minimum, not an inflection.
+  2. For \(f(x) = x^3 - 6x^2 + 9x + 1\): solve \(f''(x) = 6x - 12 = 0 \implies x = 2\) and test concavity signs:
+     $$
+     \begin{aligned}
+     f''(1) &= -6 < 0 \quad (\text{concave down}) \\
+     f''(3) &= 6 > 0 \quad (\text{concave up})
+     \end{aligned}
+     $$
+     Because concavity changes sign across \(x = 2\), \((2, 3)\) is a true point of inflection.
 
 ### Cases & Evidence
 - **Tangent Crossing Behaviour at Inflections:** At any point of inflection, the tangent line crosses cleanly from one side of the curve to the other; at ordinary turning points, the curve stays entirely on one side of its horizontal tangent.
@@ -235,8 +341,22 @@ Calculus curve sketching merges algebraic function features from Year 11, domain
 | Rational Function \(\frac{P(x)}{Q(x)}\) | Vertical asymptotes where \(Q(x) = 0\); horizontal via degree ratio | Test sign of \(f(x)\) on both sides of vertical asymptotes |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Dominant Asymptotic Exponential Limits:** $$\lim_{x \to \infty} x^n e^{-x} = 0, \qquad \lim_{x \to \infty} \frac{\ln x}{x} = 0$$
-- **[Worked Example] Worked Example: Full Calculus Profile of a Quartic:** Sketch \(y = 3x^4 - 4x^3 = x^3(3x - 4)\). Intercepts lie at \((0, 0)\) and \(\left(\frac{4}{3}, 0\right)\). First derivative \(y' = 12x^2(x - 1)\) vanishes at \((0, 0)\) and \((1, -1)\); second derivative \(y'' = 36x^2 - 24x = 12x(3x - 2)\) vanishes at \((0, 0)\) and \(\left(\frac{2}{3}, -\frac{16}{27}\right)\). Concavity changes from up (\(x < 0\)) to down (\(0 < x < \frac{2}{3}\)) to up (\(x > \frac{2}{3}\)), making \((0, 0)\) a horizontal inflection, \(\left(\frac{2}{3}, -\frac{16}{27}\right)\) an oblique inflection, and \((1, -1)\) a local minimum where \(y''(1) = 12 > 0\).
+- **[Formula] Dominant Asymptotic Exponential Limits:**
+  $$
+  \begin{aligned}
+  \lim_{x \to \infty} x^n e^{-x} &= 0 \\
+  \lim_{x \to \infty} \frac{\ln x}{x} &= 0
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Full Calculus Profile of a Quartic:** Analyse all intercepts, stationary points, and inflection points for \(y = 3x^4 - 4x^3 = x^3(3x - 4)\).
+  1. Intercepts: \(y = 0\) at \((0, 0)\) and \(\left(\frac{4}{3}, 0\right)\).
+  2. Stationary points via \(y'\):
+     $$y' = 12x^3 - 12x^2 = 12x^2(x - 1) = 0 \implies x = 0, \; x = 1$$
+     Coordinates are \((0, 0)\) and \((1, -1)\).
+  3. Concavity and inflections via \(y''\):
+     $$y'' = 36x^2 - 24x = 12x(3x - 2) = 0 \implies x = 0, \; x = \frac{2}{3}$$
+     Testing signs gives concave up on \((-\infty, 0)\), concave down on \(\left(0, \frac{2}{3}\right)\), and concave up on \(\left(\frac{2}{3}, \infty\right)\).
+  4. Summary classification: \((0, 0)\) is a horizontal inflection, \(\left(\frac{2}{3}, -\frac{16}{27}\right)\) is an oblique inflection, and \((1, -1)\) is a local minimum since \(y''(1) = 12 > 0\).
 
 ### Cases & Evidence
 - **Asymptotic Approach vs Crossing:** Curves can cross horizontal asymptotes at finite \(x\) (such as \(y = x e^{-x}\) hitting \(y = 0\) at \(x = 0\)), whereas graphs can *never* cross vertical asymptotes outside their domain.
@@ -273,8 +393,26 @@ Over a closed bounded interval \([a, b]\), the highest and lowest values of a co
 | Selection Method | First- or second-derivative classification | Direct numerical comparison of all valid candidates \(f(c), f(a), f(b)\) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Closed-Interval Global Extrema Test on \([a, b]\):** $$\max_{[a,b]} f = \max\left\{f(a), \, f(b), \, f(c_i)\right\}, \qquad \min_{[a,b]} f = \min\left\{f(a), \, f(b), \, f(c_i)\right\} \quad (f'(c_i) = 0)$$
-- **[Worked Example] Worked Example: Why Endpoints Outrank Turning Points:** Find the absolute maximum and minimum of \(f(x) = x^3 - 3x + 1\) on \([-2, 3]\). Solving \(f'(x) = 3x^2 - 3 = 0\) gives \(x = -1\) and \(x = 1\), both inside \([-2, 3]\). Evaluating all four candidates: \(f(-2) = -1\), \(f(-1) = 3\) (local max), \(f(1) = -1\) (local min), and \(f(3) = 19\). Comparing values shows the global maximum is \(19\) (at endpoint \(x = 3\)), while the global minimum is \(-1\) (attained at both \(x = -2\) and \(x = 1\)).
+- **[Formula] Closed-Interval Global Extrema Test on \([a, b]\):**
+  $$
+  \begin{aligned}
+  \max_{[a,b]} f &= \max\left\{f(a), \, f(b), \, f(c_i)\right\} \\
+  \min_{[a,b]} f &= \min\left\{f(a), \, f(b), \, f(c_i)\right\} \quad (f'(c_i) = 0)
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Why Endpoints Outrank Turning Points:** Find the absolute maximum and minimum of \(f(x) = x^3 - 3x + 1\) on \([-2, 3]\).
+  1. Locate interior stationary points:
+     $$f'(x) = 3x^2 - 3 = 0 \implies x = -1, \; x = 1 \quad (\text{both inside } [-2, 3])$$
+  2. Evaluate \(f(x)\) at both stationary points and both domain endpoints:
+     $$
+     \begin{aligned}
+     f(-2) &= -1 \\
+     f(-1) &= 3 \quad (\text{local max}) \\
+     f(1) &= -1 \quad (\text{local min}) \\
+     f(3) &= 19
+     \end{aligned}
+     $$
+  3. Compare candidate values: global maximum is \(19\) (at endpoint \(x = 3\)), while global minimum is \(-1\) (attained at both \(x = -2\) and \(x = 1\)).
 
 ### Cases & Evidence
 - **Open-Interval Boundedness Warning:** On an open interval \((a, b)\) or infinite domain \((-\infty, \infty)\), endpoints do not belong to the domain, so curves like \(y = x^3\) or \(y = \frac{1}{x}\) on \((0, 1)\) may have *no* global maximum or minimum at all.
@@ -312,8 +450,33 @@ Applied optimisation turns real-world area, volume, cost, or distance constraint
 | Minimum Distance to Curve | Point lies on \(y = f(x)\) | Minimise squared distance \(D^2 = (x - a)^2 + (f(x) - b)^2\) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Optimisation Verification Workflow:** $$\text{Constraint} \implies Q(x) \implies Q'(x) = 0 \implies \text{Verify } Q''(x_0) < 0 \text{ (max) or } Q''(x_0) > 0 \text{ (min)}$$
-- **[Worked Example] Worked Example: Maximum Volume of an Open Square-Base Box:** An open-top rectangular box with a square base of side \(x\text{ cm}\) and height \(h\text{ cm}\) uses \(108\text{ cm}^2\) of cardboard. Find the maximum possible volume. From the surface-area constraint \(x^2 + 4xh = 108\), rearrange \(h = \frac{108 - x^2}{4x}\) (\(0 < x < \sqrt{108}\)). Volume is \(V(x) = x^2 h = 27x - \frac{1}{4}x^3\). Setting \(V'(x) = 27 - \frac{3}{4}x^2 = 0\) gives \(x^2 = 36 \implies x = 6\text{ cm}\) (\(x > 0\)). Checking \(V''(x) = -\frac{3}{2}x\) gives \(V''(6) = -9 < 0\), confirming a maximum volume of \(V(6) = 27(6) - \frac{1}{4}(216) = 108\text{ cm}^3\) (with \(h = 3\text{ cm}\)).
+- **[Formula] Optimisation Verification Workflow:**
+  $$
+  \begin{aligned}
+  \text{1. Eliminate variable via constraint} &\implies Q(x) \\
+  \text{2. Solve stationary equation} &\implies Q'(x_0) = 0 \\
+  \text{3. Verify extremum nature} &\implies Q''(x_0) < 0 \text{ (max) or } Q''(x_0) > 0 \text{ (min)}
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Maximum Volume of an Open Square-Base Box:** An open-top rectangular box with a square base of side \(x\text{ cm}\) and height \(h\text{ cm}\) uses \(108\text{ cm}^2\) of cardboard. Find the maximum possible volume.
+  1. Express \(h\) in terms of \(x\) from the surface-area constraint \(x^2 + 4xh = 108\):
+     $$h = \frac{108 - x^2}{4x} \qquad (0 < x < \sqrt{108})$$
+  2. Substitute into the volume objective \(V = x^2 h\):
+     $$V(x) = x^2\left(\frac{108 - x^2}{4x}\right) = 27x - \frac{1}{4}x^3$$
+  3. Solve \(V'(x) = 0\) for \(x > 0\):
+     $$
+     \begin{aligned}
+     V'(x) = 27 - \frac{3}{4}x^2 &= 0 \\
+     x^2 &= 36 \implies x = 6\text{ cm}
+     \end{aligned}
+     $$
+  4. Verify maximum using \(V''(x)\) and state final volume:
+     $$
+     \begin{aligned}
+     V''(x) &= -\frac{3}{2}x \implies V''(6) = -9 < 0 \quad (\text{maximum}) \\
+     V(6) &= 27(6) - \frac{1}{4}(216) = 108\text{ cm}^3 \quad (h = 3\text{ cm})
+     \end{aligned}
+     $$
 
 ### Cases & Evidence
 - **Minimising Squared Distance Instead of Square Root:** When minimising distance \(D = \sqrt{g(x)}\), since \(D > 0\) and \(\sqrt{u}\) increases strictly, minimising \(D^2 = g(x)\) locates the exact same optimal \(x\)-value with far cleaner polynomial differentiation.

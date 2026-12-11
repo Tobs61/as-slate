@@ -42,8 +42,32 @@ Comparing parallel distributions pairs measures of centre (mean vs median) and s
 | Boxplot Diagnostic | Whiskers + median split visibly asymmetric | Symmetric quartiles and balanced whiskers |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Outlier Fences & Sample Spread:** $$\text{Lower Fence} = Q_1 - 1.5\,\text{IQR}, \qquad \text{Upper Fence} = Q_3 + 1.5\,\text{IQR}, \qquad \text{IQR} = Q_3 - Q_1$$
-- **[Worked Example] Worked Example: Testing a High Data Point Against the IQR Fence:** Given ordered dataset \(\{12, 14, 15, 16, 17, 18, 19, 20, 22, 34\}\) (\(n = 10\)), locate the five-number summary and test for outliers. The median sits midway between \(17\) and \(18\) at \(17.5\). The lower five values give \(Q_1 = 15\) and the upper five give \(Q_3 = 20\), so \(\text{IQR} = 20 - 15 = 5\). Fences sit at \(15 - 1.5(5) = 7.5\) and \(20 + 1.5(5) = 27.5\); because \(34 > 27.5\), \(34\) is classified as an upper outlier.
+- **[Formula] Outlier Fences & Sample Spread:**
+  $$
+  \begin{aligned}
+  \text{IQR} &= Q_3 - Q_1 \\
+  \text{Lower Fence} &= Q_1 - 1.5\,\text{IQR} \\
+  \text{Upper Fence} &= Q_3 + 1.5\,\text{IQR}
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Testing a High Data Point Against the IQR Fence:** Given ordered dataset \(\{12, 14, 15, 16, 17, 18, 19, 20, 22, 34\}\) (\(n = 10\)), locate the five-number summary and test for outliers.
+  1. Find median and quartiles by splitting into lower and upper halves of \(5\):
+     $$
+     \begin{aligned}
+     Q_1 &= 15 \\
+     Q_2 &= \frac{17 + 18}{2} = 17.5 \\
+     Q_3 &= 20
+     \end{aligned}
+     $$
+  2. Calculate \(\text{IQR}\) and outlier fences:
+     $$
+     \begin{aligned}
+     \text{IQR} &= 20 - 15 = 5 \\
+     \text{Lower Fence} &= 15 - 1.5(5) = 7.5 \\
+     \text{Upper Fence} &= 20 + 1.5(5) = 27.5
+     \end{aligned}
+     $$
+  3. Test extreme observations: since \(34 > 27.5\), \(34\) is classified as an upper outlier (no lower outliers since \(12 > 7.5\)).
 
 ### Cases & Evidence
 - **Quartile Exclusion Rule for Odd Counts:** When \(n\) is odd, exclude the single central median before finding \(Q_1\) (median of lower half) and \(Q_3\) (median of upper half); when \(n\) is even, split cleanly into equal halves of size \(\frac{n}{2}\).
@@ -80,8 +104,26 @@ Bivariate analysis pairs an explanatory variable \(x\) with a response variable 
 | Correlation \(r\) | \(-1 \le r \le 1\) | Linear association strength only, curved data can yield \(r \approx 0\) despite exact linkage |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Least-Squares Regression Parameters:** $$\hat{y} = mx + c, \qquad m = r\frac{s_y}{s_x}, \qquad c = \bar{y} - m\bar{x}$$
-- **[Worked Example] Worked Example: Fitting a Regression Line From Summary Statistics:** For bivariate data with \(\bar{x} = 10\), \(s_x = 4\), \(\bar{y} = 50\), \(s_y = 12\), and \(r = 0.80\), find the least-squares regression line and predict \(y\) when \(x = 12\). First compute the slope: \(m = 0.80 \times \frac{12}{4} = 2.4\). Next solve for the intercept using \((\bar{x}, \bar{y})\): \(c = 50 - 2.4(10) = 26\). Thus \(\hat{y} = 2.4x + 26\), giving predicted value \(\hat{y}(12) = 2.4(12) + 26 = 54.8\).
+- **[Formula] Least-Squares Regression Parameters:**
+  $$
+  \begin{aligned}
+  \hat{y} &= mx + c \\
+  m &= r\frac{s_y}{s_x} \\
+  c &= \bar{y} - m\bar{x}
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Fitting a Regression Line From Summary Statistics:** For bivariate data with \(\bar{x} = 10\), \(s_x = 4\), \(\bar{y} = 50\), \(s_y = 12\), and \(r = 0.80\), find the least-squares regression line and predict \(y\) when \(x = 12\).
+  1. Calculate the regression slope \(m\):
+     $$m = 0.80 \times \frac{12}{4} = 2.4$$
+  2. Solve for intercept \(c\) using \((\bar{x}, \bar{y}) = (10, 50)\):
+     $$c = 50 - 2.4(10) = 26$$
+  3. Write the equation and evaluate \(\hat{y}(12)\):
+     $$
+     \begin{aligned}
+     \hat{y} &= 2.4x + 26 \\
+     \hat{y}(12) &= 2.4(12) + 26 = 54.8
+     \end{aligned}
+     $$
 
 ### Cases & Evidence
 - **Outlier Sensitivity of Least Squares:** A single extreme horizontal leverage point can swing both Pearson's \(r\) and the regression slope \(m\) dramatically, always inspect the scatter plot visually before trusting summary \(r\).
@@ -120,8 +162,37 @@ Because a continuous random variable has probability zero at any single exact va
 | Finding Median \(m\) | Smallest \(x\) where \(F(x) \ge 0.5\) | Exact root solving \(\int_a^m f(x)\,dx = 0.5\) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Continuous PDF, CDF & Quantile Equations:** $$\int_{-\infty}^{\infty} f(x)\,dx = 1, \qquad F(x) = \int_{-\infty}^x f(t)\,dt, \qquad F'(x) = f(x), \qquad F(\text{median}) = \frac{1}{2}$$
-- **[Worked Example] Worked Example: Normalising a PDF and Deriving Its CDF:** Suppose \(f(x) = k(4 - x^2)\) for \(0 \le x \le 2\) and \(0\) elsewhere. Find \(k\), compute \(P(X > 1)\), and find \(F(x)\) on \([0, 2]\). Integrating over the support gives \(\int_0^2 k(4 - x^2)\,dx = k\left[4x - \frac{x^3}{3}\right]_0^2 = \frac{16}{3}k = 1 \implies k = \frac{3}{16}\) (non-negative since \(4 - x^2 \ge 0\) on \([0, 2]\)). Next, \(P(X > 1) = \frac{3}{16}\left[4x - \frac{x^3}{3}\right]_1^2 = \frac{3}{16}\left(\frac{16}{3} - \frac{11}{3}\right) = \frac{5}{16}\). The CDF on \([0, 2]\) is \(F(x) = \int_0^x \frac{3}{16}(4 - t^2)\,dt = \frac{3}{4}x - \frac{x^3}{16}\).
+- **[Formula] Continuous PDF, CDF & Quantile Equations:**
+  $$
+  \begin{aligned}
+  \int_{-\infty}^{\infty} f(x)\,dx &= 1 \\
+  F(x) &= \int_{-\infty}^x f(t)\,dt \\
+  F'(x) &= f(x) \\
+  F(\text{median}) &= \frac{1}{2}
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Normalising a PDF and Deriving Its CDF:** Suppose \(f(x) = k(4 - x^2)\) for \(0 \le x \le 2\) and \(0\) elsewhere. Find \(k\), compute \(P(X > 1)\), and find \(F(x)\) on \([0, 2]\).
+  1. Integrate over \([0, 2]\) and set total probability to \(1\) (noting \(4 - x^2 \ge 0\) on \([0, 2]\)):
+     $$
+     \begin{aligned}
+     \int_0^2 k(4 - x^2)\,dx &= k\left[4x - \frac{x^3}{3}\right]_0^2 \\
+     &= \frac{16}{3}k = 1 \implies k = \frac{3}{16}
+     \end{aligned}
+     $$
+  2. Calculate \(P(X > 1)\):
+     $$
+     \begin{aligned}
+     P(X > 1) &= \frac{3}{16}\left[4x - \frac{x^3}{3}\right]_1^2 \\
+     &= \frac{3}{16}\left(\frac{16}{3} - \frac{11}{3}\right) = \frac{5}{16}
+     \end{aligned}
+     $$
+  3. Derive the CDF \(F(x)\) for \(0 \le x \le 2\):
+     $$
+     \begin{aligned}
+     F(x) &= \int_0^x \frac{3}{16}(4 - t^2)\,dt \\
+     &= \frac{3}{4}x - \frac{x^3}{16}
+     \end{aligned}
+     $$
 
 ### Cases & Evidence
 - **Lower Limit Trap When Integrating CDF \(F(x)\):** Always start \(F(x) = \int_a^x f(t)\,dt\) from the **left support endpoint \(a\)** (which might be \(a = 1\) or \(a = -2\), not always \(0\)!) and confirm \(F(a) = 0\) and \(F(b) = 1\).
@@ -158,8 +229,36 @@ Replacing discrete summation with continuous definite integration across the sup
 | Variance \(\text{Var}(X)\) | \(\frac{(b - a)^2}{12}\) | \(\int_a^b x^2 f(x)\,dx - \mu^2\) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Continuous Mean & Variance Integrals:** $$\mu = E(X) = \int_{-\infty}^{\infty} x f(x)\,dx, \qquad \text{Var}(X) = \int_{-\infty}^{\infty} x^2 f(x)\,dx - \mu^2, \qquad \sigma = \sqrt{\text{Var}(X)}$$
-- **[Worked Example] Worked Example: Expected Value, Variance & SD on a Quadratic PDF:** Using \(f(x) = \frac{3}{8}x^2\) on \([0, 2]\), find \(E(X)\), \(\text{Var}(X)\), and \(\sigma\). Mean: \(E(X) = \int_0^2 \frac{3}{8}x^3\,dx = \left[\frac{3}{32}x^4\right]_0^2 = \frac{3}{32}(16) = 1.5\). Second moment: \(E(X^2) = \int_0^2 \frac{3}{8}x^4\,dx = \left[\frac{3}{40}x^5\right]_0^2 = \frac{3}{40}(32) = 2.4\). Subtracting \(\mu^2\) gives \(\text{Var}(X) = 2.4 - 1.5^2 = 2.4 - 2.25 = 0.15\), so \(\sigma = \sqrt{0.15} \approx 0.387\).
+- **[Formula] Continuous Mean & Variance Integrals:**
+  $$
+  \begin{aligned}
+  \mu = E(X) &= \int_{-\infty}^{\infty} x f(x)\,dx \\
+  \text{Var}(X) &= \int_{-\infty}^{\infty} x^2 f(x)\,dx - \mu^2 \\
+  \sigma &= \sqrt{\text{Var}(X)}
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Expected Value, Variance & SD on a Quadratic PDF:** Using \(f(x) = \frac{3}{8}x^2\) on \([0, 2]\), find \(E(X)\), \(\text{Var}(X)\), and \(\sigma\).
+  1. Compute the mean \(\mu = E(X)\):
+     $$
+     \begin{aligned}
+     E(X) &= \int_0^2 \frac{3}{8}x^3\,dx \\
+     &= \left[\frac{3}{32}x^4\right]_0^2 = \frac{3}{32}(16) = 1.5
+     \end{aligned}
+     $$
+  2. Compute the second moment \(E(X^2)\):
+     $$
+     \begin{aligned}
+     E(X^2) &= \int_0^2 \frac{3}{8}x^4\,dx \\
+     &= \left[\frac{3}{40}x^5\right]_0^2 = \frac{3}{40}(32) = 2.4
+     \end{aligned}
+     $$
+  3. Subtract \(\mu^2\) for variance and take the square root:
+     $$
+     \begin{aligned}
+     \text{Var}(X) &= 2.4 - 1.5^2 = 2.4 - 2.25 = 0.15 \\
+     \sigma &= \sqrt{0.15} \approx 0.387
+     \end{aligned}
+     $$
 
 ### Cases & Evidence
 - **Right-Skew vs Left-Skew Mean–Median Check:** On \(f(x) = \frac{3}{8}x^2\) (heavier toward \(x = 2\), left-skewed tail), \(\mu = 1.5\) sits slightly *below* the median \(m = \sqrt[3]{4} \approx 1.587\), offering an instant sanity check on integration arithmetic!
@@ -197,8 +296,31 @@ Normally distributed measurements follow a symmetric bell curve completely deter
 | Beyond \(\mu + 2\sigma\) (entire upper tail from \(2\sigma\)) | \(z \ge 2\) | \(2.5\%\) (\(\frac{100\% - 95\%}{2}\)) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Standardisation z-Score & Rearrangement:** $$z = \frac{x - \mu}{\sigma}, \qquad x = \mu + z\sigma, \qquad f(x) = \frac{1}{\sigma\sqrt{2\pi}}e^{-\frac{(x - \mu)^2}{2\sigma^2}}$$
-- **[Worked Example] Worked Example: Combining Empirical Bands and Comparing z-Scores:** Test scores follow \(N(70, 8^2)\). Find the percentage scoring between \(62\) and \(86\), and compare Alex's score of \(82\) on this test with his score of \(76\) on a Maths exam distributed \(N(64, 5^2)\). Because \(62 = 70 - 1(8)\) (\(z = -1\), capturing \(34\%\) below \(\mu\)) and \(86 = 70 + 2(8)\) (\(z = +2\), capturing \(34\% + 13.5\% = 47.5\%\) above \(\mu\)), the total share is \(34\% + 47.5\% = 81.5\%\). Standardising Alex's scores gives \(z_{\text{Test}} = \frac{82 - 70}{8} = 1.5\) vs \(z_{\text{Maths}} = \frac{76 - 64}{5} = 2.4\), showing substantially stronger relative performance in Maths.
+- **[Formula] Standardisation z-Score & Normal Density:**
+  $$
+  \begin{aligned}
+  z &= \frac{x - \mu}{\sigma} \\
+  x &= \mu + z\sigma \\
+  f(x) &= \frac{1}{\sigma\sqrt{2\pi}}e^{-\frac{(x - \mu)^2}{2\sigma^2}}
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Combining Empirical Bands and Comparing z-Scores:** Test scores follow \(N(70, 8^2)\). Find the percentage scoring between \(62\) and \(86\), and compare Alex's score of \(82\) on this test with his score of \(76\) on a Maths exam distributed \(N(64, 5^2)\).
+  1. Convert interval endpoints to \(z\)-scores on \(N(70, 8^2)\):
+     $$
+     \begin{aligned}
+     z_1 &= \frac{62 - 70}{8} = -1 \quad (34\%\text{ below }\mu) \\
+     z_2 &= \frac{86 - 70}{8} = +2 \quad (34\% + 13.5\% = 47.5\%\text{ above }\mu)
+     \end{aligned}
+     $$
+  2. Sum empirical bands: \(34\% + 47.5\% = 81.5\%\).
+  3. Standardise Alex's two scores to compare relative standing:
+     $$
+     \begin{aligned}
+     z_{\text{Test}} &= \frac{82 - 70}{8} = 1.5 \\
+     z_{\text{Maths}} &= \frac{76 - 64}{5} = 2.4
+     \end{aligned}
+     $$
+     Alex performed substantially stronger relative to peers in Maths (\(z = 2.4 > 1.5\)).
 
 ### Cases & Evidence
 - **Variance \(\sigma^2\) vs Standard Deviation \(\sigma\) Notation:** When written \(N(70, 64)\) or \(N(70, 8^2)\), the second parameter is **variance \(\sigma^2\)**, always take its square root \(\sigma = 8\) before computing \(z\)-scores!
@@ -236,8 +358,36 @@ Standard normal cumulative tables give \(\Phi(z) = P(Z \le z)\) for \(Z \sim N(0
 | \(P(-a \le Z \le b)\) for \(a, b > 0\) | \(\Phi(b) - [1 - \Phi(a)] = \Phi(a) + \Phi(b) - 1\) | Sum two one-sided probabilities around \(0\) |
 
 ### Key Examples, Laws & Formulas
-- **[Formula] Cumulative Normal Table & Inverse Equations:** $$\Phi(-z) = 1 - \Phi(z), \qquad P(z_1 < Z < z_2) = \Phi(z_2) - \Phi(z_1), \qquad x = \mu + z\sigma$$
-- **[Worked Example] Worked Example: Evaluating a Non-Symmetric Normal Interval Using Table Values:** Scores follow \(X \sim N(50, 8^2)\). Using \(\Phi(0.75) = 0.7734\) and \(\Phi(1.25) = 0.8944\), find \(P(44 < X < 60)\). Standardise both endpoints: \(z_1 = \frac{44 - 50}{8} = -0.75\) and \(z_2 = \frac{60 - 50}{8} = 1.25\). Apply symmetry at the negative lower bound: \(\Phi(-0.75) = 1 - \Phi(0.75) = 1 - 0.7734 = 0.2266\). Subtracting yields \(P(44 < X < 60) = \Phi(1.25) - \Phi(-0.75) = 0.8944 - 0.2266 = 0.6678\).
+- **[Formula] Cumulative Normal Table & Inverse Equations:**
+  $$
+  \begin{aligned}
+  \Phi(-z) &= 1 - \Phi(z) \\
+  P(z_1 < Z < z_2) &= \Phi(z_2) - \Phi(z_1) \\
+  x &= \mu + z\sigma
+  \end{aligned}
+  $$
+- **[Worked Example] Worked Example: Evaluating a Non-Symmetric Normal Interval Using Table Values:** Scores follow \(X \sim N(50, 8^2)\). Using \(\Phi(0.75) = 0.7734\) and \(\Phi(1.25) = 0.8944\), find \(P(44 < X < 60)\).
+  1. Standardise both endpoints:
+     $$
+     \begin{aligned}
+     z_1 &= \frac{44 - 50}{8} = -0.75 \\
+     z_2 &= \frac{60 - 50}{8} = 1.25
+     \end{aligned}
+     $$
+  2. Apply symmetry for the negative lower tail:
+     $$
+     \begin{aligned}
+     \Phi(-0.75) &= 1 - \Phi(0.75) \\
+     &= 1 - 0.7734 = 0.2266
+     \end{aligned}
+     $$
+  3. Subtract cumulative probabilities:
+     $$
+     \begin{aligned}
+     P(44 < X < 60) &= \Phi(1.25) - \Phi(-0.75) \\
+     &= 0.8944 - 0.2266 = 0.6678
+     \end{aligned}
+     $$
 
 ### Cases & Evidence
 - **Lower-Half Percentiles Require Negative \(z\):** When finding the bottom \(10\%\) cut-off (`P(Z <= z) = 0.10`), look up `0.90` in the positive table (`z ≈ 1.28`) and negate it (`z = -1.28`) before computing `x = μ + zσ`!
