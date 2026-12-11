@@ -45,7 +45,7 @@ export function Modal({
         aria-hidden="true"
       />
       <div
-        className={`relative z-10 w-full ${maxWidthClass} max-h-[85vh] flex flex-col overflow-hidden rounded-xl border border-line bg-surface shadow-2xl`}
+        className={`relative z-10 w-full ${maxWidthClass} max-h-[90vh] flex flex-col overflow-hidden rounded-xl border border-line bg-surface shadow-2xl`}
       >
         <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4">
           <div className="min-w-0">

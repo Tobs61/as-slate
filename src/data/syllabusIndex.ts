@@ -1,43 +1,39 @@
-import { CoursePartBundle, CoursePartId, SubjectId } from '../types/syllabus';
-import { CRIME_DOT_POINTS, CRIME_GROUPS, CRIME_OVERVIEW } from './crimeNotes';
-import { CRIME_MCQS } from './crimeMcqs';
-import {
-  HUMAN_RIGHTS_DOT_POINTS,
-  HUMAN_RIGHTS_OVERVIEW,
-  SYLLABUS_GROUPS,
-} from './humanRightsNotes';
-import { HUMAN_RIGHTS_MCQS } from './humanRightsMcqs';
-import {
-  OPERATIONS_DOT_POINTS,
-  OPERATIONS_GROUPS,
-  OPERATIONS_OVERVIEW,
-} from './operationsNotes';
-import { OPERATIONS_MCQS } from './operationsMcqs';
-import {
-  MARKETING_DOT_POINTS,
-  MARKETING_GROUPS,
-  MARKETING_OVERVIEW,
-} from './marketingNotes';
-import { MARKETING_MCQS } from './marketingMcqs';
-import {
-  FINANCE_DOT_POINTS,
-  FINANCE_GROUPS,
-  FINANCE_OVERVIEW,
-} from './financeNotes';
-import { FINANCE_MCQS } from './financeMcqs';
-import { HR_DOT_POINTS, HR_GROUPS, HR_OVERVIEW } from './hrNotes';
-import { HR_MCQS } from './hrMcqs';
-import {
-  PHYSICS_M5_DOT_POINTS,
-  PHYSICS_M5_GROUPS,
-  PHYSICS_M5_OVERVIEW,
-} from './physicsM5Notes';
-import { PHYSICS_M5_MCQS } from './physicsM5Mcqs';
+import { CoursePartBundle, CoursePartId, SubjectCode, SubjectId } from '../types/syllabus';
+import { parseMarkdownTopic } from '../lib/markdownNotes';
 
-export const SUBJECTS: { id: SubjectId; label: string; defaultPartId: CoursePartId }[] = [
-  { id: 'business-studies', label: 'Business Studies', defaultPartId: 'operations' },
-  { id: 'legal-studies', label: 'Legal Studies', defaultPartId: 'crime' },
-  { id: 'physics', label: 'Physics', defaultPartId: 'module-5-advanced-mechanics' },
+import operationsRaw from './business-studies/operations.md?raw';
+import marketingRaw from './business-studies/marketing.md?raw';
+import financeRaw from './business-studies/finance.md?raw';
+import humanResourcesRaw from './business-studies/human-resources.md?raw';
+import crimeRaw from './legal-studies/crime.md?raw';
+import humanRightsRaw from './legal-studies/human-rights.md?raw';
+import physicsM5Raw from './physics/module-5-advanced-mechanics.md?raw';
+import mathAdvF1Raw from './mathematics-advanced/ma-f1-functions.md?raw';
+import mathAdvF2Raw from './mathematics-advanced/ma-f2-graphing.md?raw';
+import mathAdvT1T2Raw from './mathematics-advanced/ma-t1-t2-trig.md?raw';
+import mathAdvT3Raw from './mathematics-advanced/ma-t3-trig-graphs.md?raw';
+import mathAdvC1Raw from './mathematics-advanced/ma-c1-calculus.md?raw';
+import mathAdvE1Raw from './mathematics-advanced/ma-e1-exp-logs.md?raw';
+import mathAdvC2C3Raw from './mathematics-advanced/ma-c2-c3-diff-calculus.md?raw';
+import mathAdvC4Raw from './mathematics-advanced/ma-c4-integral-calculus.md?raw';
+import mathAdvM1Raw from './mathematics-advanced/ma-m1-financial-maths.md?raw';
+import mathAdvS1Raw from './mathematics-advanced/ma-s1-probability.md?raw';
+import mathAdvS2S3Raw from './mathematics-advanced/ma-s2-s3-statistics.md?raw';
+
+export const SUBJECT_CODES: Record<SubjectCode, { label: string; subjectId?: SubjectId }> = {
+  'ma adv': { label: 'Mathematics Advanced', subjectId: 'mathematics-advanced' },
+  ls: { label: 'Legal Studies', subjectId: 'legal-studies' },
+  bs: { label: 'Business Studies', subjectId: 'business-studies' },
+  py: { label: 'Physics', subjectId: 'physics' },
+  ec: { label: 'Enterprise Computing' },
+  en: { label: 'EN' },
+};
+
+export const SUBJECTS: { id: SubjectId; code: SubjectCode; label: string; defaultPartId: CoursePartId }[] = [
+  { id: 'business-studies', code: 'bs', label: 'Business Studies', defaultPartId: 'operations' },
+  { id: 'legal-studies', code: 'ls', label: 'Legal Studies', defaultPartId: 'crime' },
+  { id: 'physics', code: 'py', label: 'Physics', defaultPartId: 'module-5-advanced-mechanics' },
+  { id: 'mathematics-advanced', code: 'ma adv', label: 'Mathematics Advanced', defaultPartId: 'ma-f1-functions' },
 ];
 
 export const COURSE_PARTS: Record<CoursePartId, CoursePartBundle> = {
@@ -51,10 +47,7 @@ export const COURSE_PARTS: Record<CoursePartId, CoursePartBundle> = {
     casesHeading: 'Real-World Business Case Studies',
     nonLegalHeading: 'Regulators & Stakeholder Perspectives',
     tensionHeading: 'Strategic Trade-Off · Cost vs Quality & Sustainability',
-    overview: OPERATIONS_OVERVIEW,
-    groups: OPERATIONS_GROUPS,
-    dotPoints: OPERATIONS_DOT_POINTS,
-    mcqs: OPERATIONS_MCQS,
+    ...parseMarkdownTopic(operationsRaw),
   },
   marketing: {
     id: 'marketing',
@@ -66,10 +59,7 @@ export const COURSE_PARTS: Record<CoursePartId, CoursePartBundle> = {
     casesHeading: 'Real-World Business Case Studies',
     nonLegalHeading: 'Regulators & Stakeholder Perspectives',
     tensionHeading: 'Strategic Trade-Off · Short-Term Sales vs Long-Term Brand & Ethics',
-    overview: MARKETING_OVERVIEW,
-    groups: MARKETING_GROUPS,
-    dotPoints: MARKETING_DOT_POINTS,
-    mcqs: MARKETING_MCQS,
+    ...parseMarkdownTopic(marketingRaw),
   },
   finance: {
     id: 'finance',
@@ -81,10 +71,7 @@ export const COURSE_PARTS: Record<CoursePartId, CoursePartBundle> = {
     casesHeading: 'Real-World Business Case Studies',
     nonLegalHeading: 'Regulators & Stakeholder Perspectives',
     tensionHeading: 'Strategic Trade-Off · Short-Term Liquidity vs Long-Term Return & Risk',
-    overview: FINANCE_OVERVIEW,
-    groups: FINANCE_GROUPS,
-    dotPoints: FINANCE_DOT_POINTS,
-    mcqs: FINANCE_MCQS,
+    ...parseMarkdownTopic(financeRaw),
   },
   'human-resources': {
     id: 'human-resources',
@@ -96,10 +83,7 @@ export const COURSE_PARTS: Record<CoursePartId, CoursePartBundle> = {
     casesHeading: 'Real-World Workplace Cases',
     nonLegalHeading: 'Unions, Regulators & Stakeholders',
     tensionHeading: 'Strategic Trade-Off · Labour Cost Control vs Engagement & Legal Compliance',
-    overview: HR_OVERVIEW,
-    groups: HR_GROUPS,
-    dotPoints: HR_DOT_POINTS,
-    mcqs: HR_MCQS,
+    ...parseMarkdownTopic(humanResourcesRaw),
   },
   crime: {
     id: 'crime',
@@ -111,10 +95,7 @@ export const COURSE_PARTS: Record<CoursePartId, CoursePartBundle> = {
     casesHeading: 'Landmark Cases',
     nonLegalHeading: 'Media & Non-Legal Responses',
     tensionHeading: 'Tension · Community Interests vs Individual Rights & Freedoms',
-    overview: CRIME_OVERVIEW,
-    groups: CRIME_GROUPS,
-    dotPoints: CRIME_DOT_POINTS,
-    mcqs: CRIME_MCQS,
+    ...parseMarkdownTopic(crimeRaw),
   },
   'human-rights': {
     id: 'human-rights',
@@ -126,10 +107,7 @@ export const COURSE_PARTS: Record<CoursePartId, CoursePartBundle> = {
     casesHeading: 'Landmark Cases',
     nonLegalHeading: 'NGO & Media Responses',
     tensionHeading: 'Tension · State Sovereignty vs Universal Rights',
-    overview: HUMAN_RIGHTS_OVERVIEW,
-    groups: SYLLABUS_GROUPS,
-    dotPoints: HUMAN_RIGHTS_DOT_POINTS,
-    mcqs: HUMAN_RIGHTS_MCQS,
+    ...parseMarkdownTopic(humanRightsRaw),
   },
   'module-5-advanced-mechanics': {
     id: 'module-5-advanced-mechanics',
@@ -141,9 +119,138 @@ export const COURSE_PARTS: Record<CoursePartId, CoursePartBundle> = {
     casesHeading: 'Experiments & Orbital Missions',
     nonLegalHeading: 'Scientific Standards & Engineering Context',
     tensionHeading: 'Modelling Tension · Idealised Assumptions vs Real Physical Constraints',
-    overview: PHYSICS_M5_OVERVIEW,
-    groups: PHYSICS_M5_GROUPS,
-    dotPoints: PHYSICS_M5_DOT_POINTS,
-    mcqs: PHYSICS_M5_MCQS,
+    ...parseMarkdownTopic(physicsM5Raw),
+  },
+  'ma-f1-functions': {
+    id: 'ma-f1-functions',
+    subjectId: 'mathematics-advanced',
+    subjectLabel: 'Mathematics Advanced',
+    shortLabel: 'Year 11 · Functions (MA-F1)',
+    authorityTabLabel: 'Formulas & Methods',
+    instrumentsHeading: 'Formulas & Worked Examples',
+    casesHeading: 'Key Problem Archetypes & Proofs',
+    nonLegalHeading: 'Notation & Exam Standards',
+    tensionHeading: 'Common Pitfall · Algebraic Constraints & Domain Traps',
+    ...parseMarkdownTopic(mathAdvF1Raw),
+  },
+  'ma-t1-t2-trig': {
+    id: 'ma-t1-t2-trig',
+    subjectId: 'mathematics-advanced',
+    subjectLabel: 'Mathematics Advanced',
+    shortLabel: 'Year 11 · Trigonometry (MA-T1 & T2)',
+    authorityTabLabel: 'Formulas & Methods',
+    instrumentsHeading: 'Formulas & Worked Examples',
+    casesHeading: 'Key Problem Archetypes & Proofs',
+    nonLegalHeading: 'Notation & Exam Standards',
+    tensionHeading: 'Common Pitfall · Radian Mode, ASTC Signs & Ambiguous Triangles',
+    ...parseMarkdownTopic(mathAdvT1T2Raw),
+  },
+  'ma-c1-calculus': {
+    id: 'ma-c1-calculus',
+    subjectId: 'mathematics-advanced',
+    subjectLabel: 'Mathematics Advanced',
+    shortLabel: 'Year 11 · Calculus (MA-C1)',
+    authorityTabLabel: 'Formulas & Methods',
+    instrumentsHeading: 'Formulas & Worked Examples',
+    casesHeading: 'Key Problem Archetypes & Proofs',
+    nonLegalHeading: 'Notation & Exam Standards',
+    tensionHeading: 'Common Pitfall · Tangent Limits, Composite Derivatives & Sign Tracking',
+    ...parseMarkdownTopic(mathAdvC1Raw),
+  },
+  'ma-e1-exp-logs': {
+    id: 'ma-e1-exp-logs',
+    subjectId: 'mathematics-advanced',
+    subjectLabel: 'Mathematics Advanced',
+    shortLabel: 'Year 11 · Exp & Logs (MA-E1)',
+    authorityTabLabel: 'Formulas & Methods',
+    instrumentsHeading: 'Formulas & Worked Examples',
+    casesHeading: 'Key Problem Archetypes & Proofs',
+    nonLegalHeading: 'Notation & Exam Standards',
+    tensionHeading: 'Common Pitfall · Positivity Restrictions, Log Laws & Base-e Factors',
+    ...parseMarkdownTopic(mathAdvE1Raw),
+  },
+  'ma-s1-probability': {
+    id: 'ma-s1-probability',
+    subjectId: 'mathematics-advanced',
+    subjectLabel: 'Mathematics Advanced',
+    shortLabel: 'Year 11 · Probability & RV (MA-S1)',
+    authorityTabLabel: 'Formulas & Methods',
+    instrumentsHeading: 'Formulas & Worked Examples',
+    casesHeading: 'Key Problem Archetypes & Proofs',
+    nonLegalHeading: 'Notation & Exam Standards',
+    tensionHeading: 'Common Pitfall · Conditioning Denominators, Exclusivity & Variance',
+    ...parseMarkdownTopic(mathAdvS1Raw),
+  },
+  'ma-f2-graphing': {
+    id: 'ma-f2-graphing',
+    subjectId: 'mathematics-advanced',
+    subjectLabel: 'Mathematics Advanced',
+    shortLabel: 'Year 12 · Graphing Techniques (MA-F2)',
+    authorityTabLabel: 'Formulas & Methods',
+    instrumentsHeading: 'Formulas & Worked Examples',
+    casesHeading: 'Key Problem Archetypes & Proofs',
+    nonLegalHeading: 'Notation & Exam Standards',
+    tensionHeading: 'Common Pitfall · Graphical Shifts & Domain Restrictions',
+    ...parseMarkdownTopic(mathAdvF2Raw),
+  },
+  'ma-t3-trig-graphs': {
+    id: 'ma-t3-trig-graphs',
+    subjectId: 'mathematics-advanced',
+    subjectLabel: 'Mathematics Advanced',
+    shortLabel: 'Year 12 · Trig Graphs (MA-T3)',
+    authorityTabLabel: 'Formulas & Methods',
+    instrumentsHeading: 'Formulas & Worked Examples',
+    casesHeading: 'Key Problem Archetypes & Proofs',
+    nonLegalHeading: 'Notation & Exam Standards',
+    tensionHeading: 'Common Pitfall · Period Scaling, Phase Factoring & Model Windows',
+    ...parseMarkdownTopic(mathAdvT3Raw),
+  },
+  'ma-c2-c3-diff-calculus': {
+    id: 'ma-c2-c3-diff-calculus',
+    subjectId: 'mathematics-advanced',
+    subjectLabel: 'Mathematics Advanced',
+    shortLabel: 'Year 12 · Diff Calculus (MA-C2 & C3)',
+    authorityTabLabel: 'Formulas & Methods',
+    instrumentsHeading: 'Formulas & Worked Examples',
+    casesHeading: 'Key Problem Archetypes & Proofs',
+    nonLegalHeading: 'Notation & Exam Standards',
+    tensionHeading: 'Common Pitfall · Concavity Proofs, Endpoint Extrema & Verification',
+    ...parseMarkdownTopic(mathAdvC2C3Raw),
+  },
+  'ma-c4-integral-calculus': {
+    id: 'ma-c4-integral-calculus',
+    subjectId: 'mathematics-advanced',
+    subjectLabel: 'Mathematics Advanced',
+    shortLabel: 'Year 12 · Integral Calculus (MA-C4)',
+    authorityTabLabel: 'Formulas & Methods',
+    instrumentsHeading: 'Formulas & Worked Examples',
+    casesHeading: 'Key Problem Archetypes & Proofs',
+    nonLegalHeading: 'Notation & Exam Standards',
+    tensionHeading: 'Common Pitfall · Integration Constants, Signed Areas & Concavity Checks',
+    ...parseMarkdownTopic(mathAdvC4Raw),
+  },
+  'ma-m1-financial-maths': {
+    id: 'ma-m1-financial-maths',
+    subjectId: 'mathematics-advanced',
+    subjectLabel: 'Mathematics Advanced',
+    shortLabel: 'Year 12 · Financial Maths (MA-M1)',
+    authorityTabLabel: 'Formulas & Methods',
+    instrumentsHeading: 'Formulas & Worked Examples',
+    casesHeading: 'Key Problem Archetypes & Proofs',
+    nonLegalHeading: 'Notation & Exam Standards',
+    tensionHeading: 'Common Pitfall · Period Rate Alignment, Deposit Timing & Table Factors',
+    ...parseMarkdownTopic(mathAdvM1Raw),
+  },
+  'ma-s2-s3-statistics': {
+    id: 'ma-s2-s3-statistics',
+    subjectId: 'mathematics-advanced',
+    subjectLabel: 'Mathematics Advanced',
+    shortLabel: 'Year 12 · Statistics & Normal (MA-S2 & S3)',
+    authorityTabLabel: 'Formulas & Methods',
+    instrumentsHeading: 'Formulas & Worked Examples',
+    casesHeading: 'Key Problem Archetypes & Proofs',
+    nonLegalHeading: 'Notation & Exam Standards',
+    tensionHeading: 'Common Pitfall · Extrapolation, Median Integrals & Normal Tails',
+    ...parseMarkdownTopic(mathAdvS2S3Raw),
   },
 };

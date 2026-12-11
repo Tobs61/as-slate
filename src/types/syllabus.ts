@@ -1,4 +1,10 @@
-export type SubjectId = 'legal-studies' | 'business-studies' | 'physics';
+export type SubjectId =
+  | 'legal-studies'
+  | 'business-studies'
+  | 'physics'
+  | 'mathematics-advanced';
+
+export type SubjectCode = 'ma adv' | 'ls' | 'bs' | 'py' | 'ec' | 'en';
 
 export type CoursePartId =
   | 'crime'
@@ -7,12 +13,27 @@ export type CoursePartId =
   | 'marketing'
   | 'finance'
   | 'human-resources'
-  | 'module-5-advanced-mechanics';
+  | 'module-5-advanced-mechanics'
+  | 'ma-f1-functions'
+  | 'ma-f2-graphing'
+  | 'ma-t1-t2-trig'
+  | 'ma-t3-trig-graphs'
+  | 'ma-c1-calculus'
+  | 'ma-e1-exp-logs'
+  | 'ma-c2-c3-diff-calculus'
+  | 'ma-c4-integral-calculus'
+  | 'ma-m1-financial-maths'
+  | 'ma-s1-probability'
+  | 'ma-s2-s3-statistics';
 
 export type NesaDirective =
   | 'Calculate'
   | 'Derive'
   | 'Predict'
+  | 'Simplify'
+  | 'Sketch'
+  | 'Solve'
+  | 'Prove'
   | 'Describe'
   | 'Distinguish'
   | 'Recognise'
@@ -66,48 +87,6 @@ export interface ComparisonTable {
   rows: string[][];
 }
 
-export interface ExamPrompt {
-  directive: NesaDirective;
-  question: string;
-  marks: number;
-  scaffold: string[];
-}
-
-export type DifficultyLevel = 'easy' | 'medium' | 'hard';
-
-export interface McqQuestion {
-  id: string;
-  dotPointId: string;
-  question: string;
-  options: [string, string, string, string];
-  correctIndex: 0 | 1 | 2 | 3;
-  explanation: string;
-  difficulty?: DifficultyLevel;
-}
-
-export interface ResolvedMcqQuestion extends McqQuestion {
-  difficulty: DifficultyLevel;
-}
-
-export type RecallCardCategory =
-  | 'Concept'
-  | 'Statute / Formula'
-  | 'Case'
-  | 'Exam Focus';
-
-export interface RecallCard {
-  id: string;
-  dotPointId: string;
-  dotPointCode: string;
-  dotPointTitle: string;
-  groupId: string;
-  category: RecallCardCategory;
-  difficulty: DifficultyLevel;
-  prompt: string;
-  answer: string;
-  context?: string;
-}
-
 export interface SyllabusDotPoint {
   id: string;
   code: string;
@@ -130,7 +109,6 @@ export interface SyllabusDotPoint {
     directive: NesaDirective;
     judgement: string;
   };
-  examPractice: ExamPrompt;
 }
 
 export interface SyllabusOverview {
@@ -159,5 +137,4 @@ export interface CoursePartBundle {
   overview: SyllabusOverview;
   groups: SyllabusGroupMeta[];
   dotPoints: SyllabusDotPoint[];
-  mcqs: McqQuestion[];
 }

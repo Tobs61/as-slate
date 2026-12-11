@@ -1,8 +1,7 @@
-import { ReactNode, useState } from 'react';
-import { FileText } from 'lucide-react';
+import { ReactNode } from 'react';
 import { SyllabusDotPoint } from '../types/syllabus';
-import { Modal } from './Modal';
 import { RichText } from './RichText';
+import { SyllabusDiagram } from './SyllabusDiagram';
 
 interface DotPointArticleProps {
   dotPoint: SyllabusDotPoint;
@@ -31,8 +30,6 @@ function renderBulletPoint(text: string): ReactNode {
 }
 
 export function DotPointArticle({ dotPoint }: DotPointArticleProps) {
-  const [questionModalOpen, setQuestionModalOpen] = useState(false);
-
   const hasExamples =
     dotPoint.legislationAndInstruments.length > 0 || dotPoint.cases.length > 0;
 
@@ -52,6 +49,8 @@ export function DotPointArticle({ dotPoint }: DotPointArticleProps) {
       <p className="mt-3 max-w-[68ch] text-[15px] leading-relaxed text-ink-primary">
         <RichText text={dotPoint.summary} />
       </p>
+
+      <SyllabusDiagram dotPointId={dotPoint.id} />
 
       <div className="mt-6 space-y-5">
         {dotPoint.keyConcepts.map((block) => (
@@ -158,74 +157,7 @@ export function DotPointArticle({ dotPoint }: DotPointArticleProps) {
           </section>
         )}
 
-        <div className="pt-1">
-          <button
-            type="button"
-            onClick={() => setQuestionModalOpen(true)}
-            className="inline-flex items-center gap-2 rounded-md border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink-secondary transition-colors hover:border-line-strong hover:bg-hover hover:text-ink-strong"
-          >
-            <FileText className="h-3.5 w-3.5" strokeWidth={1.75} />
-            <span>
-              Sample Exam Question ({dotPoint.examPractice.marks}m)
-            </span>
-          </button>
-        </div>
       </div>
-
-      <Modal
-        open={questionModalOpen}
-        onClose={() => setQuestionModalOpen(false)}
-        subtitle={`${dotPoint.code} · NESA ${dotPoint.examPractice.directive} · ${dotPoint.examPractice.marks} Marks`}
-        title={dotPoint.syllabusTitle}
-        maxWidthClass="max-w-xl"
-      >
-        <div className="space-y-5">
-          <div className="rounded-lg border border-line bg-subtle p-4">
-            <div className="font-mono text-[11px] uppercase tracking-wider text-ink-subtle">
-              Exam Question
-            </div>
-            <p className="mt-1.5 text-sm font-medium leading-relaxed text-ink-strong">
-              <RichText text={dotPoint.examPractice.question} />
-            </p>
-          </div>
-
-          <div className="space-y-2.5">
-            <div className="font-mono text-[11px] uppercase tracking-wider text-ink-subtle">
-              Band 6 Response Scaffold
-            </div>
-            <ol className="space-y-2 text-sm leading-relaxed text-ink-secondary">
-              {dotPoint.examPractice.scaffold.map((step, idx) => (
-                <li key={step} className="flex gap-3">
-                  <span className="mt-0.5 font-mono text-xs tabular-nums text-ink-subtle">
-                    {String(idx + 1).padStart(2, '0')}.
-                  </span>
-                  <span>
-                    <RichText text={step} />
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          {dotPoint.tensionAnalysis && (
-            <div className="rounded-lg border border-line-subtle bg-faint p-3.5">
-              <div className="font-mono text-[11px] uppercase tracking-wider text-ink-subtle">
-                Key Strategic / Legal Tension
-              </div>
-              <p className="mt-1 text-xs leading-relaxed text-ink-secondary">
-                <RichText text={dotPoint.tensionAnalysis} />
-              </p>
-            </div>
-          )}
-
-          <div className="border-t border-line-subtle pt-3 text-xs leading-relaxed text-ink-muted">
-            <span className="font-semibold text-ink-strong">
-              NESA {dotPoint.nesaFraming.directive} Takeaway:
-            </span>{' '}
-            <RichText text={dotPoint.nesaFraming.judgement} />
-          </div>
-        </div>
-      </Modal>
     </article>
   );
 }

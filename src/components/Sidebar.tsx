@@ -1,5 +1,6 @@
 import { ChevronDown, PanelLeftClose, X } from 'lucide-react';
 import { COURSE_PARTS, SUBJECTS } from '../data/syllabusIndex';
+import { stripSyllabusCodes } from '../lib/syllabusLabels';
 import {
   CoursePartBundle,
   CoursePartId,
@@ -8,10 +9,10 @@ import {
 import { RichText } from './RichText';
 
 interface SidebarProps {
-  coursePart: CoursePartBundle;
-  activeSubjectId: SubjectId;
-  activePartId: CoursePartId;
-  activeGroup: string;
+  coursePart: CoursePartBundle | null;
+  activeSubjectId: SubjectId | null;
+  activePartId: CoursePartId | null;
+  activeGroup: string | null;
   activeDotPointId: string | null;
   desktopOpen: boolean;
   mobileOpen: boolean;
@@ -31,6 +32,17 @@ const PART_DROPDOWN_LABELS: Record<CoursePartId, string> = {
   crime: 'Part I · Crime',
   'human-rights': 'Part II · Human Rights',
   'module-5-advanced-mechanics': 'Module 5 · Advanced Mechanics',
+  'ma-f1-functions': 'Year 11 · Functions',
+  'ma-t1-t2-trig': 'Year 11 · Trigonometry',
+  'ma-c1-calculus': 'Year 11 · Calculus',
+  'ma-e1-exp-logs': 'Year 11 · Exp & Logs',
+  'ma-s1-probability': 'Year 11 · Probability & RV',
+  'ma-f2-graphing': 'Year 12 · Graphing Techniques',
+  'ma-t3-trig-graphs': 'Year 12 · Trig Graphs',
+  'ma-c2-c3-diff-calculus': 'Year 12 · Diff Calculus',
+  'ma-c4-integral-calculus': 'Year 12 · Integral Calculus',
+  'ma-m1-financial-maths': 'Year 12 · Financial Maths',
+  'ma-s2-s3-statistics': 'Year 12 · Statistics & Normal',
 };
 
 export function Sidebar({
@@ -48,9 +60,11 @@ export function Sidebar({
   onToggleDesktop,
   onCloseMobile,
 }: SidebarProps) {
-  const subjectParts = Object.values(COURSE_PARTS).filter(
-    (part) => part.subjectId === activeSubjectId
-  );
+  const subjectParts = activeSubjectId
+    ? Object.values(COURSE_PARTS).filter(
+        (part) => part.subjectId === activeSubjectId
+      )
+    : [];
 
   const navContent = (
     <aside className="flex h-full w-[268px] flex-col border-r border-line bg-sidebar">
@@ -80,131 +94,147 @@ export function Sidebar({
       </div>
 
       <div className="shrink-0 border-b border-line-subtle px-4 py-3.5 space-y-3">
-        <div className="space-y-1">
-          <label
-            htmlFor="sidebar-subject-select"
-            className="block font-mono text-[10px] uppercase tracking-wider text-ink-faint"
-          >
+        <div className="space-y-1.5">
+          <div className="font-mono text-[10px] uppercase tracking-wider text-ink-faint">
             Subject
-          </label>
-          <div className="relative">
-            <select
-              id="sidebar-subject-select"
-              aria-label="Select subject"
-              value={activeSubjectId}
-              onChange={(e) => {
-                onSelectSubject(e.target.value as SubjectId);
-                onCloseMobile();
-              }}
-              className="w-full appearance-none rounded-md border border-line bg-surface py-2 pl-3 pr-8 text-xs font-medium text-ink-strong transition-colors hover:border-line-strong focus:border-line-focus focus:outline-none"
-            >
-              {SUBJECTS.map((subj) => (
-                <option key={subj.id} value={subj.id}>
-                  {subj.label}
-                </option>
-              ))}
-            </select>
-            <ChevronDown
-              className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-muted"
-              strokeWidth={1.75}
-            />
           </div>
-        </div>
-
-        <div className="space-y-1">
-          <label
-            htmlFor="sidebar-topic-select"
-            className="block font-mono text-[10px] uppercase tracking-wider text-ink-faint"
+          <div
+            role="group"
+            aria-label="Select subject"
+            className="flex flex-wrap items-center gap-1.5"
           >
-            Topic
-          </label>
-          <div className="relative">
-            <select
-              id="sidebar-topic-select"
-              aria-label="Select topic"
-              value={activePartId}
-              onChange={(e) => {
-                onSelectPart(e.target.value as CoursePartId);
-                onCloseMobile();
-              }}
-              className="w-full appearance-none rounded-md border border-line bg-surface py-2 pl-3 pr-8 text-xs font-medium text-ink-strong transition-colors hover:border-line-strong focus:border-line-focus focus:outline-none"
-            >
-              {subjectParts.map((part) => (
-                <option key={part.id} value={part.id}>
-                  {PART_DROPDOWN_LABELS[part.id]}
-                </option>
-              ))}
-            </select>
-            <ChevronDown
-              className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-muted"
-              strokeWidth={1.75}
-            />
+            {SUBJECTS.map((subj) => {
+              const isActive = subj.id === activeSubjectId;
+              return (
+                <button
+                  key={subj.id}
+                  type="button"
+                  aria-pressed={isActive}
+                  aria-label={
+                    isActive ? `Unselect ${subj.label}` : subj.label
+                  }
+                  title={
+                    isActive
+                      ? `${subj.label} (click to unselect)`
+                      : subj.label
+                  }
+                  onClick={() => {
+                    onSelectSubject(subj.id);
+                    onCloseMobile();
+                  }}
+                  className={`rounded-full px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wide transition-colors whitespace-nowrap shrink-0 ${
+                    isActive
+                      ? 'bg-accent text-accent-fg'
+                      : 'border border-line bg-surface text-ink-muted hover:border-line-strong hover:text-ink-primary'
+                  }`}
+                >
+                  {subj.code}
+                </button>
+              );
+            })}
           </div>
         </div>
-      </div>
 
-      <nav
-        aria-label="Chapters"
-        className="flex-1 overflow-y-auto px-3 py-4 space-y-5"
-      >
-        {coursePart.groups.map((group) => {
-          const groupPoints = coursePart.dotPoints.filter(
-            (dp) => dp.groupId === group.id
-          );
-          const isGroupActive = activeGroup === group.id;
-
-          return (
-            <div key={group.id} className="space-y-1">
-              <button
-                type="button"
-                onClick={() => {
-                  onSelectGroup(group.id);
+        {activeSubjectId && activePartId && (
+          <div className="space-y-1">
+            <label
+              htmlFor="sidebar-topic-select"
+              className="block font-mono text-[10px] uppercase tracking-wider text-ink-faint"
+            >
+              Topic
+            </label>
+            <div className="relative">
+              <select
+                id="sidebar-topic-select"
+                aria-label="Select topic"
+                value={activePartId}
+                onChange={(e) => {
+                  onSelectPart(e.target.value as CoursePartId);
                   onCloseMobile();
                 }}
-                className={`flex w-full items-baseline gap-2 rounded-md px-2.5 py-1.5 text-left text-xs font-semibold transition-colors ${
-                  isGroupActive
-                    ? 'text-ink-strong'
-                    : 'text-ink-subtle hover:text-ink-primary'
-                }`}
+                className="w-full appearance-none rounded-md border border-line bg-surface py-2 pl-3 pr-8 text-xs font-medium text-ink-strong transition-colors hover:border-line-strong focus:border-line-focus focus:outline-none"
               >
-                <span className="shrink-0 font-mono tabular-nums text-ink-faint">
-                  {group.index}.
-                </span>
-                <span className="leading-snug">{group.title}</span>
-              </button>
-
-              <div className="space-y-0.5 pl-2">
-                {groupPoints.map((dp) => {
-                  const isActive = activeDotPointId === dp.id;
-
-                  return (
-                    <button
-                      key={dp.id}
-                      type="button"
-                      onClick={() => {
-                        onSelectDotPoint(group.id, dp.id);
-                        onCloseMobile();
-                      }}
-                      className={`flex w-full items-baseline gap-2 rounded-md px-2.5 py-1.5 text-left text-[13px] leading-snug transition-colors ${
-                        isActive
-                          ? 'bg-hover-strong font-medium text-ink-strong'
-                          : 'text-ink-muted hover:bg-hover hover:text-ink-primary'
-                      }`}
-                    >
-                      <span className="shrink-0 font-mono text-[11px] tabular-nums text-ink-subtle">
-                        {dp.code}
-                      </span>
-                      <span className="truncate">
-                        <RichText text={dp.syllabusTitle} />
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+                {subjectParts.map((part) => (
+                  <option key={part.id} value={part.id}>
+                    {PART_DROPDOWN_LABELS[part.id]}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown
+                className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-muted"
+                strokeWidth={1.75}
+              />
             </div>
-          );
-        })}
-      </nav>
+          </div>
+        )}
+      </div>
+
+      {coursePart && (
+        <nav
+          aria-label="Chapters"
+          className="flex-1 overflow-y-auto px-3 py-4 space-y-5"
+        >
+          {coursePart.groups.map((group) => {
+            const groupPoints = coursePart.dotPoints.filter(
+              (dp) => dp.groupId === group.id
+            );
+            const isGroupActive = activeGroup === group.id;
+
+            return (
+              <div key={group.id} className="space-y-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    onSelectGroup(group.id);
+                    onCloseMobile();
+                  }}
+                  className={`flex w-full items-baseline gap-2 rounded-md px-2.5 py-1.5 text-left text-xs font-semibold transition-colors ${
+                    isGroupActive
+                      ? 'text-ink-strong'
+                      : 'text-ink-subtle hover:text-ink-primary'
+                  }`}
+                >
+                  <span className="shrink-0 font-mono tabular-nums text-ink-faint">
+                    {group.index}.
+                  </span>
+                  <span className="leading-snug">
+                    {stripSyllabusCodes(group.title)}
+                  </span>
+                </button>
+
+                <div className="space-y-0.5 pl-2">
+                  {groupPoints.map((dp) => {
+                    const isActive = activeDotPointId === dp.id;
+
+                    return (
+                      <button
+                        key={dp.id}
+                        type="button"
+                        onClick={() => {
+                          onSelectDotPoint(group.id, dp.id);
+                          onCloseMobile();
+                        }}
+                        className={`flex w-full items-baseline gap-2 rounded-md px-2.5 py-1.5 text-left text-[13px] leading-snug transition-colors ${
+                          isActive
+                            ? 'bg-hover-strong font-medium text-ink-strong'
+                            : 'text-ink-muted hover:bg-hover hover:text-ink-primary'
+                        }`}
+                      >
+                        <span className="shrink-0 font-mono text-[11px] tabular-nums text-ink-subtle">
+                          {dp.code}
+                        </span>
+                        <span className="truncate">
+                          <RichText text={dp.syllabusTitle} />
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
+        </nav>
+      )}
     </aside>
   );
 
