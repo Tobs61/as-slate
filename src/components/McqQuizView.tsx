@@ -16,6 +16,7 @@ import { McqAttemptState } from '../lib/srs';
 import { Modal } from './Modal';
 import { TopicFilterDropdown } from './TopicFilterDropdown';
 import { DIFFICULTY_META, DifficultyFilter } from './DifficultyFilter';
+import { RichText } from './RichText';
 
 interface McqQuizViewProps {
   coursePart: CoursePartBundle;
@@ -426,7 +427,7 @@ export function McqQuizView({
                     <span className="font-mono tabular-nums text-ink-strong">
                       {currentDp.code}
                     </span>{' '}
-                    · {currentDp.title}
+                    · <RichText text={currentDp.title} />
                   </>
                 )}
               </span>
@@ -446,7 +447,7 @@ export function McqQuizView({
 
             <div className="mt-5 space-y-5">
               <h2 className="font-display text-lg font-semibold leading-snug text-ink-strong sm:text-xl">
-                {currentQ.question}
+                <RichText text={currentQ.question} />
               </h2>
 
               <div className="space-y-2.5">
@@ -485,7 +486,9 @@ export function McqQuizView({
                         <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border border-line-strong font-mono text-[11px] font-medium text-ink-strong">
                           {OPTION_LETTERS[idx]}
                         </span>
-                        <span className="leading-relaxed">{opt}</span>
+                        <span className="leading-relaxed">
+                          <RichText text={opt} />
+                        </span>
                       </span>
                       {badgeText && (
                         <span
@@ -528,7 +531,7 @@ export function McqQuizView({
                     </span>
                   </div>
                   <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
-                    {currentQ.explanation}
+                    <RichText text={currentQ.explanation} />
                   </p>
                 </div>
               )}

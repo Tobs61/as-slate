@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Check, ChevronDown, Minus } from 'lucide-react';
 import { CoursePartBundle } from '../types/syllabus';
+import { RichText } from './RichText';
 
 interface TopicFilterDropdownProps {
   coursePart: CoursePartBundle;
@@ -233,7 +234,9 @@ export function TopicFilterDropdown({
                             <span className="shrink-0 font-mono text-[10px] tabular-nums text-ink-subtle">
                               {dp.code}
                             </span>
-                            <span className="truncate">{dp.syllabusTitle}</span>
+                            <span className="truncate">
+                              <RichText text={dp.syllabusTitle} />
+                            </span>
                           </span>
                           <span className="shrink-0 font-mono text-[10px] tabular-nums text-ink-faint">
                             {count}

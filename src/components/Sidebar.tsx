@@ -5,6 +5,7 @@ import {
   CoursePartId,
   SubjectId,
 } from '../types/syllabus';
+import { RichText } from './RichText';
 
 interface SidebarProps {
   coursePart: CoursePartBundle;
@@ -29,6 +30,7 @@ const PART_DROPDOWN_LABELS: Record<CoursePartId, string> = {
   'human-resources': 'Topic 4 · Human Resources',
   crime: 'Part I · Crime',
   'human-rights': 'Part II · Human Rights',
+  'module-5-advanced-mechanics': 'Module 5 · Advanced Mechanics',
 };
 
 export function Sidebar({
@@ -192,7 +194,9 @@ export function Sidebar({
                       <span className="shrink-0 font-mono text-[11px] tabular-nums text-ink-subtle">
                         {dp.code}
                       </span>
-                      <span className="truncate">{dp.syllabusTitle}</span>
+                      <span className="truncate">
+                        <RichText text={dp.syllabusTitle} />
+                      </span>
                     </button>
                   );
                 })}

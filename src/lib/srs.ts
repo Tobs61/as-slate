@@ -184,11 +184,11 @@ function classifyHandcraftedMcqDifficulty(
   const q = mcq.question;
 
   const isQuantCalc =
-    (/\$\d|\bcalculate\b|\bunit cost\b|\btotal profit\b|\bcurrent ratio\b|\bdebt[- ]to[- ]equity\b|\bgross profit\b|\bnet profit\b|\breturn on equity\b|\bexpense ratio\b|\bturnover\b|\bworking capital\b|\bbreak[- ]even\b|\bROI\b/i.test(
+    (/\$\d|\b(calculate|determine|velocity|acceleration|max(?:imum)? height|time of flight|horizontal range|centripetal|torque|orbital period|orbital speed|escape velocity|potential energy|kinetic energy|gravitational force|field strength|unit cost|total profit|current ratio|debt[- ]to[- ]equity|gross profit|net profit|return on equity|expense ratio|turnover|working capital|break[- ]even|ROI)\b/i.test(
       q
     ) &&
       /\d/.test(q)) ||
-    /^\s*(A|An)\s+.*\b(incurs|sells|earns|generates|reports|records|has)\b.*\d/i.test(
+    /^\s*(A|An)\s+.*\b(incurs|sells|earns|generates|reports|records|has|launched|projected|orbits|travels|rotates|drops)\b.*\d/i.test(
       q
     );
 
@@ -301,7 +301,9 @@ export function buildRecallCardsForPart(part: CoursePartBundle): RecallCard[] {
         prompt:
           part.subjectId === 'business-studies'
             ? `Case Study Evidence: ${c.citation}`
-            : `Legal Principle: ${c.citation}`,
+            : part.subjectId === 'physics'
+              ? `Physical Context / Mission: ${c.citation}`
+              : `Legal Principle: ${c.citation}`,
         answer: cleanText(c.principle),
         context: dp.syllabusTitle,
       });
@@ -491,7 +493,9 @@ export function buildMcqBankForPart(
         question:
           part.subjectId === 'business-studies'
             ? `Which business case study demonstrates: "${cleanText(c.principle)}"`
-            : `Which landmark case established: "${cleanText(c.principle)}"`,
+            : part.subjectId === 'physics'
+              ? `Which physical system, experiment, or mission demonstrates: "${cleanText(c.principle)}"`
+              : `Which landmark case established: "${cleanText(c.principle)}"`,
         options: shuffled as [string, string, string, string],
         correctIndex,
         explanation: `${dp.code} ${dp.syllabusTitle} — ${c.citation}.`,

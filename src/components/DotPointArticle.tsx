@@ -1,25 +1,11 @@
-import { Fragment, ReactNode, useState } from 'react';
+import { ReactNode, useState } from 'react';
 import { FileText } from 'lucide-react';
 import { SyllabusDotPoint } from '../types/syllabus';
 import { Modal } from './Modal';
+import { RichText } from './RichText';
 
 interface DotPointArticleProps {
   dotPoint: SyllabusDotPoint;
-}
-
-function renderInlineItalics(text: string): ReactNode {
-  const parts = text.split(/(\*[^*]+\*)/g);
-  if (parts.length === 1) return text;
-  return parts.map((part, idx) => {
-    if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
-      return (
-        <em key={idx} className="italic text-ink-primary">
-          {part.slice(1, -1)}
-        </em>
-      );
-    }
-    return <Fragment key={idx}>{part}</Fragment>;
-  });
 }
 
 function renderBulletPoint(text: string): ReactNode {
@@ -33,13 +19,15 @@ function renderBulletPoint(text: string): ReactNode {
     if (!hasUnbalancedParens && rest.trim().length > 0) {
       return (
         <>
-          <span className="font-medium text-ink-strong">{lead}</span>{' '}
-          {renderInlineItalics(rest.trim())}
+          <span className="font-medium text-ink-strong">
+            <RichText text={lead} />
+          </span>{' '}
+          <RichText text={rest.trim()} />
         </>
       );
     }
   }
-  return renderInlineItalics(text);
+  return <RichText text={text} />;
 }
 
 export function DotPointArticle({ dotPoint }: DotPointArticleProps) {
@@ -58,11 +46,11 @@ export function DotPointArticle({ dotPoint }: DotPointArticleProps) {
       </div>
 
       <h2 className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-ink-strong">
-        {dotPoint.syllabusTitle}
+        <RichText text={dotPoint.syllabusTitle} />
       </h2>
 
       <p className="mt-3 max-w-[68ch] text-[15px] leading-relaxed text-ink-primary">
-        {dotPoint.summary}
+        <RichText text={dotPoint.summary} />
       </p>
 
       <div className="mt-6 space-y-5">
@@ -116,7 +104,7 @@ export function DotPointArticle({ dotPoint }: DotPointArticleProps) {
                               : 'text-ink-secondary'
                           }`}
                         >
-                          {renderInlineItalics(cell)}
+                          <RichText text={cell} />
                         </td>
                       ))}
                     </tr>
@@ -139,7 +127,7 @@ export function DotPointArticle({ dotPoint }: DotPointArticleProps) {
                   className="grid gap-1 py-2.5 sm:grid-cols-[210px_1fr] sm:gap-4"
                 >
                   <dt className="text-sm font-medium text-ink-strong">
-                    {inst.name}
+                    <RichText text={inst.name} />
                   </dt>
                   <dd
                     className={`text-sm leading-relaxed text-ink-secondary ${
@@ -148,7 +136,7 @@ export function DotPointArticle({ dotPoint }: DotPointArticleProps) {
                         : ''
                     }`}
                   >
-                    {inst.detail}
+                    <RichText text={inst.detail} />
                   </dd>
                 </div>
               ))}
@@ -159,10 +147,10 @@ export function DotPointArticle({ dotPoint }: DotPointArticleProps) {
                   className="grid gap-1 py-2.5 sm:grid-cols-[210px_1fr] sm:gap-4"
                 >
                   <dt className="text-sm font-medium italic text-ink-strong">
-                    {c.citation}
+                    <RichText text={c.citation} />
                   </dt>
                   <dd className="text-sm leading-relaxed text-ink-secondary">
-                    {c.principle}
+                    <RichText text={c.principle} />
                   </dd>
                 </div>
               ))}
@@ -197,7 +185,7 @@ export function DotPointArticle({ dotPoint }: DotPointArticleProps) {
               Exam Question
             </div>
             <p className="mt-1.5 text-sm font-medium leading-relaxed text-ink-strong">
-              {dotPoint.examPractice.question}
+              <RichText text={dotPoint.examPractice.question} />
             </p>
           </div>
 
@@ -211,7 +199,9 @@ export function DotPointArticle({ dotPoint }: DotPointArticleProps) {
                   <span className="mt-0.5 font-mono text-xs tabular-nums text-ink-subtle">
                     {String(idx + 1).padStart(2, '0')}.
                   </span>
-                  <span>{step}</span>
+                  <span>
+                    <RichText text={step} />
+                  </span>
                 </li>
               ))}
             </ol>
@@ -223,7 +213,7 @@ export function DotPointArticle({ dotPoint }: DotPointArticleProps) {
                 Key Strategic / Legal Tension
               </div>
               <p className="mt-1 text-xs leading-relaxed text-ink-secondary">
-                {dotPoint.tensionAnalysis}
+                <RichText text={dotPoint.tensionAnalysis} />
               </p>
             </div>
           )}
@@ -232,7 +222,7 @@ export function DotPointArticle({ dotPoint }: DotPointArticleProps) {
             <span className="font-semibold text-ink-strong">
               NESA {dotPoint.nesaFraming.directive} Takeaway:
             </span>{' '}
-            {dotPoint.nesaFraming.judgement}
+            <RichText text={dotPoint.nesaFraming.judgement} />
           </div>
         </div>
       </Modal>

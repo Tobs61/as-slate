@@ -90,3 +90,11 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+.katex {
+  font-size: 1.03em;
+}
+
+.katex-display {
+  margin: 0.35em 0;
+}

@@ -13,6 +13,7 @@ import {
 import { Modal } from './Modal';
 import { TopicFilterDropdown } from './TopicFilterDropdown';
 import { DIFFICULTY_META, DifficultyFilter } from './DifficultyFilter';
+import { RichText } from './RichText';
 
 interface ActiveRecallViewProps {
   coursePart: CoursePartBundle;
@@ -447,7 +448,7 @@ export function ActiveRecallView({
               <span className="font-mono tabular-nums text-ink-strong">
                 {activeCard.dotPointCode}
               </span>{' '}
-              · {activeCard.category} · {activeCard.dotPointTitle}
+              · {activeCard.category} · <RichText text={activeCard.dotPointTitle} />
             </span>
             <div className="flex items-center gap-2 shrink-0">
               <span
@@ -469,7 +470,7 @@ export function ActiveRecallView({
 
           <div className="pt-6 pb-2">
             <h2 className="font-display text-xl font-semibold leading-snug text-ink-strong sm:text-2xl">
-              {activeCard.prompt}
+              <RichText text={activeCard.prompt} />
             </h2>
 
             {!isRevealed ? (
@@ -562,7 +563,7 @@ export function ActiveRecallView({
                         Sample Answer
                       </span>
                       <p className="mt-2.5 text-sm leading-relaxed text-ink-primary">
-                        {activeCard.answer}
+                        <RichText text={activeCard.answer} />
                       </p>
                     </div>
                   </div>
@@ -587,7 +588,7 @@ export function ActiveRecallView({
                       </button>
                     </div>
                     <p className="max-w-[68ch] text-base leading-relaxed text-ink-primary">
-                      {activeCard.answer}
+                      <RichText text={activeCard.answer} />
                     </p>
                   </div>
                 )}

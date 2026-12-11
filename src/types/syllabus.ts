@@ -1,4 +1,4 @@
-export type SubjectId = 'legal-studies' | 'business-studies';
+export type SubjectId = 'legal-studies' | 'business-studies' | 'physics';
 
 export type CoursePartId =
   | 'crime'
@@ -6,10 +6,13 @@ export type CoursePartId =
   | 'operations'
   | 'marketing'
   | 'finance'
-  | 'human-resources';
+  | 'human-resources'
+  | 'module-5-advanced-mechanics';
 
 export type NesaDirective =
   | 'Calculate'
+  | 'Derive'
+  | 'Predict'
   | 'Describe'
   | 'Distinguish'
   | 'Recognise'

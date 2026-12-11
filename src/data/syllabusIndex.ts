@@ -27,10 +27,17 @@ import {
 import { FINANCE_MCQS } from './financeMcqs';
 import { HR_DOT_POINTS, HR_GROUPS, HR_OVERVIEW } from './hrNotes';
 import { HR_MCQS } from './hrMcqs';
+import {
+  PHYSICS_M5_DOT_POINTS,
+  PHYSICS_M5_GROUPS,
+  PHYSICS_M5_OVERVIEW,
+} from './physicsM5Notes';
+import { PHYSICS_M5_MCQS } from './physicsM5Mcqs';
 
 export const SUBJECTS: { id: SubjectId; label: string; defaultPartId: CoursePartId }[] = [
   { id: 'business-studies', label: 'Business Studies', defaultPartId: 'operations' },
   { id: 'legal-studies', label: 'Legal Studies', defaultPartId: 'crime' },
+  { id: 'physics', label: 'Physics', defaultPartId: 'module-5-advanced-mechanics' },
 ];
 
 export const COURSE_PARTS: Record<CoursePartId, CoursePartBundle> = {
@@ -123,5 +130,20 @@ export const COURSE_PARTS: Record<CoursePartId, CoursePartBundle> = {
     groups: SYLLABUS_GROUPS,
     dotPoints: HUMAN_RIGHTS_DOT_POINTS,
     mcqs: HUMAN_RIGHTS_MCQS,
+  },
+  'module-5-advanced-mechanics': {
+    id: 'module-5-advanced-mechanics',
+    subjectId: 'physics',
+    subjectLabel: 'Physics',
+    shortLabel: 'Module 5: Advanced Mechanics',
+    authorityTabLabel: 'Formulas & Experiments',
+    instrumentsHeading: 'Formulas & Worked Examples',
+    casesHeading: 'Experiments & Orbital Missions',
+    nonLegalHeading: 'Scientific Standards & Engineering Context',
+    tensionHeading: 'Modelling Tension · Idealised Assumptions vs Real Physical Constraints',
+    overview: PHYSICS_M5_OVERVIEW,
+    groups: PHYSICS_M5_GROUPS,
+    dotPoints: PHYSICS_M5_DOT_POINTS,
+    mcqs: PHYSICS_M5_MCQS,
   },
 };
